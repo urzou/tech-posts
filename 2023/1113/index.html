@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  <title>找回mysql密码 | 技术文章</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  
+  
+  
+  
+  <meta name="description" content="这篇文章记录了如何在Linux和windows下找回mysql密码。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="找回mysql密码">
+<meta property="og:url" content="https://urzou.github.io/tech-posts/2023/1113/index.html">
+<meta property="og:site_name" content="技术文章">
+<meta property="og:description" content="这篇文章记录了如何在Linux和windows下找回mysql密码。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2023-11-13T06:16:30.000Z">
+<meta property="article:modified_time" content="2026-10-03T02:36:02.419Z">
+<meta name="twitter:card" content="summary">
+  
+  <link rel="icon" href="/tech-posts/images/logo_sail.png">
+  
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans|Montserrat:700" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic" rel="stylesheet" type="text/css">
+  <link href="//cdn.bootcss.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+  <style type="text/css">
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/9749f0/00000000000000000001008f/27/l?subset_id=2&fvd=n5) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/90cf9f/000000000000000000010091/27/l?subset_id=2&fvd=n7) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/8a5494/000000000000000000013365/27/l?subset_id=2&fvd=n4) format("woff2");font-weight:lighter;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/d337d8/000000000000000000010095/27/l?subset_id=2&fvd=i4) format("woff2");font-weight:400;font-style:italic;}</style>
+    
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Yanone+Kaffeesatz%3A200%2C300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Oswald%3A300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+  
+<link rel="stylesheet" href="/tech-posts/css/style.css">
+
+
+  
+<script src="/tech-posts/js/jquery-3.1.1.min.js"></script>
+
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="/tech-posts/css/bootstrap.css" >
+  <link rel="stylesheet" href="/tech-posts/css/fashion.css" >
+  <link rel="stylesheet" href="/tech-posts/css/glyphs.css" >
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/tech-posts/atom.xml" title="技术文章" type="application/atom+xml">
+</head>
+
+
+
+  <body data-spy="scroll" data-target="#toc" data-offset="50">
+
+
+  
+
+<script>
+	//-------------------------------------------------------------------------------------
+	function switchLang(){
+	  const path = window.location.pathname;
+	  if ( path.startsWith('/zh-CN/') || path === '/zh-CN' ){
+	    //switch zh-CN to EN
+	    const newPath = path.replace(/^\/zh-CN/, ' ') || '/';
+	    window.location.href = newPath;
+	  }else{
+	    //switch EN to zh-CN
+	    window.location.href = '/zh-CN' + (path === '/' ? '/' : path);
+	  }
+	}
+	//---------------------------------------------------------------------------------------
+</script>
+
+<header id="allheader" class="site-header" role="banner" 
+   >
+  <div class="clearfix container">
+      <div class="site-branding">
+
+          <h1 class="site-title">
+            
+              <a href="/tech-posts/" title="技术文章" rel="home"> 技术文章 </a>
+            
+          </h1>
+          
+          
+            
+          <nav id="main-navigation" class="main-navigation" role="navigation">
+            <a class="nav-open">Menu</a>
+            <a class="nav-close">Close</a>
+
+            <div class="clearfix sf-menu">
+              <ul id="main-nav" class="menu sf-js-enabled sf-arrows"  style="touch-action: pan-y;">
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/"> <a class="" href="/tech-posts/">首页</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="archives"> <a class="" href="/tech-posts/archives">归档</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="categories"> <a class="" href="/tech-posts/categories">分类</a> </li>
+                    
+              </ul>
+            </div>
+          </nav>
+
+      </div>
+  </div>
+</header>
+
+
+  <div id="container">
+    <div id="wrap">
+            
+      <div id="content" class="outer">
+        
+          <section id="main" style="float:none;"><article id="post-找回mysql密码" style="width: 66%; float:left;" class="article article-type-post" itemscope itemprop="blogPost" >
+  <div id="articleInner" class="clearfix post-1016 post type-post status-publish format-standard has-post-thumbnail hentry category-template-2 category-uncategorized tag-codex tag-edge-case tag-featured-image tag-image tag-template">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="thumb" class="article-title" itemprop="name">
+      找回mysql密码
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-meta">
+      
+	<a href="/tech-posts/2023/1113/" class="article-date">
+	  <time datetime="2023-11-13T06:16:30.000Z" itemprop="datePublished">十一月 13, 2023</time>
+	</a>
+
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/tech-posts/categories/db/">db</a>
+ 
+      
+	<span id="busuanzi_container_page_pv">
+	  本文访问量: <i id="busuanzi_value_page_pv"></i>
+	</span>
+
+    </div>
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>这篇文章记录了如何在Linux和windows下找回mysql密码。<span id="more"></span></p>
+<h4 id="linux下找回Mysql密码"><a href="#linux下找回Mysql密码" class="headerlink" title="linux下找回Mysql密码"></a>linux下找回Mysql密码</h4><p>1、修改&#x2F;etc&#x2F;my.cnf文件</p>
+<p>2、插入<code>skip-grant-tables</code></p>
+<p>3、重启mysqld服务</p>
+<p><code>service restart mysqld</code></p>
+<p>4、进入mysql</p>
+<p><code>mysql -u root  -p</code></p>
+<p>5、修改mysql数据库中user表的authentication_string字段</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">use mysql;</span><br><span class="line">update user set authentication_string=password(&quot;12345678&quot;) where user=&#x27;root&#x27;;</span><br><span class="line">或</span><br><span class="line">set password for root @localhost=password(新密码);</span><br></pre></td></tr></table></figure>
+
+<p>或者直接</p>
+<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mysqladmin -u username -p 密码 password 新密码</span><br></pre></td></tr></table></figure>
+
+<p>刷新权限</p>
+<p><code>flush  privileges;</code></p>
+<p>6、退出mysql，再次修改my.cnf配置文件</p>
+<p><code>#skip-grant-tables</code></p>
+<h4 id="windows下找回mysql密码"><a href="#windows下找回mysql密码" class="headerlink" title="windows下找回mysql密码"></a>windows下找回mysql密码</h4><p>1、停止MySQL服务</p>
+<p>首先，我们需要停止MySQL服务。</p>
+<p>net stop mysql</p>
+<p>2、修改配置文件</p>
+<p>在MySQL停止的情况下，我们需要修改MySQL的配置文件以跳过密码验证。在MySQL的安装目录中，找到名为my.ini或my.cnf的配置文件，使用文本编辑器打开该文件。在配置文件中找到[mysqld]部分，在该部分下添加以下一行代码：<br>skip-grant-tables</p>
+<p>3、重启MySQL服务</p>
+<p>现在，我们需要重新启动MySQL服务，并且由于我们已经修改了配置文件，MySQL将不再需要密码进行验证。以下是重启MySQL服务的步骤：</p>
+<p>net start mysql</p>
+<p>4、登录MySQL并修改密码</p>
+<p>登录MySQL数据库并修改账户密码。</p>
+<p>mysql -u root</p>
+<p>如果使用的是其他账户，请将root替换为其他账户名。登录成功后，我们可以使用以下命令来修改密码：</p>
+<p><code>ALTER USER &#39;root&#39;@&#39;localhost&#39; IDENTIFIED BY &#39;new_password&#39;;</code></p>
+<p>修改密码成功后，可以退出MySQL数据库。</p>
+<p>5、恢复配置文件</p>
+<p>打开MySQL的安装目录，打开之前修改的配置文件（my.ini或my.cnf），删除或注释掉之前添加的一行。</p>
+
+      
+    </div>
+    <footer class="entry-meta entry-footer">
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/tech-posts/categories/db/">db</a>
+
+      
+      
+    </footer>
+    <hr class="entry-footer-hr">
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/tech-posts/2023/1114/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">上一篇</strong>
+      <div class="article-nav-title">
+        
+          linux进阶
+        
+      </div>
+    </a>
+  
+  
+    <a href="/tech-posts/2023/1112/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">下一篇</strong>
+      <div class="article-nav-title">Linux常用指令</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+<!-- Table of Contents -->
+
+  <aside id="sidebar">
+    <div id="toc" class="toc-article">
+    <strong class="toc-title">文章目录</strong>
+    
+      <ol class="nav"><li class="nav-item nav-level-4"><a class="nav-link" href="#linux%E4%B8%8B%E6%89%BE%E5%9B%9EMysql%E5%AF%86%E7%A0%81"><span class="nav-number">1.</span> <span class="nav-text">linux下找回Mysql密码</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#windows%E4%B8%8B%E6%89%BE%E5%9B%9Emysql%E5%AF%86%E7%A0%81"><span class="nav-number">2.</span> <span class="nav-text">windows下找回mysql密码</span></a></li></ol>
+    
+    </div>
+  </aside>
+</section>
+        
+      </div>
+
+    </div>
+    <!-- <nav id="mobile-nav">
+  
+    <a href="/tech-posts/" class="mobile-nav-link">Home</a>
+  
+    <a href="/tech-posts/archives" class="mobile-nav-link">Archives</a>
+  
+    <a href="/tech-posts/categories" class="mobile-nav-link">Categories</a>
+  
+</nav> -->
+    <footer id="footer" class="site-footer">
+  
+
+  <div class="clearfix container">
+      <div class="site-info">
+	      &copy; 2020-2026 技术文章 版权所有.
+        
+            <span id="busuanzi_container_site_uv">
+              访客量:<span id="busuanzi_value_site_uv"></span> 
+              访问量:<span id="busuanzi_value_site_pv"></span>
+            </span>
+          
+      </div>
+      <div class="site-credit">
+        Theme by <a href="https://github.com/iTimeTraveler/hexo-theme-hipaper" target="_blank">hipaper</a>
+      </div>
+  </div>
+</footer>
+
+
+<!-- min height -->
+
+<script>
+    var wrapdiv = document.getElementById("wrap");
+    var contentdiv = document.getElementById("content");
+
+    wrapdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+    contentdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+
+
+    <!-- headerblur min height -->
+    
+    
+</script>
+    
+<div style="display: none;">
+  <script src="https://s11.cnzz.com/z_stat.php?id=1260716016&web_id=1260716016" language="JavaScript"></script>
+</div>
+
+<!-- mathjax config similar to math.stackexchange -->
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+</script>
+
+<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  
+<link rel="stylesheet" href="/tech-posts/fancybox/jquery.fancybox.css">
+
+  
+<script src="/tech-posts/fancybox/jquery.fancybox.pack.js"></script>
+
+
+
+
+<script src="/tech-posts/js/script.js"></script>
+
+
+<script src="/tech-posts/js/bootstrap.js"></script>
+
+
+<script src="/tech-posts/js/main.js"></script>
+
+
+
+
+
+
+
+
+
+	<!-- <script async src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.mini.js"></script>-->
+	<script defer src="https://cn.vercount.one/js"></script>
+	</script>
+
+
+
+
+
+
+  </div>
+
+  <a id="rocket" href="#top" class=""></a>
+  <script type="text/javascript" src="/js/totop.js" async=""></script>
+</body>
+</html>

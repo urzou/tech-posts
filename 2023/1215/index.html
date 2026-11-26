@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  <title>MySQL入门 | 技术文章</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  
+  
+  
+  
+  <meta name="description" content="本文介绍了什么是sql和nosql以及两者区别；介绍了mysql的特点、函数和SQL语句操作数据库；讲解了mysql事务及ACID原则和事务的4种隔离级别，索引的作用和原理；mysql的权限管理和数据备份恢复；数据库的设计和三大范式；SQL注入问题和避免；JDBC以及DBCP连接池连接数据库。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MySQL入门">
+<meta property="og:url" content="https://urzou.github.io/tech-posts/2023/1215/index.html">
+<meta property="og:site_name" content="技术文章">
+<meta property="og:description" content="本文介绍了什么是sql和nosql以及两者区别；介绍了mysql的特点、函数和SQL语句操作数据库；讲解了mysql事务及ACID原则和事务的4种隔离级别，索引的作用和原理；mysql的权限管理和数据备份恢复；数据库的设计和三大范式；SQL注入问题和避免；JDBC以及DBCP连接池连接数据库。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2023-12-15T08:15:23.000Z">
+<meta property="article:modified_time" content="2026-10-03T02:34:45.849Z">
+<meta name="twitter:card" content="summary">
+  
+  <link rel="icon" href="/tech-posts/images/logo_sail.png">
+  
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans|Montserrat:700" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic" rel="stylesheet" type="text/css">
+  <link href="//cdn.bootcss.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+  <style type="text/css">
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/9749f0/00000000000000000001008f/27/l?subset_id=2&fvd=n5) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/90cf9f/000000000000000000010091/27/l?subset_id=2&fvd=n7) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/8a5494/000000000000000000013365/27/l?subset_id=2&fvd=n4) format("woff2");font-weight:lighter;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/d337d8/000000000000000000010095/27/l?subset_id=2&fvd=i4) format("woff2");font-weight:400;font-style:italic;}</style>
+    
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Yanone+Kaffeesatz%3A200%2C300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Oswald%3A300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+  
+<link rel="stylesheet" href="/tech-posts/css/style.css">
+
+
+  
+<script src="/tech-posts/js/jquery-3.1.1.min.js"></script>
+
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="/tech-posts/css/bootstrap.css" >
+  <link rel="stylesheet" href="/tech-posts/css/fashion.css" >
+  <link rel="stylesheet" href="/tech-posts/css/glyphs.css" >
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/tech-posts/atom.xml" title="技术文章" type="application/atom+xml">
+</head>
+
+
+
+  <body data-spy="scroll" data-target="#toc" data-offset="50">
+
+
+  
+
+<script>
+	//-------------------------------------------------------------------------------------
+	function switchLang(){
+	  const path = window.location.pathname;
+	  if ( path.startsWith('/zh-CN/') || path === '/zh-CN' ){
+	    //switch zh-CN to EN
+	    const newPath = path.replace(/^\/zh-CN/, ' ') || '/';
+	    window.location.href = newPath;
+	  }else{
+	    //switch EN to zh-CN
+	    window.location.href = '/zh-CN' + (path === '/' ? '/' : path);
+	  }
+	}
+	//---------------------------------------------------------------------------------------
+</script>
+
+<header id="allheader" class="site-header" role="banner" 
+   >
+  <div class="clearfix container">
+      <div class="site-branding">
+
+          <h1 class="site-title">
+            
+              <a href="/tech-posts/" title="技术文章" rel="home"> 技术文章 </a>
+            
+          </h1>
+          
+          
+            
+          <nav id="main-navigation" class="main-navigation" role="navigation">
+            <a class="nav-open">Menu</a>
+            <a class="nav-close">Close</a>
+
+            <div class="clearfix sf-menu">
+              <ul id="main-nav" class="menu sf-js-enabled sf-arrows"  style="touch-action: pan-y;">
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/"> <a class="" href="/tech-posts/">首页</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="archives"> <a class="" href="/tech-posts/archives">归档</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="categories"> <a class="" href="/tech-posts/categories">分类</a> </li>
+                    
+              </ul>
+            </div>
+          </nav>
+
+      </div>
+  </div>
+</header>
+
+
+  <div id="container">
+    <div id="wrap">
+            
+      <div id="content" class="outer">
+        
+          <section id="main" style="float:none;"><article id="post-Mysql入门" style="width: 66%; float:left;" class="article article-type-post" itemscope itemprop="blogPost" >
+  <div id="articleInner" class="clearfix post-1016 post type-post status-publish format-standard has-post-thumbnail hentry category-template-2 category-uncategorized tag-codex tag-edge-case tag-featured-image tag-image tag-template">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="thumb" class="article-title" itemprop="name">
+      MySQL入门
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-meta">
+      
+	<a href="/tech-posts/2023/1215/" class="article-date">
+	  <time datetime="2023-12-15T08:15:23.000Z" itemprop="datePublished">十二月 15, 2023</time>
+	</a>
+
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/tech-posts/categories/db/">db</a>
+ 
+      
+	<span id="busuanzi_container_page_pv">
+	  本文访问量: <i id="busuanzi_value_page_pv"></i>
+	</span>
+
+    </div>
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>本文介绍了什么是sql和nosql以及两者区别；介绍了mysql的特点、函数和SQL语句操作数据库；讲解了mysql事务及ACID原则和事务的4种隔离级别，索引的作用和原理；mysql的权限管理和数据备份恢复；数据库的设计和三大范式；SQL注入问题和避免；JDBC以及DBCP连接池连接数据库。<span id="more"></span></p>
+<h4 id="sql与nosql"><a href="#sql与nosql" class="headerlink" title="sql与nosql"></a>sql与nosql</h4><p>关系型数据库SQL是使用关系模式组织数据的结构化数据库系统。</p>
+<p>非关系型数据库（NoSQL）是一类用于存储和管理非结构化数据的数据库系统。</p>
+<p>关系数据库和非关系数据库区别体现在三个方面：数据存储方式不同；扩展方式不同；对事务性的支持不同。具体可参考：<a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/604736447">区别</a></p>
+<p>关系型数据库的实现：Mysql，SQLserver，Oracle等。</p>
+<p>非关系数据库实现：Redis（键值对），Mongodb（文档型），hbase（列存储），neo4j（Graph图像）。</p>
+<h4 id="mysql"><a href="#mysql" class="headerlink" title="mysql"></a>mysql</h4><p>SQL语言的特点：高度非过程化、面向集合操作、可移植性强、简洁灵活、支持三级模式结构、<a target="_blank" rel="noopener" href="https://blog.csdn.net/qq_40036754/article/details/110098896">ACID</a>（原子性，一致性，隔离性，持久性）。</p>
+<p>SQL语言支持三级模式结构，通过外模式对应视图、基本表对应存储文件，以及内模式对应存储文件的方式实现。</p>
+<p>Mysql默认不支持中文，在my.ini中配置编码<code>character-set-server=utf8</code>或，编写sql代码时加上<code>DEFAULT CHARSET=UTF8</code>。Mysql默认localhost本地连接，root为最高权限用户，默认数据库引擎为Innodb（支持事务，行级锁，外键，但是占用空间大）。</p>
+<p><strong>注释</strong>：–，&#x2F;**&#x2F;</p>
+<p>数据库数值类型：tinyint(1byte)、smallint(2byte)、int(4byte)、float(4byte)、double(8byte)、decimal、varchar(0-65535)、text文本串、null</p>
+<p>date：YYYY-MM-DD</p>
+<p>time:  HH:mm:ss</p>
+<p>datetime：YYYY-MMM-DD HH:mm:ss</p>
+<p>timestamp：时间戳，1970到现在的毫秒数</p>
+<p>文档：<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.2/en/non-typed-operators.html">reference</a></p>
+<h5 id="DDL定义"><a href="#DDL定义" class="headerlink" title="DDL定义"></a>DDL定义</h5><p>数据定义语言（DDL）：create，drop，alter</p>
+<p>创建数据库：<code>create database 数据库名</code></p>
+<p>切换数据库：USE DATABASE	</p>
+<p>修改表：<code>alter table &#39;表名&#39; rename as xxx</code></p>
+<p>增加字段：<code>alter table &#39;表名&#39; add Phone INT(11)</code></p>
+<p>修改字段：<code>alter table &#39;表名&#39; modify Phone VARCHAR(11)</code>；</p>
+<p>修改字段名：<code>alter table &#39;表名&#39; change Phone Phone1 INT(11)</code></p>
+<p>删除字段：<code>alter table &#39;表名&#39; drop Phone INT(11)</code></p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">--创建表---</span></span><br><span class="line"><span class="keyword">CREATE TABLE</span> `categoryin`</span><br><span class="line">(</span><br><span class="line">categoryin_id <span class="type">INT</span>(<span class="number">20</span>) <span class="keyword">NOT NULL</span> AUTO_INCREMENT COMMENT <span class="string">&#x27;收入分类id&#x27;</span>,</span><br><span class="line">categoryin_name <span class="type">VARCHAR</span>(<span class="number">20</span>) <span class="keyword">CHARACTER SET</span> utf8 COMMENT <span class="string">&#x27;收入分类名&#x27;</span>,</span><br><span class="line"><span class="keyword">PRIMARY KEY</span> (categoryin_id)</span><br><span class="line">)</span><br><span class="line">ENGINE<span class="operator">=</span>INNODB AUTO_INCREMENT<span class="operator">=</span><span class="number">3</span> <span class="keyword">CHARACTER SET</span> <span class="operator">=</span> utf8 COMMENT<span class="operator">=</span><span class="string">&#x27;收入分类&#x27;</span>;</span><br></pre></td></tr></table></figure>
+
+<h5 id="DML操作管理"><a href="#DML操作管理" class="headerlink" title="DML操作管理"></a>DML操作管理</h5><p>数据操作语言（DML）：insert , delete , update，truncate</p>
+<p><code>insert into 表名 (字段1,字段2) values(值1，值2);</code></p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">INSERT INTO</span> `categoryin` <span class="keyword">VALUES</span> (<span class="number">1</span>,<span class="string">&#x27;工资&#x27;</span>);</span><br><span class="line"><span class="keyword">INSERT INTO</span> `categoryin` <span class="keyword">VALUES</span> (<span class="number">2</span>,<span class="string">&#x27;彩票&#x27;</span>);</span><br></pre></td></tr></table></figure>
+
+<p><code>update 表名 set &#39;字段1&#39;=&#39;值1&#39;,&#39;字段2&#39;=&#39;值2&#39; where id=xxx; </code></p>
+<p>where条件运算符：&#x3D;，!&#x3D;(&lt;&gt;)， &gt;，&lt;，between  and，and，or。</p>
+<p><code>delete from 表名 where [条件]</code></p>
+<p>清空表（自增变量归0）：<code>truncate table &#39;表名&#39;</code></p>
+<h5 id="DQL查询"><a href="#DQL查询" class="headerlink" title="DQL查询"></a>DQL查询</h5><p>数据查询语言（DQL）：select</p>
+<p><code>select 字段1,字段2 from 表名 as 别名</code></p>
+<p>字段去重，<code>select distinct &#39;字段&#39; from 表名</code></p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">--查询系统版本</span></span><br><span class="line"><span class="keyword">select</span> version();</span><br><span class="line"><span class="comment">--计算</span></span><br><span class="line"><span class="keyword">select</span> <span class="number">2</span><span class="operator">*</span><span class="number">3</span>;</span><br><span class="line"><span class="comment">--查询变量</span></span><br><span class="line"><span class="keyword">select</span> @<span class="variable">@auto_increment_increment</span></span><br><span class="line"><span class="comment">--函数</span></span><br><span class="line"><span class="keyword">select</span> 函数</span><br></pre></td></tr></table></figure>
+
+<p>模糊查询：</p>
+<p><code>select 字段 from 表名 where xxx like &#39;a__&#39;</code></p>
+<p><code>select 字段 from 表名 where xxx like &#39;%a%&#39;</code></p>
+<p><code>select 字段 from 表名 where xxx in (xxx,xxx,xxx)</code></p>
+<p><code>select 字段 from 表名 where xxx is &#39;xxx&#39;</code></p>
+<p>多表查询：</p>
+<p>联接查询：<code>join 表名 as 别名 on [条件]</code></p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">select</span>  mi.in_id, mi.single_in, mi.zhanghu_id,   		        	 mi.categoryin_id, mi.date, mi.beizhu,</span><br><span class="line">        z.zhanghu_name,z.zhanghu_money,</span><br><span class="line">        z.create_time,</span><br><span class="line">        cin.categoryin_name</span><br><span class="line">        <span class="keyword">from</span> moneyin <span class="keyword">as</span> mi</span><br><span class="line">        <span class="keyword">join</span> zhanghu <span class="keyword">as</span> z</span><br><span class="line">        <span class="keyword">on</span> mi.zhanghu_id<span class="operator">=</span>z.zhanghu_id</span><br><span class="line">        <span class="keyword">join</span> categoryin cin</span><br><span class="line">        <span class="keyword">on</span> mi.categoryin_id<span class="operator">=</span>cin.categoryin_id</span><br></pre></td></tr></table></figure>
+
+<p>inner join：只返回两个表中联结字段相等的行。</p>
+<p>left join：返回左表所有值，即使没有匹配(使用null填充)。</p>
+<p>right join：返回右表所有值，即使没有匹配(使用null填充)。</p>
+<p>注意顺序：</p>
+<p>where指定结果满足条件；</p>
+<p>group by按照哪个字段分组 ；</p>
+<p>having过滤分组满足的次要条件；</p>
+<p>order by排序；</p>
+<p>limit分页。</p>
+<p><strong>分页limit和排序order by:</strong></p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">--ASC升序--DESC降序</span></span><br><span class="line"><span class="keyword">where</span> ....</span><br><span class="line"><span class="keyword">order</span> <span class="keyword">by</span> xxx <span class="keyword">desc</span></span><br><span class="line">limit <span class="number">0</span>,<span class="number">10</span></span><br><span class="line"><span class="comment">--limit 起始下标,pageSize页大小</span></span><br></pre></td></tr></table></figure>
+
+<p>子查询：</p>
+<p>在where ..(select …)中嵌套一个查询</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">select</span> sName</span><br><span class="line"><span class="keyword">from</span> Student</span><br><span class="line"><span class="keyword">where</span> sId <span class="keyword">in</span> (<span class="keyword">select</span> <span class="keyword">distinct</span> sId <span class="keyword">from</span> score <span class="keyword">where</span> tId<span class="operator">=</span>(<span class="keyword">select</span> tId <span class="keyword">from</span> teacher <span class="keyword">where</span> tName<span class="operator">=</span><span class="string">&#x27;Alice&#x27;</span>))</span><br></pre></td></tr></table></figure>
+
+<h5 id="DCL控制"><a href="#DCL控制" class="headerlink" title="DCL控制"></a>DCL控制</h5><p>数据控制语言（DCL）：grant，revoke 。</p>
+<h5 id="五个约束"><a href="#五个约束" class="headerlink" title="五个约束"></a>五个约束</h5><p>主键约束（唯一约束）（Primay Key Counstraint）：唯一性，非空性。</p>
+<p>唯一约束（Unique Counstraint）：唯一性，可以空，但只能有一个。</p>
+<p>检查约束 (Check Counstraint)</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">alter table</span> <span class="keyword">user</span></span><br><span class="line"><span class="keyword">add constraint</span> CK_Sex <span class="keyword">check</span> (sex<span class="operator">=</span><span class="string">&#x27;男&#x27;</span> <span class="keyword">or</span> sex<span class="operator">=</span><span class="string">&#x27;女&#x27;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>默认约束 (Default Counstraint)</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">alter table</span> <span class="keyword">user</span></span><br><span class="line"><span class="keyword">add constraint</span> df_age <span class="keyword">default</span> (<span class="string">&#x27;0&#x27;</span>) <span class="keyword">for</span> age</span><br></pre></td></tr></table></figure>
+
+<p>外键约束 (Foreign Key Counstraint)</p>
+<h4 id="函数"><a href="#函数" class="headerlink" title="函数"></a>函数</h4><p>usage:  <code>select [函数];</code></p>
+<p>常用函数：</p>
+<p>abs绝对值，floor向下取整，celling向上取整，rand产生0-1随机数，char_length字符串长度，concat拼接，sign符号函数，current_date当前日期，now当前时间，localtime本地时间，sysdate系统时间，md加密。</p>
+<p>first：返回指定的字段中第一个记录的值；</p>
+<p>last：返回指定的字段中最后一个记录的值；</p>
+<p>len：返回文本字段中值的长度；</p>
+<p>聚合函数(计算最大、最小、平均值)：</p>
+<p>count计数</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">select</span> <span class="built_in">count</span>(字段或p<span class="operator">-</span>k) <span class="keyword">from</span> stduent;<span class="comment">--忽略null</span></span><br><span class="line"><span class="keyword">select</span> <span class="built_in">count</span>(<span class="operator">*</span>) <span class="keyword">from</span> student;<span class="comment">--不会忽略null</span></span><br><span class="line"><span class="keyword">select</span> <span class="built_in">count</span>(<span class="number">1</span>) <span class="keyword">from</span> student;<span class="comment">--不忽略null，本质：计算行数</span></span><br></pre></td></tr></table></figure>
+
+<p>sum求和；avg求平均；max；min</p>
+<p>select sum(‘字段’) as 总和 from 表;<br>select avg(‘字段’) as 平均 from 表;<br>select max(‘字段’) as 最大 from 表;<br>select min(‘字段’) as 最小 from 表;</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">--查询不同课程的平均分&gt;80，最高分，最低分</span></span><br><span class="line"><span class="keyword">select</span> subjectName,<span class="built_in">avg</span>(studentResult) <span class="keyword">as</span> 平均分,<span class="built_in">max</span>(studentResult) <span class="keyword">as</span> 最高分,<span class="built_in">min</span>(studentResult) <span class="keyword">as</span> 最低分 </span><br><span class="line"><span class="keyword">from</span> <span class="keyword">result</span> r</span><br><span class="line"><span class="keyword">inner</span> <span class="keyword">join</span> <span class="string">&#x27;subject&#x27;</span> sub </span><br><span class="line"><span class="keyword">on</span> r.<span class="string">&#x27;subjectNo&#x27;</span><span class="operator">=</span>sub.<span class="string">&#x27;subjectNo&#x27;</span></span><br><span class="line"><span class="comment">--根据不同课程分组</span></span><br><span class="line"><span class="keyword">group</span> <span class="keyword">by</span> r.<span class="string">&#x27;subjectNo&#x27;</span></span><br><span class="line"><span class="keyword">having</span> 平均分<span class="operator">&gt;</span><span class="number">80</span></span><br></pre></td></tr></table></figure>
+
+<h4 id="事务"><a href="#事务" class="headerlink" title="事务"></a>事务</h4><p>数据库事务(Transaction)：指由一个或多个数据库操作组成的逻辑单位。</p>
+<p>mysql默认开启事务自动提交！</p>
+<p><code>set autocommit=0;</code>设置手动提交事务。</p>
+<p><code>start transaction</code>开启事务。</p>
+<p><code>commit</code>事务提交，事务一旦提交，数据将持久化，回滚也无法恢复。</p>
+<p><code>rollback</code>事务回滚。</p>
+<p><strong>事务原则ACID</strong></p>
+<p><a target="_blank" rel="noopener" href="https://blog.csdn.net/qq_40036754/article/details/110098896">ACID</a>（原子性，一致性，隔离性，持久性）。</p>
+<p>原子性atomic：事务要么所有的操作都执行成功,要么所有的操作都不执行,保证数据库的一致性和完整性。</p>
+<p>一致性consistency：事务完成后符合逻辑运算，数据前后状态要一致。</p>
+<p>持久性durability：事务没有提交则数据恢复原状，事务提交则数据不可逆，不会因宕机外部因素丢失数据。</p>
+<p>隔离性isolation：排除其他事务对本次事务的影响。</p>
+<p><strong>事务隔离级别</strong></p>
+<p>脏读：一个事务读取另一个事务未提交的数据。</p>
+<p>不可重复读：一次事务内多次读取某行的数据不同。</p>
+<p>虚读(幻读)：一次事务中读取了其他事务插入的数据。</p>
+<p> 4 种隔离级别：读未提交 (READ UNCOMMITTED)、读已提交 (READ COMMITTED)、可重复读 (REPEATABLE READ)、串行化 (SERIALIZABLE)。</p>
+<table>
+<thead>
+<tr>
+<th>隔离级别</th>
+<th>脏读</th>
+<th>不可重复读</th>
+<th>幻读</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>读未提交</td>
+<td>可能</td>
+<td>可能</td>
+<td>可能</td>
+</tr>
+<tr>
+<td>读提交</td>
+<td>不可能</td>
+<td>可能</td>
+<td>可能</td>
+</tr>
+<tr>
+<td>可重复读</td>
+<td>不可能</td>
+<td>不可能</td>
+<td>可能</td>
+</tr>
+<tr>
+<td>串行化</td>
+<td>不可能</td>
+<td>不可能</td>
+<td>不可能</td>
+</tr>
+</tbody></table>
+<h4 id="索引"><a href="#索引" class="headerlink" title="索引"></a>索引</h4><p>索引定义：：Index是帮助MySQL高效获取数据的数据结构。<br>索引作用：通过索引可以大大的提高数据库的检索速度，提高数据库的性能。</p>
+<h5 id="索引类型"><a href="#索引类型" class="headerlink" title="索引类型"></a>索引类型</h5><p>唯一索引unique：唯一，可重复(多个列都可以标识为unique)</p>
+<p>主键索引primary：唯一，不可重复(一张表只能有一个)。定义表主键的时候，会自动创建主键索引。</p>
+<p>常规索引key：默认		</p>
+<p>全文索引FullText：快速定位数据。</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">--1、创建表时添加索引</span></span><br><span class="line"><span class="comment">--2、alter </span></span><br><span class="line"><span class="keyword">alter table</span> 表名 <span class="keyword">add</span> Index_TYPE index <span class="string">&#x27;索引名&#x27;</span>(<span class="string">&#x27;字段&#x27;</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">--3、create</span></span><br><span class="line"><span class="comment">-- 索引名：id_表名_字段名</span></span><br><span class="line"><span class="keyword">create</span> index 索引名 <span class="keyword">on</span> 表(<span class="string">&#x27;字段&#x27;</span>);</span><br></pre></td></tr></table></figure>
+
+<p>聚集索引clustered index：表中各行的物理顺序与键值的逻辑顺序相同，每个表只能有一个。在聚集索引中，表中各行的物理顺序与键值的逻辑（索引）顺序相同。表只能包含一个聚集索引。</p>
+<p>非聚集索引：非聚集索引指定表的逻辑顺序，数据存储在一个位置，索引存储在另一个位置，索引中包含指向数据存储位置的指针。</p>
+<p>一个表只能创建1个聚集索引，多个非聚集索引。设置某列为主键，该列就默认为聚集索引。</p>
+<p>索引数据结构：InnoDB使用聚集索引，数据记录本身被存于一棵B+树的叶子节点上，同一个叶子节点内的各条数据记录按主键顺序存放。每当有一条新的记录插入时，MySQL会根据其主键将其插入适当的节点和位置，如果页面达到装载因子，则开辟一个新的页（节点）。</p>
+<h4 id="权限与DCL"><a href="#权限与DCL" class="headerlink" title="权限与DCL"></a>权限与DCL</h4><p>数据库mysql中user表记录了root、mysql.sys、mysql.session等用户的操作权限、访问主机host（默认localhost，只能本地连接）和各自密码(加密)。其中，root用户为最高权限用户，只有root有grant授权权限。</p>
+<p>创建用户：<code>create user xxx identified by &#39;PASSWORD&#39;;</code></p>
+<p>删除用户：<code>drop user xxx;</code></p>
+<p>修改密码：<code>update user set password=&#39;123456&#39; where user=&#39;root&#39;;</code></p>
+<p><code>set password for root = password(&#39;123456&#39;);</code></p>
+<p>修改当前用户密码：<code>set password = password(&#39;123456&#39;);</code></p>
+<p>重命名用户：<code>rename user xxx to xx;</code></p>
+<p><u>数据控制语言（DCL）：grant，revoke 。</u></p>
+<p>授权：<code>grant 某权限[all privileges] on 库.表 to 用户; </code></p>
+<p>查看权限：<code>show grants for xxx</code></p>
+<p>特殊的<code>show grants for root@localhost</code></p>
+<p>撤销权限：<code>revoke 权限[privileges] on 库.表(*.*) from 用户;</code></p>
+<p>当出现1130-host “xxx” is not allowed to connetced to this Mysql错误提示，表示访问拒绝非本地连接，需要修改host为%，可执行以下步骤。</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">--1. use mysql;</span></span><br><span class="line"><span class="comment">--2. update user set host=&#x27;%&#x27; where user=&#x27;root&#x27;;</span></span><br><span class="line"><span class="comment">--3. flush privileges;</span></span><br><span class="line"><span class="comment">/*在不重启mysql下使修改生效*/</span></span><br></pre></td></tr></table></figure>
+
+<h4 id="备份恢复"><a href="#备份恢复" class="headerlink" title="备份恢复"></a>备份恢复</h4><p><strong>备份</strong></p>
+<p>方式一、物理拷贝</p>
+<p>直接将mysql中的data目录下的文件数据拷贝出去。</p>
+<p>方式二、mysqldump命令</p>
+<p><code>mysqldump -h 主机 -u 用户 -p 密码 数据库 表名&gt; 导出位置/xx.sql </code></p>
+<p><code>mysqldump -h 主机 -u 用户 -p 密码 数据库&gt; 导出位置/xx.sql </code></p>
+<p>例：<code>mysqldump -u root -p 123456 mydb &gt; /home/db.bak</code></p>
+<p>方式三、sqlyog可视化导出转储</p>
+<p><strong>恢复</strong></p>
+<p>登录数据库，使用source命令导入备份的sql或bak数据。</p>
+<p><code>source 备份文件</code></p>
+<p>或未登录下</p>
+<p><code>mysqldump -h 主机 -u 用户 -p 密码 数据库&lt; xx.sql </code></p>
+<h4 id="数据库设计"><a href="#数据库设计" class="headerlink" title="数据库设计"></a>数据库设计</h4><p>良好的设计将节省内存，提高查询速度，便于系统开发。</p>
+<p>注意点：表名命名清晰、表结构合理、表关系(实体关系)设计、字段命名规范(不要大小写，统一小写加下划线)、字段类型及长度、主键设计、数据库引擎使用(通常为innodb)、字符集规范utf8。</p>
+<h4 id="三大范式"><a href="#三大范式" class="headerlink" title="三大范式"></a>三大范式</h4><p>数据库三大范式包含：</p>
+<p><strong>第一范式(1NF)</strong>：属性不可分割，每一列都是不可分的原子数据项。</p>
+<p><strong>第二范式(2NF)</strong>：满足第一范式，且不存在部分依赖，每一列必须和主键相关。非码属性必须完全依赖于候选码。</p>
+<p><strong>第三范式(3NF)</strong>：满足第二范式，且不存在传递依赖，每一列必须和主键直接相关，不存在间接相关。任何非主属性不依赖于其它非主属性，即在2NF基础上消除传递依赖。</p>
+<p>设计注意事项：关联性查询最好不要超过三张表，设计时应该考虑性能与规范的问题。</p>
+<h4 id="JDBC"><a href="#JDBC" class="headerlink" title="JDBC"></a>JDBC</h4><p>Java DataBase Connectivity（Java数据库连接），是 JavaEE 平台下的技术规范， 定义了在 Java 语言中连接数据库，执行数据库操作的标准 ，可以为多种关系数据库提供统一访问，其本质是sun公司制定的一套接口。</p>
+<p>因为每一个数据库的底层实现原理都不一样，每一个数据库产品都有自己独特的实现原理！所以为了方便java的开发，制定一个统一的连接数据库的规范势在必行，这就是JDBC。只要数据库厂商面向JDBC编写驱动，就能让开发者使用JDBC方便地操作各种数据库。</p>
+<p>其中，java.sql.*；javax.sql.*里定义了与数据库操作有关的接口和方法。mysql-connector-java-8.0.11.jar包是标准JDBC的驱动程序，用于连接数据库。JdbcUtils工具类封装加载驱动，获取连接，释放资源。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//加载驱动，执行静态代码块</span></span><br><span class="line">Class.forName(<span class="string">&quot;com.mysql.jdbc.Driver&quot;</span>);</span><br><span class="line"><span class="comment">//url，数据库信息</span></span><br><span class="line">String url=<span class="string">&quot;jdbc:mysql://localhost:3360/数据库?useSSL=true&amp;</span></span><br><span class="line"><span class="string">   characterEncoding=utf-8 &amp; serverTimezone=Asia/Shanghai&quot;</span>;</span><br><span class="line">String user=<span class="string">&quot;root&quot;</span>;</span><br><span class="line">String password=<span class="string">&quot;123456&quot;</span>;</span><br><span class="line"><span class="comment">//数据库连接对象</span></span><br><span class="line"><span class="type">Connection</span> <span class="variable">connection</span> <span class="operator">=</span></span><br><span class="line">DriverManager.getConnection(url,user,password);</span><br><span class="line"><span class="comment">//定义statement对象</span></span><br><span class="line">Statement statement=connection.createStatement();</span><br><span class="line"><span class="type">String</span> <span class="variable">sql</span> <span class="operator">=</span> <span class="string">&quot;select * from user&quot;</span>;</span><br><span class="line"><span class="comment">//定义结果集</span></span><br><span class="line"><span class="type">ResultSet</span> <span class="variable">resultSet</span> <span class="operator">=</span> statement.executeQuery(sql);</span><br><span class="line"><span class="keyword">while</span>(resultSet.next())&#123;</span><br><span class="line"> System.ou.println(<span class="string">&quot;id=&quot;</span>+resultSet.getObject(<span class="string">&quot;id&quot;</span>));</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">//释放连接</span></span><br><span class="line">resultSet.close();</span><br><span class="line">statement.close();</span><br><span class="line">connection.close();</span><br><span class="line"><span class="comment">//jdbcUtils.release(connetcion,statement,resultSet);</span></span><br></pre></td></tr></table></figure>
+
+<p>oracle数据库连接：<code>jdbc:oracle:thin:@//&lt;host&gt;:&lt;port&gt;/&lt;SERVICE_NAME&gt; </code></p>
+<p>sid连接：<code>jdbc:oracle:thin:@localhost:1521:sid</code></p>
+<p><a target="_blank" rel="noopener" href="https://blog.csdn.net/qq_42588990/article/details/111803099">JDBC参考资料</a></p>
+<h4 id="SQL注入问题"><a href="#SQL注入问题" class="headerlink" title="SQL注入问题"></a>SQL注入问题</h4><p>指攻击者在查询信息的结尾上添加额外的SQL语句以实现非法操作，执行非授权的任意查询，实质是web应用对用户输入的数据合法性判断不严。</p>
+<p>Statement 采取直接编译 SQL 语句的方式，扔给数据库去执行，而 PreparedStatement 则先将 SQL 语句预编译一遍，再填充参数，这样效率会高一些。</p>
+<p>Statement对象可能进行字符串与变量的拼接，很容易进行 SQL 注入攻击。采用PreparedStatement访问数据库不仅能防止sql注入，还是预编译的，不用重新编译整个sql语句，效率高。此外执行查询语句得到的结果集是离线的，连接关闭后，仍然可以访问结果集。</p>
+<p>注意：PreparedStatement防止sql注入实质是将传入的参数看作字符串处理。${}是拼接，#{}整体当做字符串处理。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//删除表中id=1且name=admin的记录</span></span><br><span class="line"></span><br><span class="line">Class.forName(com.mysql.jdbc.Driver);     </span><br><span class="line"><span class="type">Connection</span> <span class="variable">con</span> <span class="operator">=</span> DriverManager.getConnection(</span><br><span class="line">    <span class="string">&quot;jdbc:mysql://localhost:3306/xxx...&quot;</span>); </span><br><span class="line"><span class="comment">//以？作为占位符，值待设置</span></span><br><span class="line"><span class="type">String</span> <span class="variable">sql</span> <span class="operator">=</span> <span class="string">&quot;delete from user where id=? and name=?&quot;</span>;</span><br><span class="line"><span class="comment">//创建PreparedStatement时就传入sql语句，实现了预编译 </span></span><br><span class="line"><span class="type">PreparedStatement</span> <span class="variable">p</span> <span class="operator">=</span> con.prepareStatement(sql);    </span><br><span class="line"><span class="comment">//传入参数</span></span><br><span class="line">p.setString(<span class="number">1</span>,<span class="string">&quot;1&quot;</span>);</span><br><span class="line">p.setString(<span class="number">2</span>,<span class="string">&quot;admin&quot;</span>);</span><br><span class="line"><span class="comment">//设置sql语句的占位符的值，注意第一个参数位置是1不是0</span></span><br><span class="line">p.execute(); <span class="comment">//执行</span></span><br></pre></td></tr></table></figure>
+
+<p>同时，mybatis-plus框架也会进行sql的预编译。Mybatis（plus）使用参数化查询，<code>#&#123;xxx&#125;</code> 是参数化查询的占位符，它将传入的参数插入到占位符中，而不会将其解释为 SQL 代码。在自定义查询语句时，为确保参数化查询，须使用 <code>@Param</code> 注解将参数传递给 sql查询。这些措施让Mybatis-plus能防止sql注入。</p>
+<p><a target="_blank" rel="noopener" href="https://blog.csdn.net/QGhurt/article/details/107012843">文章：PreparedStatement防止SQL注入原因</a></p>
+<p>​			<a target="_blank" rel="noopener" href="https://blog.csdn.net/yanghezheng/article/details/133156660">MybatisPlus如何解决SQL注入</a></p>
+<p>​			<a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/652655607">Mybatis-plus sql注入及防止sql注入详解</a></p>
+<h4 id="DBCP数据库连接池"><a href="#DBCP数据库连接池" class="headerlink" title="DBCP数据库连接池"></a>DBCP数据库连接池</h4><p>DBCP连接池提高资源利用率，避免重复创建和销毁连接资源，减少系统开销。使用DBCP连接池后，免去了编写连接数据库的代码。使用DBCP需要导入dbcp相关jar包，导入依赖到项目中。</p>
+<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">commons-dbcp-1.4.jar</span><br><span class="line">commons-pool-1.5.4jar</span><br></pre></td></tr></table></figure>
+
+
+<p>创建多个dbcp.properties文件，存储多个不同的连接池</p>
+<p>连接池的工作原理：<br>①使用连接池前：用jdbc连接数据库时，先getConnection获取连接，用完后要release释放连接，再次连接重复前两步，对程序性能影响很大。<br>②使用连接池后：在程序开始之前，先创建几个连接，将连接放入到连接池中，连接池中缓存了一定量的Connection对象，当用户需要使用连接时，从连接池中获取，使用完毕之后将连接还回连接池。</p>
+<p>连接池的种类：DBCP，C3P0，Druid，Tmcat内置连接池等。</p>
+<p>dhcp配置:</p>
+<figure class="highlight properties"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">#导入dbcp的配置文件dbcp.properties</span></span><br><span class="line"><span class="attr">driverclassName</span>=<span class="string">com.mysql.jbcp.Driver</span></span><br><span class="line"><span class="attr">url</span>=<span class="string">jdbc:mysql://localhost:3306/xxx?useUnicode=true</span></span><br><span class="line"><span class="attr">&amp;characterEncoding</span>=<span class="string">utf-8</span></span><br><span class="line"><span class="attr">user</span>=<span class="string">root</span></span><br><span class="line"><span class="attr">password</span>=<span class="string">123456</span></span><br><span class="line"><span class="attr">initialSize</span>=<span class="string">10 #初始连接数量</span></span><br><span class="line"><span class="attr">maxActive</span>=<span class="string">50 #最大活跃连接数量</span></span><br><span class="line"><span class="attr">maxIdle</span>=<span class="string">20 #最大空间连接数</span></span><br><span class="line"><span class="attr">minIdle</span>=<span class="string">5 #最小空间连接数</span></span><br><span class="line"><span class="attr">maxWait</span>=<span class="string">60000 </span></span><br><span class="line"><span class="comment">#最大等待时间ms（毫秒），从连接池获取连接，如果连接池空了，等待的最大时间</span></span><br><span class="line"><span class="attr">connectionProperties</span>=<span class="string">useUnicode=true;characterEncoding=utf-8</span></span><br><span class="line"><span class="attr">defaultAutoCommit</span>=<span class="string">true</span></span><br><span class="line"><span class="attr">defaultTransactionIsolation</span>=<span class="string">READ_COMMITTED</span></span><br></pre></td></tr></table></figure>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">InputStream</span> <span class="variable">in</span> <span class="operator">=</span> xxx.class.getClassLoader().</span><br><span class="line">    getResourceAsStream(<span class="string">&quot;dbcp.properties&quot;</span>);</span><br><span class="line"><span class="type">Properties</span> <span class="variable">pro</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Properties</span>();</span><br><span class="line">pro.load(in);</span><br><span class="line"><span class="comment">//声明连接池</span></span><br><span class="line"><span class="keyword">static</span> DataSource datasource=<span class="literal">null</span>;</span><br><span class="line"><span class="comment">//创建连接池</span></span><br><span class="line">datasource=BasicDataSourceFactory.createDataSource(pro);</span><br><span class="line"><span class="comment">//从连接池获取连接</span></span><br><span class="line">conn=datasource.getConnection()；</span><br></pre></td></tr></table></figure>
+
+<p><a target="_blank" rel="noopener" href="https://blog.csdn.net/weixin_43908649/article/details/110239301">DBCP参考资料</a></p>
+
+      
+    </div>
+    <footer class="entry-meta entry-footer">
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/tech-posts/categories/db/">db</a>
+
+      
+      
+    </footer>
+    <hr class="entry-footer-hr">
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/tech-posts/2023/1225/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">上一篇</strong>
+      <div class="article-nav-title">
+        
+          Mybatis
+        
+      </div>
+    </a>
+  
+  
+    <a href="/tech-posts/2023/1211/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">下一篇</strong>
+      <div class="article-nav-title">linux正则表达式与三剑客</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+<!-- Table of Contents -->
+
+  <aside id="sidebar">
+    <div id="toc" class="toc-article">
+    <strong class="toc-title">文章目录</strong>
+    
+      <ol class="nav"><li class="nav-item nav-level-4"><a class="nav-link" href="#sql%E4%B8%8Enosql"><span class="nav-number">1.</span> <span class="nav-text">sql与nosql</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#mysql"><span class="nav-number">2.</span> <span class="nav-text">mysql</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#DDL%E5%AE%9A%E4%B9%89"><span class="nav-number">2.1.</span> <span class="nav-text">DDL定义</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#DML%E6%93%8D%E4%BD%9C%E7%AE%A1%E7%90%86"><span class="nav-number">2.2.</span> <span class="nav-text">DML操作管理</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#DQL%E6%9F%A5%E8%AF%A2"><span class="nav-number">2.3.</span> <span class="nav-text">DQL查询</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#DCL%E6%8E%A7%E5%88%B6"><span class="nav-number">2.4.</span> <span class="nav-text">DCL控制</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E4%BA%94%E4%B8%AA%E7%BA%A6%E6%9D%9F"><span class="nav-number">2.5.</span> <span class="nav-text">五个约束</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%87%BD%E6%95%B0"><span class="nav-number">3.</span> <span class="nav-text">函数</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BA%8B%E5%8A%A1"><span class="nav-number">4.</span> <span class="nav-text">事务</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%B4%A2%E5%BC%95"><span class="nav-number">5.</span> <span class="nav-text">索引</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E7%B4%A2%E5%BC%95%E7%B1%BB%E5%9E%8B"><span class="nav-number">5.1.</span> <span class="nav-text">索引类型</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%9D%83%E9%99%90%E4%B8%8EDCL"><span class="nav-number">6.</span> <span class="nav-text">权限与DCL</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%A4%87%E4%BB%BD%E6%81%A2%E5%A4%8D"><span class="nav-number">7.</span> <span class="nav-text">备份恢复</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E8%AE%A1"><span class="nav-number">8.</span> <span class="nav-text">数据库设计</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%B8%89%E5%A4%A7%E8%8C%83%E5%BC%8F"><span class="nav-number">9.</span> <span class="nav-text">三大范式</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#JDBC"><span class="nav-number">10.</span> <span class="nav-text">JDBC</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#SQL%E6%B3%A8%E5%85%A5%E9%97%AE%E9%A2%98"><span class="nav-number">11.</span> <span class="nav-text">SQL注入问题</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#DBCP%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%9E%E6%8E%A5%E6%B1%A0"><span class="nav-number">12.</span> <span class="nav-text">DBCP数据库连接池</span></a></li></ol>
+    
+    </div>
+  </aside>
+</section>
+        
+      </div>
+
+    </div>
+    <!-- <nav id="mobile-nav">
+  
+    <a href="/tech-posts/" class="mobile-nav-link">Home</a>
+  
+    <a href="/tech-posts/archives" class="mobile-nav-link">Archives</a>
+  
+    <a href="/tech-posts/categories" class="mobile-nav-link">Categories</a>
+  
+</nav> -->
+    <footer id="footer" class="site-footer">
+  
+
+  <div class="clearfix container">
+      <div class="site-info">
+	      &copy; 2020-2026 技术文章 版权所有.
+        
+            <span id="busuanzi_container_site_uv">
+              访客量:<span id="busuanzi_value_site_uv"></span> 
+              访问量:<span id="busuanzi_value_site_pv"></span>
+            </span>
+          
+      </div>
+      <div class="site-credit">
+        Theme by <a href="https://github.com/iTimeTraveler/hexo-theme-hipaper" target="_blank">hipaper</a>
+      </div>
+  </div>
+</footer>
+
+
+<!-- min height -->
+
+<script>
+    var wrapdiv = document.getElementById("wrap");
+    var contentdiv = document.getElementById("content");
+
+    wrapdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+    contentdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+
+
+    <!-- headerblur min height -->
+    
+    
+</script>
+    
+<div style="display: none;">
+  <script src="https://s11.cnzz.com/z_stat.php?id=1260716016&web_id=1260716016" language="JavaScript"></script>
+</div>
+
+<!-- mathjax config similar to math.stackexchange -->
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+</script>
+
+<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  
+<link rel="stylesheet" href="/tech-posts/fancybox/jquery.fancybox.css">
+
+  
+<script src="/tech-posts/fancybox/jquery.fancybox.pack.js"></script>
+
+
+
+
+<script src="/tech-posts/js/script.js"></script>
+
+
+<script src="/tech-posts/js/bootstrap.js"></script>
+
+
+<script src="/tech-posts/js/main.js"></script>
+
+
+
+
+
+
+
+
+
+	<!-- <script async src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.mini.js"></script>-->
+	<script defer src="https://cn.vercount.one/js"></script>
+	</script>
+
+
+
+
+
+
+  </div>
+
+  <a id="rocket" href="#top" class=""></a>
+  <script type="text/javascript" src="/js/totop.js" async=""></script>
+</body>
+</html>

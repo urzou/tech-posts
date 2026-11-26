@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  <title>linux进阶 | 技术文章</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  
+  
+  
+  
+  <meta name="description" content="本篇介绍linux日志管理、内核升级、数据备份与恢复的相关内容。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="linux进阶">
+<meta property="og:url" content="https://urzou.github.io/tech-posts/2023/1114/index.html">
+<meta property="og:site_name" content="技术文章">
+<meta property="og:description" content="本篇介绍linux日志管理、内核升级、数据备份与恢复的相关内容。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2023-11-14T01:11:52.000Z">
+<meta property="article:modified_time" content="2026-10-03T02:34:33.165Z">
+<meta name="twitter:card" content="summary">
+  
+  <link rel="icon" href="/tech-posts/images/logo_sail.png">
+  
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans|Montserrat:700" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic" rel="stylesheet" type="text/css">
+  <link href="//cdn.bootcss.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+  <style type="text/css">
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/9749f0/00000000000000000001008f/27/l?subset_id=2&fvd=n5) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/90cf9f/000000000000000000010091/27/l?subset_id=2&fvd=n7) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/8a5494/000000000000000000013365/27/l?subset_id=2&fvd=n4) format("woff2");font-weight:lighter;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/d337d8/000000000000000000010095/27/l?subset_id=2&fvd=i4) format("woff2");font-weight:400;font-style:italic;}</style>
+    
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Yanone+Kaffeesatz%3A200%2C300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Oswald%3A300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+  
+<link rel="stylesheet" href="/tech-posts/css/style.css">
+
+
+  
+<script src="/tech-posts/js/jquery-3.1.1.min.js"></script>
+
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="/tech-posts/css/bootstrap.css" >
+  <link rel="stylesheet" href="/tech-posts/css/fashion.css" >
+  <link rel="stylesheet" href="/tech-posts/css/glyphs.css" >
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/tech-posts/atom.xml" title="技术文章" type="application/atom+xml">
+</head>
+
+
+
+  <body data-spy="scroll" data-target="#toc" data-offset="50">
+
+
+  
+
+<script>
+	//-------------------------------------------------------------------------------------
+	function switchLang(){
+	  const path = window.location.pathname;
+	  if ( path.startsWith('/zh-CN/') || path === '/zh-CN' ){
+	    //switch zh-CN to EN
+	    const newPath = path.replace(/^\/zh-CN/, ' ') || '/';
+	    window.location.href = newPath;
+	  }else{
+	    //switch EN to zh-CN
+	    window.location.href = '/zh-CN' + (path === '/' ? '/' : path);
+	  }
+	}
+	//---------------------------------------------------------------------------------------
+</script>
+
+<header id="allheader" class="site-header" role="banner" 
+   >
+  <div class="clearfix container">
+      <div class="site-branding">
+
+          <h1 class="site-title">
+            
+              <a href="/tech-posts/" title="技术文章" rel="home"> 技术文章 </a>
+            
+          </h1>
+          
+          
+            
+          <nav id="main-navigation" class="main-navigation" role="navigation">
+            <a class="nav-open">Menu</a>
+            <a class="nav-close">Close</a>
+
+            <div class="clearfix sf-menu">
+              <ul id="main-nav" class="menu sf-js-enabled sf-arrows"  style="touch-action: pan-y;">
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/"> <a class="" href="/tech-posts/">首页</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="archives"> <a class="" href="/tech-posts/archives">归档</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="categories"> <a class="" href="/tech-posts/categories">分类</a> </li>
+                    
+              </ul>
+            </div>
+          </nav>
+
+      </div>
+  </div>
+</header>
+
+
+  <div id="container">
+    <div id="wrap">
+            
+      <div id="content" class="outer">
+        
+          <section id="main" style="float:none;"><article id="post-linux进阶" style="width: 66%; float:left;" class="article article-type-post" itemscope itemprop="blogPost" >
+  <div id="articleInner" class="clearfix post-1016 post type-post status-publish format-standard has-post-thumbnail hentry category-template-2 category-uncategorized tag-codex tag-edge-case tag-featured-image tag-image tag-template">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="thumb" class="article-title" itemprop="name">
+      linux进阶
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-meta">
+      
+	<a href="/tech-posts/2023/1114/" class="article-date">
+	  <time datetime="2023-11-14T01:11:52.000Z" itemprop="datePublished">十一月 14, 2023</time>
+	</a>
+
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/tech-posts/categories/linux/">linux</a>
+ 
+      
+	<span id="busuanzi_container_page_pv">
+	  本文访问量: <i id="busuanzi_value_page_pv"></i>
+	</span>
+
+    </div>
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>本篇介绍linux日志管理、内核升级、数据备份与恢复的相关内容。<span id="more"></span></p>
+<p>linux系统文件结构：</p>
+<p>&#x2F; 根目录<br>&#x2F;bin 存放必要的命令<br>&#x2F;boot 存放内核以及启动所需的文件<br>&#x2F;dev 存放设备文件<br>&#x2F;etc 存放系统配置文件<br>&#x2F;home 普通用户的宿主目录，用户数据存放在其主目录中lib 存放必要 的运行库<br>&#x2F;mnt 存放临时的映射文件系统，通常用来挂载使用<br>&#x2F;proc 存放存储进程和系统信息<br>&#x2F;root 超级用户的主目录<br>&#x2F;sbin 存放系统管理程序<br>&#x2F;tmp 存放临时文件<br>&#x2F;usr 存放应用程序，命令程序文件、程序库、手册和其它文档。<br>&#x2F;var 系统默认日志存放目录录</p>
+<h4 id="日志管理"><a href="#日志管理" class="headerlink" title="日志管理"></a>日志管理</h4><p>rsyslogd日志管理服务，配置文件&#x2F;etc&#x2F;rsyslog.conf，各日志文件有：</p>
+<p>&#x2F;var&#x2F;log&#x2F;boot.log系统启动日志</p>
+<p>&#x2F;var&#x2F;log&#x2F;cron记录定时任务</p>
+<p>&#x2F;var&#x2F;log&#x2F;lastlog记录最后一次登录信息</p>
+<p>&#x2F;var&#x2F;log&#x2F;message记录系统重要信息</p>
+<p>&#x2F;var&#x2F;log&#x2F;secure记录验证授权信息</p>
+<p>&#x2F;var&#x2F;log&#x2F;wtmp和&#x2F;var&#x2F;log&#x2F;btmp 记录登录和失败登录信息</p>
+<p>&#x2F;var&#x2F;tuned&#x2F;ulmp&#x2F;记录当前登录用户的信息</p>
+<h5 id="日志类型"><a href="#日志类型" class="headerlink" title="日志类型"></a>日志类型</h5><p>auth      #pam产生的日志</p>
+<p>authpriv    #ssh\ftp等登录产生的日志</p>
+<p>cron  #时间任务</p>
+<p>kern  #内核</p>
+<p>lpr  #打印</p>
+<p>mail  #邮件</p>
+<p>mark  #服务内部信息</p>
+<p>user  #用户程序信息</p>
+<p>uucp  #主机通信</p>
+<p>local 1-7   #自定义设备</p>
+<h5 id="日志级别"><a href="#日志级别" class="headerlink" title="日志级别"></a>日志级别</h5><p>由低到高：</p>
+<p>debug  调试信息</p>
+<p>info   一般信息</p>
+<p>notice 重要信息</p>
+<p>warning 警告</p>
+<p>err  错误</p>
+<p>crit 严重错误</p>
+<p>alert 修改</p>
+<p>emerge 内核崩溃</p>
+<p>none  不记录</p>
+<h4 id="日志轮替"><a href="#日志轮替" class="headerlink" title="日志轮替"></a>日志轮替</h4><p>创建新的日志文件，删除旧的日志，日志轮替配置文件&#x2F;etc&#x2F;logrotate.conf。日志轮替依赖于系统定时任务，在&#x2F;etc&#x2F;cron.daily&#x2F;目录下有logrotate可执行文件。</p>
+<p>keep 4 weeks worth of backlogs<br>rotate 4</p>
+<p>#共保存 4 份日志文件,当建立新的日志文件时,旧的将会被删。</p>
+<p>use date as a suffix of the rotated file</p>
+<p>dateext</p>
+<p>#以日期为后缀</p>
+<h5 id="自定义日志轮替"><a href="#自定义日志轮替" class="headerlink" title="自定义日志轮替"></a>自定义日志轮替</h5><p>自定义日志轮替规则，如：</p>
+<p>&#x2F;var&#x2F;log&#x2F;wtmp {<br>    monthly<br>    create 0664 root utmp<br>	minsize 1M<br>    rotate 1<br>}</p>
+<p>1）直接在&#x2F;etc&#x2F;logrotate.conf中写入该日志轮替规则。</p>
+<p>2）在&#x2F;etc&#x2F;logrotate.d&#x2F;目录中建立新的日志文件，在文件中写入轮替策略。</p>
+<p>参数说明：</p>
+<p>daily，每天轮替</p>
+<p>weekly，每周轮替</p>
+<p>monthly ， 每月轮替</p>
+<p>rotate  数字， 保留日志文件个数</p>
+<p>compress ，轮替时对旧的日志压缩</p>
+<p>create mode  owner  group ， 创建新日志时指定权限所有者所在组</p>
+<p>mail  address ，日志轮替时输出内容到指定邮件地址</p>
+<p>missingok ， 若日志不存在则忽略该日志警告</p>
+<p>notifepmty ，  若日志为空则不轮替</p>
+<p>minsize  大小 ，日志大小达到最小值才会轮替</p>
+<p>size  大小，日志只有大于指定大小才进行轮替</p>
+<p>dateext ，使用日期作为日志文件后缀</p>
+<p>sharedscripts， 在此关键字后脚本只执行一次</p>
+<p>prerotate&#x2F;endscript，在日志轮替之前执行脚本</p>
+<p>postrotate&#x2F;endscript ，在日志轮替之后执行脚本</p>
+<h4 id="内存日志"><a href="#内存日志" class="headerlink" title="内存日志"></a>内存日志</h4><p>journalctl   查看内存日志</p>
+<p>journalctl  -n   3，查看最近3条</p>
+<p>journalctl  –since   1:00  –until   1:30   ，查看某时间段日志</p>
+<p>journalctl  -p   err，查看报错日志</p>
+<p>journalctl  -o  verbose ，查看详细信息</p>
+<p>journalctl _PID&#x3D;xxx  _COMM&#x3D;sshd ，查看带某参数信息的日志</p>
+<p>journalctl  | grep sshd</p>
+<h4 id="内核升级"><a href="#内核升级" class="headerlink" title="内核升级"></a>内核升级</h4><p>将linux系统的内核升级到兼容的版本</p>
+<p><code>uname -a</code>：查看当前内核</p>
+<p><code>yum info kernel -q</code>：检测内核版本</p>
+<p><code>yum update kernel</code>：升级内核</p>
+<p><code>yum list kernel -q</code>：查看已安装的内核</p>
+<h4 id="数据备份和恢复"><a href="#数据备份和恢复" class="headerlink" title="数据备份和恢复"></a>数据备份和恢复</h4><p>2种方式：</p>
+<p>1）把需要的文件用tar打包</p>
+<p>2）dump和restore指令</p>
+<p>若没有两个指令需要安装</p>
+<p>yum  -y  install dump</p>
+<p>yum  -y  install restore</p>
+<h5 id="dump"><a href="#dump" class="headerlink" title="dump"></a>dump</h5><p>分区备份，增量备份，备份上次增加或修改过的文件</p>
+<p><code>dump -cu -[123456789] -f 备份后的文件 -T 日期 [目录或文件系统]</code></p>
+<p>参数说明：</p>
+<p>-c，创建新的备份文件</p>
+<p>-[0,1,2,3,4,5,6,7,8,9]，备份的层级，0为完整备份，0以上则备份上次修改或新增的文件，9以后再次轮替。</p>
+<p>-f，指定备份后的文件名</p>
+<p>-j，使用bizlib库压缩</p>
+<p>-T，指定开始备份的时间和日期</p>
+<p>-u，备份后在&#x2F;etc&#x2F;dumpdares中记录备份的文件系统，层级、日期时间</p>
+<p>-t，指定文件名，若文件已备份则列出名称</p>
+<p>-W，显示需要备份的文件及最后一次备份的层级时间</p>
+<p>-w，只显示需要备份的文件</p>
+<p>查看备份时间文件：cat  &#x2F;etc&#x2F;dumpdates</p>
+<p>应用案例：</p>
+<p>案例1：将&#x2F;boot分区所有内容备份到&#x2F;opt&#x2F;boot.bak.bz2文件中，备份的层级为0	</p>
+<p><code>dump -0uj -f /opt/boot.bak.bz2 /boot/</code> </p>
+<p>案例2：在&#x2F;boot下创建一个新的文件hello.txt，增量备份，备份层级为1</p>
+<p><code>vi hello.txt</code></p>
+<p><code>dump -1uj -f /opt/boot.bak1.bz2  /boot/</code></p>
+<p><strong>注意，dump不支持文件和目录的增量备份，只能0级备份</strong></p>
+<p>例：备份&#x2F;etc目录到&#x2F;opt&#x2F;etc.bak.bz2</p>
+<p><code>dump -0j -f /opt/etc.bak.bz2  /etc/</code></p>
+<h5 id="restore"><a href="#restore" class="headerlink" title="restore"></a>restore</h5><p>恢复dump备份的数据文件。</p>
+<p>restore  [模式mode]  [选项option]</p>
+<p>首先指定一种模式执行，<code>-C</code>对比，<code>-i</code>交互，<code>-r</code>还原，<code>-t</code>查看文件。</p>
+<p>选项：-f  备份文件，从dump备份文件中读取数据。</p>
+<p>案例1：比较备份文件和原文件</p>
+<p><code>restore -C -f /opt/boot.bak.bz2</code></p>
+<p>案例2：查看备份了那些文件</p>
+<p><code>restore -t -f /opt/boot.bak.bz2</code></p>
+<p>案例3：还原备份文件&#x2F;opt&#x2F;boot.bak0.bz2到&#x2F;opt&#x2F;boottmp&#x2F;下</p>
+<p><code>mkdir /opt/boottmp</code></p>
+<p><code>cd /opt/boottmp</code></p>
+<p>#恢复到第一次完全备份状态</p>
+<p><code>restore -r -f /opt/boot.bak0.bz2</code></p>
+<p>#若有增量备份文件boot.bak1.bz2则需要进行恢复，有几个恢复几个</p>
+<p><code>restore -r -f  /opt/boot.bak1.bz2</code></p>
+<h4 id="可视化管理"><a href="#可视化管理" class="headerlink" title="可视化管理"></a>可视化管理</h4><p>bt宝塔可视化管理面板可以帮助运维人员提高效率，支持一键安装集群和数据库。</p>
+<p>安装：</p>
+<p><code>yum install -y wget &amp;&amp; wget -O install.sh  http://download.bt.cn/install/install_6.0.sh &amp;&amp; sh install.sh</code></p>
+<p>安装成功后显示用户名和密码。</p>
+<h4 id="权限安全"><a href="#权限安全" class="headerlink" title="权限安全"></a>权限安全</h4><p>尽量使用普通用户登录服务器，执行root命令时使用sudo操作。对于重要的系统文件可以进行锁定，<code>chattr +i /etc/passwd</code>，使自己和他人无法操作文件。</p>
+<p>使用SUID、SGID、Sticky设置特殊权限</p>
+<p>使用chkrootkit&#x2F;rootkit hunter工具检查系统文件是否被修改或异常，监测root脚本，下载地址chkrootkit.org。</p>
+<p>使用Tripwire检测系统文件完整性。	</p>
+<h4 id="IO读写监控"><a href="#IO读写监控" class="headerlink" title="IO读写监控"></a>IO读写监控</h4><p>iotop可以监控磁盘读写情况，首先安装iotop，yum install iotop，iotop。</p>
+
+      
+    </div>
+    <footer class="entry-meta entry-footer">
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/tech-posts/categories/linux/">linux</a>
+
+      
+      
+    </footer>
+    <hr class="entry-footer-hr">
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/tech-posts/2023/1121/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">上一篇</strong>
+      <div class="article-nav-title">
+        
+          docker入门
+        
+      </div>
+    </a>
+  
+  
+    <a href="/tech-posts/2023/1113/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">下一篇</strong>
+      <div class="article-nav-title">找回mysql密码</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+<!-- Table of Contents -->
+
+  <aside id="sidebar">
+    <div id="toc" class="toc-article">
+    <strong class="toc-title">文章目录</strong>
+    
+      <ol class="nav"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%97%A5%E5%BF%97%E7%AE%A1%E7%90%86"><span class="nav-number">1.</span> <span class="nav-text">日志管理</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%97%A5%E5%BF%97%E7%B1%BB%E5%9E%8B"><span class="nav-number">1.1.</span> <span class="nav-text">日志类型</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%97%A5%E5%BF%97%E7%BA%A7%E5%88%AB"><span class="nav-number">1.2.</span> <span class="nav-text">日志级别</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%97%A5%E5%BF%97%E8%BD%AE%E6%9B%BF"><span class="nav-number">2.</span> <span class="nav-text">日志轮替</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E8%87%AA%E5%AE%9A%E4%B9%89%E6%97%A5%E5%BF%97%E8%BD%AE%E6%9B%BF"><span class="nav-number">2.1.</span> <span class="nav-text">自定义日志轮替</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%86%85%E5%AD%98%E6%97%A5%E5%BF%97"><span class="nav-number">3.</span> <span class="nav-text">内存日志</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%86%85%E6%A0%B8%E5%8D%87%E7%BA%A7"><span class="nav-number">4.</span> <span class="nav-text">内核升级</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%95%B0%E6%8D%AE%E5%A4%87%E4%BB%BD%E5%92%8C%E6%81%A2%E5%A4%8D"><span class="nav-number">5.</span> <span class="nav-text">数据备份和恢复</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#dump"><span class="nav-number">5.1.</span> <span class="nav-text">dump</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#restore"><span class="nav-number">5.2.</span> <span class="nav-text">restore</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%8F%AF%E8%A7%86%E5%8C%96%E7%AE%A1%E7%90%86"><span class="nav-number">6.</span> <span class="nav-text">可视化管理</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%9D%83%E9%99%90%E5%AE%89%E5%85%A8"><span class="nav-number">7.</span> <span class="nav-text">权限安全</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#IO%E8%AF%BB%E5%86%99%E7%9B%91%E6%8E%A7"><span class="nav-number">8.</span> <span class="nav-text">IO读写监控</span></a></li></ol>
+    
+    </div>
+  </aside>
+</section>
+        
+      </div>
+
+    </div>
+    <!-- <nav id="mobile-nav">
+  
+    <a href="/tech-posts/" class="mobile-nav-link">Home</a>
+  
+    <a href="/tech-posts/archives" class="mobile-nav-link">Archives</a>
+  
+    <a href="/tech-posts/categories" class="mobile-nav-link">Categories</a>
+  
+</nav> -->
+    <footer id="footer" class="site-footer">
+  
+
+  <div class="clearfix container">
+      <div class="site-info">
+	      &copy; 2020-2026 技术文章 版权所有.
+        
+            <span id="busuanzi_container_site_uv">
+              访客量:<span id="busuanzi_value_site_uv"></span> 
+              访问量:<span id="busuanzi_value_site_pv"></span>
+            </span>
+          
+      </div>
+      <div class="site-credit">
+        Theme by <a href="https://github.com/iTimeTraveler/hexo-theme-hipaper" target="_blank">hipaper</a>
+      </div>
+  </div>
+</footer>
+
+
+<!-- min height -->
+
+<script>
+    var wrapdiv = document.getElementById("wrap");
+    var contentdiv = document.getElementById("content");
+
+    wrapdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+    contentdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+
+
+    <!-- headerblur min height -->
+    
+    
+</script>
+    
+<div style="display: none;">
+  <script src="https://s11.cnzz.com/z_stat.php?id=1260716016&web_id=1260716016" language="JavaScript"></script>
+</div>
+
+<!-- mathjax config similar to math.stackexchange -->
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+</script>
+
+<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  
+<link rel="stylesheet" href="/tech-posts/fancybox/jquery.fancybox.css">
+
+  
+<script src="/tech-posts/fancybox/jquery.fancybox.pack.js"></script>
+
+
+
+
+<script src="/tech-posts/js/script.js"></script>
+
+
+<script src="/tech-posts/js/bootstrap.js"></script>
+
+
+<script src="/tech-posts/js/main.js"></script>
+
+
+
+
+
+
+
+
+
+	<!-- <script async src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.mini.js"></script>-->
+	<script defer src="https://cn.vercount.one/js"></script>
+	</script>
+
+
+
+
+
+
+  </div>
+
+  <a id="rocket" href="#top" class=""></a>
+  <script type="text/javascript" src="/js/totop.js" async=""></script>
+</body>
+</html>

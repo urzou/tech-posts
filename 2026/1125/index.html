@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  <title>Kali部署DVWA靶场 | 技术文章</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  
+  
+  
+  
+  <meta name="description" content="Damn Vulnerable Web Application（DVWA）是一个用于安全测试和学习的靶场或练习平台">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kali部署DVWA靶场">
+<meta property="og:url" content="https://urzou.github.io/tech-posts/2026/1125/index.html">
+<meta property="og:site_name" content="技术文章">
+<meta property="og:description" content="Damn Vulnerable Web Application（DVWA）是一个用于安全测试和学习的靶场或练习平台">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-25T03:58:45.000Z">
+<meta property="article:modified_time" content="2026-11-26T10:22:42.788Z">
+<meta name="twitter:card" content="summary">
+  
+  <link rel="icon" href="/tech-posts/images/logo_sail.png">
+  
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans|Montserrat:700" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic" rel="stylesheet" type="text/css">
+  <link href="//cdn.bootcss.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+  <style type="text/css">
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/9749f0/00000000000000000001008f/27/l?subset_id=2&fvd=n5) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/90cf9f/000000000000000000010091/27/l?subset_id=2&fvd=n7) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/8a5494/000000000000000000013365/27/l?subset_id=2&fvd=n4) format("woff2");font-weight:lighter;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/d337d8/000000000000000000010095/27/l?subset_id=2&fvd=i4) format("woff2");font-weight:400;font-style:italic;}</style>
+    
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Yanone+Kaffeesatz%3A200%2C300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Oswald%3A300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+  
+<link rel="stylesheet" href="/tech-posts/css/style.css">
+
+
+  
+<script src="/tech-posts/js/jquery-3.1.1.min.js"></script>
+
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="/tech-posts/css/bootstrap.css" >
+  <link rel="stylesheet" href="/tech-posts/css/fashion.css" >
+  <link rel="stylesheet" href="/tech-posts/css/glyphs.css" >
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/tech-posts/atom.xml" title="技术文章" type="application/atom+xml">
+</head>
+
+
+
+  <body data-spy="scroll" data-target="#toc" data-offset="50">
+
+
+  
+
+<script>
+	//-------------------------------------------------------------------------------------
+	function switchLang(){
+	  const path = window.location.pathname;
+	  if ( path.startsWith('/zh-CN/') || path === '/zh-CN' ){
+	    //switch zh-CN to EN
+	    const newPath = path.replace(/^\/zh-CN/, ' ') || '/';
+	    window.location.href = newPath;
+	  }else{
+	    //switch EN to zh-CN
+	    window.location.href = '/zh-CN' + (path === '/' ? '/' : path);
+	  }
+	}
+	//---------------------------------------------------------------------------------------
+</script>
+
+<header id="allheader" class="site-header" role="banner" 
+   >
+  <div class="clearfix container">
+      <div class="site-branding">
+
+          <h1 class="site-title">
+            
+              <a href="/tech-posts/" title="技术文章" rel="home"> 技术文章 </a>
+            
+          </h1>
+          
+          
+            
+          <nav id="main-navigation" class="main-navigation" role="navigation">
+            <a class="nav-open">Menu</a>
+            <a class="nav-close">Close</a>
+
+            <div class="clearfix sf-menu">
+              <ul id="main-nav" class="menu sf-js-enabled sf-arrows"  style="touch-action: pan-y;">
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/"> <a class="" href="/tech-posts/">首页</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="archives"> <a class="" href="/tech-posts/archives">归档</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="categories"> <a class="" href="/tech-posts/categories">分类</a> </li>
+                    
+              </ul>
+            </div>
+          </nav>
+
+      </div>
+  </div>
+</header>
+
+
+  <div id="container">
+    <div id="wrap">
+            
+      <div id="content" class="outer">
+        
+          <section id="main" style="float:none;"><article id="post-Kali虚拟机部署DVWA靶场" style="width: 66%; float:left;" class="article article-type-post" itemscope itemprop="blogPost" >
+  <div id="articleInner" class="clearfix post-1016 post type-post status-publish format-standard has-post-thumbnail hentry category-template-2 category-uncategorized tag-codex tag-edge-case tag-featured-image tag-image tag-template">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="thumb" class="article-title" itemprop="name">
+      Kali部署DVWA靶场
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-meta">
+      
+	<a href="/tech-posts/2026/1125/" class="article-date">
+	  <time datetime="2026-11-25T03:58:45.000Z" itemprop="datePublished">十一月 25, 2026</time>
+	</a>
+
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/tech-posts/categories/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">网络安全</a>
+ 
+      
+	<span id="busuanzi_container_page_pv">
+	  本文访问量: <i id="busuanzi_value_page_pv"></i>
+	</span>
+
+    </div>
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>Damn Vulnerable Web Application（DVWA）是一个用于安全测试和学习的靶场或练习平台<span id="more"></span>。它是一个故意设计得非常容易被攻击，有很多安全漏洞的Web应用程序，目的是让开发者、安全测试人员和学习者能够学习 Web 应用的安全漏洞、通过实际操作来理解常见的Web安全问题是如何产生的（例如SQL注入、跨站脚本XSS、文件包含等）、练习防御技术、在遇到漏洞后，学习如何使用适当的防御措施（如输入验证、参数化查询等）来修复这些漏洞、帮助用户提高对Web 应用安全风险的敏感度。</p>
+<h4 id="下载DVWA"><a href="#下载DVWA" class="headerlink" title="下载DVWA"></a>下载DVWA</h4><p>登录kali虚拟机，使用以下命令下载DVWA项目到本地：</p>
+<p><code>git clone https://github.com/digininja/DVWA</code></p>
+<h4 id="移动DVWA"><a href="#移动DVWA" class="headerlink" title="移动DVWA"></a>移动DVWA</h4><p>移动DVWA至Web应用程序的默认根目录&#x2F;var&#x2F;www&#x2F;html中：</p>
+<p><code>mv DVWA /var/www/html</code></p>
+<p>进入该文件夹查看：</p>
+<p><code>cd /var/www/html</code></p>
+<h4 id="apache服务"><a href="#apache服务" class="headerlink" title="apache服务"></a>apache服务</h4><p>打开浏览器，输入本地环回地址localhost，若无页面显示，则可能是apache服务没有启动，使用以下命令启动服务：</p>
+<p><code>systemctl start apache2</code> 或 <code>service start apache2</code></p>
+<p>刷新网页，出现“Apache2 Debian Default Page”字样则服务启动成功。</p>
+<h4 id="php配置文件"><a href="#php配置文件" class="headerlink" title="php配置文件"></a>php配置文件</h4><p>修改示例配置文件，需要根据实际环境复制一份该文件并修改。 在 Linux 环境的DVWA路径下， 可以直接执行命令:</p>
+<p><code>cp config/config.inc.php.dist config/config.inc.php</code></p>
+<p>此时，访问localhost&#x2F;DVWA会跳转到login.php空白页面，因为还没有设置数据库，访问localhost&#x2F;DVWA&#x2F;setup.php设置。</p>
+<h4 id="数据库配置"><a href="#数据库配置" class="headerlink" title="数据库配置"></a>数据库配置</h4><p>DVWA默认使用MySQL数据库而不是 MariaDB 数据库，但推荐使用 MariaDB 数据库。</p>
+<p>在主菜单上单击 Setup DVWA, 然后单击 Create&#x2F;Reset Database. 系统会创建&#x2F;重置数据库并插入其他数据。如果返回空白页。则需要先启动数据库。</p>
+<p><code>service mariadb start</code></p>
+<p>之后创建数据库，如果在创建数据库的时候报错, 务必确保在 .&#x2F;config&#x2F;config.inc.php 中的配置信息是正确的。 不同于 config.inc.php.dist, 后者只是示例文件，请根据实际情况进行配置。</p>
+<p>该文件的默认配置如下:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">$_DVWA[ &#x27;db_server&#x27;] = &#x27;127.0.0.1&#x27;;</span><br><span class="line">$_DVWA[ &#x27;db_port&#x27;] = &#x27;3306&#x27;;</span><br><span class="line">$_DVWA[ &#x27;db_user&#x27; ] = &#x27;dvwa&#x27;;</span><br><span class="line">$_DVWA[ &#x27;db_password&#x27; ] = &#x27;p@ssw0rd&#x27;;</span><br><span class="line">$_DVWA[ &#x27;db_database&#x27; ] = &#x27;dvwa&#x27;;</span><br></pre></td></tr></table></figure>
+
+<p>有一点要注意，如果用的是 MariaDB 而不是 MySQL (Kali中默认是 MariaDB ), 那么您将无法在数据库中使用root用户, 必须创建一个新的数据库用户. 因此, 需要先用root用户登录数据库，然后执行以下命令:</p>
+<p><code>create database dvwa;</code></p>
+<p><code>create user dvwa@localhost identified by &#39;p@ssw0rd&#39;;</code></p>
+<p><code>grant all on dvwa.* to dvwa@localhost;</code></p>
+<p><code>flush privileges;</code></p>
+<p>设置好后，请确保对应数据库服务正常运行，访问setup.php页面，点击创建数据库，显示已创建好数据库、用户等，跳转至login登录页，输入用户名<code>admin</code>和密码<code>password</code>即可访问DVWA首页。</p>
+<h4 id="linux依赖包"><a href="#linux依赖包" class="headerlink" title="linux依赖包"></a>linux依赖包</h4><p>DVWA需要安装以下依赖软件包:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">apache2</span><br><span class="line">libapache2-mod-php</span><br><span class="line">mariadb-server</span><br><span class="line">mariadb-client</span><br><span class="line">php php-mysqli</span><br><span class="line">php-gd</span><br></pre></td></tr></table></figure>
+
+<p>下面是更新和安装依赖的命令：</p>
+<blockquote>
+<p>apt update<br>apt install -y apache2 mariadb-server mariadb-client php php-mysqli php-gd libapache2-mod-php DVWA</p>
+</blockquote>
+<h4 id="其他配置"><a href="#其他配置" class="headerlink" title="其他配置"></a>其他配置</h4><h5 id="文件夹权限"><a href="#文件夹权限" class="headerlink" title="文件夹权限"></a>文件夹权限</h5><p>由于当前只安装的DVWA的基本功能，所以其他项目需要手动配置，比如文件上传权限的启用，<br>&#x2F;DVWA&#x2F;hackable&#x2F;uploads&#x2F;  ,需要授予apache服务（以www-data用户运行）可写权限，用作存储上传的文件，用以下命令赋予：</p>
+<p><code>chown www-data config</code></p>
+<p>&#x2F;DVWA&#x2F;external&#x2F;phpids&#x2F;0.6&#x2F;lib&#x2F;IDS&#x2F;tmp&#x2F;phpids_log.txt  ,需要授予 web 服务可写权限。</p>
+<p><code>chown www-data phpids_log.txt</code></p>
+<h5 id="PHP-配置"><a href="#PHP-配置" class="headerlink" title="PHP 配置"></a>PHP 配置</h5><p>修改apache的php配置文件php.ini（在&#x2F;etc&#x2F;php&#x2F;x.x&#x2F;apache2&#x2F;文件夹下）。</p>
+<p>allow_url_include &#x3D; on - 允许包含远程文件 (RFI)<br>allow_url_fopen &#x3D; on - 允许远程访问（就是请求http） (RFI)<br>safe_mode &#x3D; off - (如果 PHP 版本 &lt;&#x3D; v5.4) 允许SQL注入 (SQLi)<br>magic_quotes_gpc &#x3D; off - (如果 PHP 版本 &lt;&#x3D; v5.4) 允许SQL注入 (SQLi)<br>display_errors &#x3D; off -  不显示PHP警告消息 </p>
+<h5 id="config-config-inc-php-文件配置"><a href="#config-config-inc-php-文件配置" class="headerlink" title="config&#x2F;config.inc.php 文件配置"></a>config&#x2F;config.inc.php 文件配置</h5><p><code>$_DVWA[ &#39;recaptcha_public_key&#39; ] &amp; $_DVWA[ &#39;recaptcha_private_key&#39; ]</code></p>
+<p>这里的值可以在<a target="_blank" rel="noopener" href="https://www.google.com/recaptcha/admin/create">此网址</a>生成。</p>
+<h4 id="参考文章"><a href="#参考文章" class="headerlink" title="参考文章"></a>参考文章</h4><p><a target="_blank" rel="noopener" href="https://github.com/digininja/DVWA/blob/master/README.zh.md">DVWA</a></p>
+
+      
+    </div>
+    <footer class="entry-meta entry-footer">
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/tech-posts/categories/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">网络安全</a>
+
+      
+      
+    </footer>
+    <hr class="entry-footer-hr">
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="/tech-posts/2026/1117/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">下一篇</strong>
+      <div class="article-nav-title">数据结构笔记</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+<!-- Table of Contents -->
+
+  <aside id="sidebar">
+    <div id="toc" class="toc-article">
+    <strong class="toc-title">文章目录</strong>
+    
+      <ol class="nav"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%B8%8B%E8%BD%BDDVWA"><span class="nav-number">1.</span> <span class="nav-text">下载DVWA</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%A7%BB%E5%8A%A8DVWA"><span class="nav-number">2.</span> <span class="nav-text">移动DVWA</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#apache%E6%9C%8D%E5%8A%A1"><span class="nav-number">3.</span> <span class="nav-text">apache服务</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#php%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="nav-number">4.</span> <span class="nav-text">php配置文件</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%95%B0%E6%8D%AE%E5%BA%93%E9%85%8D%E7%BD%AE"><span class="nav-number">5.</span> <span class="nav-text">数据库配置</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#linux%E4%BE%9D%E8%B5%96%E5%8C%85"><span class="nav-number">6.</span> <span class="nav-text">linux依赖包</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%85%B6%E4%BB%96%E9%85%8D%E7%BD%AE"><span class="nav-number">7.</span> <span class="nav-text">其他配置</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%96%87%E4%BB%B6%E5%A4%B9%E6%9D%83%E9%99%90"><span class="nav-number">7.1.</span> <span class="nav-text">文件夹权限</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#PHP-%E9%85%8D%E7%BD%AE"><span class="nav-number">7.2.</span> <span class="nav-text">PHP 配置</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#config-config-inc-php-%E6%96%87%E4%BB%B6%E9%85%8D%E7%BD%AE"><span class="nav-number">7.3.</span> <span class="nav-text">config&#x2F;config.inc.php 文件配置</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%8F%82%E8%80%83%E6%96%87%E7%AB%A0"><span class="nav-number">8.</span> <span class="nav-text">参考文章</span></a></li></ol>
+    
+    </div>
+  </aside>
+</section>
+        
+      </div>
+
+    </div>
+    <!-- <nav id="mobile-nav">
+  
+    <a href="/tech-posts/" class="mobile-nav-link">Home</a>
+  
+    <a href="/tech-posts/archives" class="mobile-nav-link">Archives</a>
+  
+    <a href="/tech-posts/categories" class="mobile-nav-link">Categories</a>
+  
+</nav> -->
+    <footer id="footer" class="site-footer">
+  
+
+  <div class="clearfix container">
+      <div class="site-info">
+	      &copy; 2020-2026 技术文章 版权所有.
+        
+            <span id="busuanzi_container_site_uv">
+              访客量:<span id="busuanzi_value_site_uv"></span> 
+              访问量:<span id="busuanzi_value_site_pv"></span>
+            </span>
+          
+      </div>
+      <div class="site-credit">
+        Theme by <a href="https://github.com/iTimeTraveler/hexo-theme-hipaper" target="_blank">hipaper</a>
+      </div>
+  </div>
+</footer>
+
+
+<!-- min height -->
+
+<script>
+    var wrapdiv = document.getElementById("wrap");
+    var contentdiv = document.getElementById("content");
+
+    wrapdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+    contentdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+
+
+    <!-- headerblur min height -->
+    
+    
+</script>
+    
+<div style="display: none;">
+  <script src="https://s11.cnzz.com/z_stat.php?id=1260716016&web_id=1260716016" language="JavaScript"></script>
+</div>
+
+<!-- mathjax config similar to math.stackexchange -->
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+</script>
+
+<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  
+<link rel="stylesheet" href="/tech-posts/fancybox/jquery.fancybox.css">
+
+  
+<script src="/tech-posts/fancybox/jquery.fancybox.pack.js"></script>
+
+
+
+
+<script src="/tech-posts/js/script.js"></script>
+
+
+<script src="/tech-posts/js/bootstrap.js"></script>
+
+
+<script src="/tech-posts/js/main.js"></script>
+
+
+
+
+
+
+
+
+
+	<!-- <script async src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.mini.js"></script>-->
+	<script defer src="https://cn.vercount.one/js"></script>
+	</script>
+
+
+
+
+
+
+  </div>
+
+  <a id="rocket" href="#top" class=""></a>
+  <script type="text/javascript" src="/js/totop.js" async=""></script>
+</body>
+</html>

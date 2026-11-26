@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  <title>Shell编程 | 技术文章</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  
+  
+  
+  
+  <meta name="description" content="Shell是一个命令解释器，它提供一个向内核发送请求的界面系统级程序。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shell编程">
+<meta property="og:url" content="https://urzou.github.io/tech-posts/2023/1111/index.html">
+<meta property="og:site_name" content="技术文章">
+<meta property="og:description" content="Shell是一个命令解释器，它提供一个向内核发送请求的界面系统级程序。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2023-11-11T04:58:45.000Z">
+<meta property="article:modified_time" content="2026-11-25T15:12:39.782Z">
+<meta name="twitter:card" content="summary">
+  
+  <link rel="icon" href="/tech-posts/images/logo_sail.png">
+  
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans|Montserrat:700" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic" rel="stylesheet" type="text/css">
+  <link href="//cdn.bootcss.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+  <style type="text/css">
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/9749f0/00000000000000000001008f/27/l?subset_id=2&fvd=n5) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/90cf9f/000000000000000000010091/27/l?subset_id=2&fvd=n7) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/8a5494/000000000000000000013365/27/l?subset_id=2&fvd=n4) format("woff2");font-weight:lighter;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/d337d8/000000000000000000010095/27/l?subset_id=2&fvd=i4) format("woff2");font-weight:400;font-style:italic;}</style>
+    
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Yanone+Kaffeesatz%3A200%2C300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Oswald%3A300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+  
+<link rel="stylesheet" href="/tech-posts/css/style.css">
+
+
+  
+<script src="/tech-posts/js/jquery-3.1.1.min.js"></script>
+
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="/tech-posts/css/bootstrap.css" >
+  <link rel="stylesheet" href="/tech-posts/css/fashion.css" >
+  <link rel="stylesheet" href="/tech-posts/css/glyphs.css" >
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/tech-posts/atom.xml" title="技术文章" type="application/atom+xml">
+</head>
+
+
+
+  <body data-spy="scroll" data-target="#toc" data-offset="50">
+
+
+  
+
+<script>
+	//-------------------------------------------------------------------------------------
+	function switchLang(){
+	  const path = window.location.pathname;
+	  if ( path.startsWith('/zh-CN/') || path === '/zh-CN' ){
+	    //switch zh-CN to EN
+	    const newPath = path.replace(/^\/zh-CN/, ' ') || '/';
+	    window.location.href = newPath;
+	  }else{
+	    //switch EN to zh-CN
+	    window.location.href = '/zh-CN' + (path === '/' ? '/' : path);
+	  }
+	}
+	//---------------------------------------------------------------------------------------
+</script>
+
+<header id="allheader" class="site-header" role="banner" 
+   >
+  <div class="clearfix container">
+      <div class="site-branding">
+
+          <h1 class="site-title">
+            
+              <a href="/tech-posts/" title="技术文章" rel="home"> 技术文章 </a>
+            
+          </h1>
+          
+          
+            
+          <nav id="main-navigation" class="main-navigation" role="navigation">
+            <a class="nav-open">Menu</a>
+            <a class="nav-close">Close</a>
+
+            <div class="clearfix sf-menu">
+              <ul id="main-nav" class="menu sf-js-enabled sf-arrows"  style="touch-action: pan-y;">
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/"> <a class="" href="/tech-posts/">首页</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="archives"> <a class="" href="/tech-posts/archives">归档</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="categories"> <a class="" href="/tech-posts/categories">分类</a> </li>
+                    
+              </ul>
+            </div>
+          </nav>
+
+      </div>
+  </div>
+</header>
+
+
+  <div id="container">
+    <div id="wrap">
+            
+      <div id="content" class="outer">
+        
+          <section id="main" style="float:none;"><article id="post-Shell编程" style="width: 66%; float:left;" class="article article-type-post" itemscope itemprop="blogPost" >
+  <div id="articleInner" class="clearfix post-1016 post type-post status-publish format-standard has-post-thumbnail hentry category-template-2 category-uncategorized tag-codex tag-edge-case tag-featured-image tag-image tag-template">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="thumb" class="article-title" itemprop="name">
+      Shell编程
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-meta">
+      
+	<a href="/tech-posts/2023/1111/" class="article-date">
+	  <time datetime="2023-11-11T04:58:45.000Z" itemprop="datePublished">十一月 11, 2023</time>
+	</a>
+
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/tech-posts/categories/linux/">linux</a>
+ 
+      
+	<span id="busuanzi_container_page_pv">
+	  本文访问量: <i id="busuanzi_value_page_pv"></i>
+	</span>
+
+    </div>
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>Shell是一个命令解释器，它提供一个向内核发送请求的界面系统级程序。<span id="more"></span></p>
+<h5 id="1、shell入门"><a href="#1、shell入门" class="headerlink" title="1、shell入门"></a>1、shell入门</h5><p>脚本格式要求：以#!&#x2F;bin&#x2F;bash开头，脚本要有可执行权限。</p>
+<p>编写一个shell脚本：</p>
+<p>vim  hello.sh<br><code>#!/bin/bash</code><br><code>echo &quot;hello java~&quot;</code></p>
+<p>脚本执行方式：</p>
+<p>1）输入脚本的绝对或相对路径，前提要有执行权限</p>
+<p>.&#x2F;hello.sh</p>
+<p>2）sh +脚本，没有权限也能执行</p>
+<p>sh  .&#x2F;hello.sh</p>
+<h5 id="2、变量"><a href="#2、变量" class="headerlink" title="2、变量"></a>2、变量</h5><p>shell变量分为系统变量和自定义变量，变量名称可以由字母、数字、下划线组成，字母一般大写。</p>
+<p>系统变量：<code>$PATH $HOME $PWD $USER $SHELL</code><br>显示当前所有变量：set<br>定义变量：变量名&#x3D;值（等号不要空格）<br>撤销变量：unset 变量<br>声明静态变量：readonly  变量（不可以unset）</p>
+<p><code>#!/bin/bash</code><br><code>A=10</code><br><code>echo &quot;A=$A&quot;</code></p>
+<p>将命令的返回值赋值给变量：A&#x3D;`date`或A&#x3D;$(date)</p>
+<p><u>设置环境变量:</u></p>
+<p>export  变量名&#x3D;变量值  （将shell变量输出为环境变量\全局变量）<br>source  配置文件<br>echo  $变量名</p>
+<p>案例：在&#x2F;etc&#x2F;profile中定义TOMCAT_HOME环境变量，查看环境变量的值，在另一个shell程序中使用<code>TOMCAT_HOME</code></p>
+<p>在profile文件中写入：export TOMCAT_HOME&#x3D;&#x2F;opt&#x2F;tomcat<br>更新环境变量：source  &#x2F;etc&#x2F;profile</p>
+<p><u>位置参数变量：</u></p>
+<p>在执行脚本时可以传入相应的参数，如：.&#x2F;myshell.sh  100 200</p>
+<p>基本语法：</p>
+<p><code>$&#123;&#125;</code>：获取变量的值，{}可省略；<br><code>$n</code>：(n代表数字，<code>$0</code>为命令本身，<code>$1-9</code>代表第一到第九个参数，10以上用大括号<code>$&#123;10&#125;</code>)；<br><code>$@</code>：代表所有参数，但区分每个参数；<br><code>$#</code> ：命令行中参数个数；<br><code>$*</code> ：代表所有参数，所有参数看为一个整体</p>
+<p><u>预定义变量：</u></p>
+<p>$$:当前进程的进程号<br>$!：后台运行的最后一个进程的进程号<br>$?：最后一次执行命令的返回状态，0代表执行成功，非0失败</p>
+<p><code>#!/bin/bash</code><br><code>echo   &quot;当前执行进程的id=$$&quot;</code></p>
+<p>#以后台运行一个脚本，并获取它的进程号。</p>
+<p>.&#x2F;myshell.sh 100 200  &amp;<br><code>echo  &quot;最后一个执行进程id=$!&quot;</code><br><code>echo  &quot;执行结果=$?&quot;</code></p>
+<h5 id="3、shell注释"><a href="#3、shell注释" class="headerlink" title="3、shell注释"></a>3、shell注释</h5><p>单行注释：#<br>多行注释：</p>
+<p>:&lt;&lt;!<br>内容<br>!</p>
+<h5 id="4、运算符"><a href="#4、运算符" class="headerlink" title="4、运算符"></a>4、运算符</h5><p>（1）$$((运算式))</p>
+<p>（2）$[运算式]</p>
+<p>（3）expr表达式（运算符之间要有空格）</p>
+<p>+、-、\*、&#x2F;、%加减乘除取余</p>
+<p>expr   5 + 3<br><strong>注意空格</strong></p>
+<p>案例1：计算(2+3)x4<br>第一种方式<br><code>res=$(((2+3)*4))</code><br>或第二种<br><code>res=$[(2+3)*4]</code><br>或expr<br>temp&#x3D;`expr  2 + 3`</p>
+<p>res&#x3D;`$temp  \*  4`</p>
+<p>echo  “$res” </p>
+<h5 id="5、条件判断"><a href="#5、条件判断" class="headerlink" title="5、条件判断"></a>5、条件判断</h5><p>(1)if语句</p>
+<p>单分支：</p>
+<p>if [ 条件 ]<br>then<br>代码<br>fi</p>
+<p>两个分支：</p>
+<p>if [ 条件 ]<br>then<br>代码<br>else<br>代码<br>fi</p>
+<p>多分支：</p>
+<p>if [ 条件 ]<br>then<br>代码<br>elif [ 条件 ]<br>then<br>代码<br>else<br>代码<br>fi</p>
+<p>(2)条件语句： [ 条件 ]  注意左右空格</p>
+<p>例：</p>
+<p>[ abc ]  返回true<br>[  ]  返回false<br>[ 条件 ]  &amp;&amp; echo ok ||  echo !ok  条件满足执行后面语句</p>
+<p>判断条件：</p>
+<p>1)&#x3D;字符串比较</p>
+<p>2)整数比较</p>
+<p>-lt 小于（&lt;）<br>-le 小于等于(&lt;&#x3D;)<br>-eq 等于（&#x3D;&#x3D;）<br>-gt  大于(&gt;)<br>-ge 大于等于(&gt;&#x3D;)<br>-ne 不等于(!&#x3D;)</p>
+<p>3）按照文件权限判断</p>
+<p>-r   有读权限<br>-w  有写权限<br>-x  有执行权限</p>
+<p>4）按照文件类型判断</p>
+<p>-f  文件存在&amp;普通文件<br>-e  文件存在<br>-d 文件存在&amp;为目录</p>
+<p>案例：编写一个shell程序，输入一个数，大于大于60及格，小于不及格</p>
+<p><code>#!/bin/bash</code><br><code>if [ $1  -ge  60 ]</code><br><code>then</code><br><code>echo &quot;及格&quot;</code><br><code>elif [ $1 -lt 60 ]</code><br><code>then</code><br><code>echo &quot;不及格&quot;</code><br><code>fi</code></p>
+<h5 id="6、case语句"><a href="#6、case语句" class="headerlink" title="6、case语句"></a>6、case语句</h5><p>case expression in</p>
+<pre><code>pattern1)
+
+    statement1
+    ;;
+pattern2)
+
+    statement2
+
+    ;;
+pattern3)
+
+    statement3
+
+    ;;
+#其他pattern情形
+
+*)
+
+    statement
+</code></pre>
+<p>esac</p>
+<p><u>pattern支持正则表达式</u>：</p>
+<p>*  ：表示任意字符串。<br>[abc]：表示 a、b、c 三个字符中的任意一个。比如，[15ZH] 表示 1、5、Z、H 四个字符中的任意一个。<br>[m-n]：表示从 m 到 n 的任意一个字符。比如，[0-9] 表示任意一个数字，[0-9a-zA-Z] 表示字母或数字。<br>|	：表示多重选择，类似逻辑运算中的或运算。比如，abc | xyz 表示匹配字符串 “abc” 或者 “xyz”。</p>
+<p>expression 既可以是一个变量、一个数字、一个字符串，还可以是一个计算表达式，或者是命令的执行结果，只要能够得到 expression 的值就可以。pattern 可以是一个数字、一个字符串，甚至是一个简单的正则表达式。有时候相近的内容作为一个pattern时，这些内容以“|”隔开，比如 y|yes|YES)。如果 expression 和某个模式匹配成功，就会执行这模式后面对应的所有语句（该语句可以有一条，也可以有多条），直到遇见双分号;;才停止，然后整个 case 语句就执行完了，程序会跳出整个 case 语句，执行 esac 后面的其它语句。如果 expression 没有匹配到任何一个模式，那么就执行*)后面的语句，直到遇见双分号;;或者esac才结束。最后一个分支可以写;;，也可以不写。执行到 esac 都会结束整个 case in 语句。最后一个分支*)并不是什么语法规定，它只是一个正则表达式，*表示任意字符串。</p>
+<p>case  $1  in<br>    1)<br>       echo “星期一”<br>        ;;<br>    2)<br>        echo “星期二”<br>        ;;<br>    3)<br>        echo “星期三”<br>        ;;<br>    #其他pattern情形<br>    *)<br>        echo “others”<br>esac</p>
+<h5 id="7、循环"><a href="#7、循环" class="headerlink" title="7、循环"></a>7、循环</h5><h6 id="for循环"><a href="#for循环" class="headerlink" title="for循环"></a>for循环</h6><p>案例一：编写一个num.sh，将输入的数字参数输出</p>
+<p><code>#!/bin/bash</code><br><code>for  i   in   &quot;$@&quot;</code><br><code>do</code><br><code>echo  &quot;n  is $i&quot;</code><br><code>done</code></p>
+<p>案例二：编写一个sum.sh对1到100求和输出结果</p>
+<p><code>#!/bin/bash</code><br><code>SUM=0</code><br><code>for(( i=1;i&lt;=100;i++ ))</code><br><code>do</code><br>​	<code>$SUM=$[$SUM+Si]</code><br><code>done</code><br><code>echo  $SUM</code></p>
+<h6 id="while循环"><a href="#while循环" class="headerlink" title="while循环"></a>while循环</h6><p>while  [ 条件 ]<br>do<br>代码<br>done</p>
+<p>案例：从命令行输入一个参数n，计算1+2+…+n</p>
+<p>#!&#x2F;bin&#x2F;bash<br><code>SUM=0</code><br><code>i=1</code><br><code>while  [ $i  -le  $1 ]</code><br><code>do</code><br>​	<code>SUM=$[ $SUM+$i ]</code><br>​	<code>i=$[ $i+1 ]</code><br><code>done</code><br><code>echo  $SUM</code></p>
+<h5 id="8、read读取输入"><a href="#8、read读取输入" class="headerlink" title="8、read读取输入"></a>8、read读取输入</h5><p>-p  :  读取时的提示；-t：读取等待的秒数</p>
+<p>案例：读取控制台输入的两个数输出</p>
+<p><code>read  -p  &quot;请输入一个数=&quot;  NUM1</code><br><code>echo   $NUM1</code><br><code>read   -t  10  -p  &quot;请在10秒内输入一个数=&quot;  NUM2</code><br><code>echo   $NUM2</code></p>
+<h5 id="9、函数"><a href="#9、函数" class="headerlink" title="9、函数"></a>9、函数</h5><p><u>系统函数basename\dirname</u><br>basename返回路径后的文件名，dirname返回文件所在文件夹绝对路径</p>
+<p>案例1：取出&#x2F;home&#x2F;myhome&#x2F;a.txt的a.txt文件名</p>
+<p><code>basename  /home/myhome/a.txt</code>  </p>
+<p>案例2：取出&#x2F;home&#x2F;myhome&#x2F;a.txt的文件的绝对路径&#x2F;home&#x2F;myhome</p>
+<p><code>dirname  /home/myhome/a.txt</code></p>
+<p>自定义函数:<br>function  函数名(){</p>
+<p>}	</p>
+<p>调用函数：函数名+参数值</p>
+<p>案例：定义一个函数getSum()求出输入参数之和</p>
+<p>#!&#x2F;bin&#x2F;bash<br><code>function  getSum()&#123;</code><br>​	<code>SUM=$[$n1+$n2]</code><br>​	<code>echo &quot;$SUM&quot;</code><br><code>&#125;</code><br><code>read -p  &quot;请输入一个数n1=&quot;   n1</code><br><code>read -p  &quot;请输入一个数n2=&quot;   n2</code><br><code>getSum   $n1  $n2</code></p>
+<p>10、备份数据库练习</p>
+<p>在&#x2F;usr&#x2F;sbin下创建数据库备份脚本文件mysql_db_backup.sh</p>
+<p>#!&#x2F;bin&#x2F;bash<br><code>BACKUP=/data/backup/db</code><br>#时间<br><code>DATETIME=$(date  +%Y-%m-%d_%H%M%S)</code><br><code>echo  $DATETIME</code><br>#主机<br><code>HOST=localhost</code><br>#用户<br><code>DB_USER=root</code><br>#密码<br><code>DB_PASS=root</code><br>#数据库名<br><code>DATABASE=MyDB</code><br>#创建备份目录<br><code>[ ! -d &quot;$&#123;BACKUP&#125;/$&#123;DATETIME&#125;&quot; ] &amp;&amp; mkdir -p  &quot;$&#123;BACKUP&#125;/$&#123;DATETIME&#125;&quot;</code><br>#备份<br><code>mysqldump  -u&#123;DB_USER&#125;  -p&#123;DB_PASS&#125;  --host=$&#123;HOST&#125;  -q -R  --datebases  $&#123;DATABASE&#125;  |  gzip &gt;  $&#123;BACKUP&#125;/$&#123;DATETIME&#125;/$DATETIME.sql.gz</code><br>#打包<br><code>cd  $&#123;BACKUP&#125;</code><br><code>tar -zcvf  $DATETIME.tar.gz  $&#123;DATETIME&#125;</code><br>#删除备份目录<br><code>rm -rf  $&#123;BACKUP&#125;/$&#123;DATETIME&#125;</code><br>#删除10天前备份数据<br><code>find  $&#123;BACKUP&#125; -atime 10+ -name &quot;\*.tar.gz&quot; -exec rm -rf &#123;&#125; \</code><br><code>echo  &quot;备份$DATABASE 成功~&quot;</code></p>
+<p>每天2点半定时备份<br>crontab -e<br><code>30 2 * * *  /usr/sbin/mysql_db_backup.sh</code></p>
+
+      
+    </div>
+    <footer class="entry-meta entry-footer">
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/tech-posts/categories/linux/">linux</a>
+
+      
+      
+    </footer>
+    <hr class="entry-footer-hr">
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/tech-posts/2023/1112/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">上一篇</strong>
+      <div class="article-nav-title">
+        
+          Linux常用指令
+        
+      </div>
+    </a>
+  
+  
+    <a href="/tech-posts/2023/1102/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">下一篇</strong>
+      <div class="article-nav-title">虚拟机IP突然消失的解决方法</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+<!-- Table of Contents -->
+
+  <aside id="sidebar">
+    <div id="toc" class="toc-article">
+    <strong class="toc-title">文章目录</strong>
+    
+      <ol class="nav"><li class="nav-item nav-level-5"><a class="nav-link" href="#1%E3%80%81shell%E5%85%A5%E9%97%A8"><span class="nav-number">1.</span> <span class="nav-text">1、shell入门</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#2%E3%80%81%E5%8F%98%E9%87%8F"><span class="nav-number">2.</span> <span class="nav-text">2、变量</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#3%E3%80%81shell%E6%B3%A8%E9%87%8A"><span class="nav-number">3.</span> <span class="nav-text">3、shell注释</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#4%E3%80%81%E8%BF%90%E7%AE%97%E7%AC%A6"><span class="nav-number">4.</span> <span class="nav-text">4、运算符</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#5%E3%80%81%E6%9D%A1%E4%BB%B6%E5%88%A4%E6%96%AD"><span class="nav-number">5.</span> <span class="nav-text">5、条件判断</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#6%E3%80%81case%E8%AF%AD%E5%8F%A5"><span class="nav-number">6.</span> <span class="nav-text">6、case语句</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#7%E3%80%81%E5%BE%AA%E7%8E%AF"><span class="nav-number">7.</span> <span class="nav-text">7、循环</span></a><ol class="nav-child"><li class="nav-item nav-level-6"><a class="nav-link" href="#for%E5%BE%AA%E7%8E%AF"><span class="nav-number">7.1.</span> <span class="nav-text">for循环</span></a></li><li class="nav-item nav-level-6"><a class="nav-link" href="#while%E5%BE%AA%E7%8E%AF"><span class="nav-number">7.2.</span> <span class="nav-text">while循环</span></a></li></ol></li><li class="nav-item nav-level-5"><a class="nav-link" href="#8%E3%80%81read%E8%AF%BB%E5%8F%96%E8%BE%93%E5%85%A5"><span class="nav-number">8.</span> <span class="nav-text">8、read读取输入</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#9%E3%80%81%E5%87%BD%E6%95%B0"><span class="nav-number">9.</span> <span class="nav-text">9、函数</span></a></li></ol>
+    
+    </div>
+  </aside>
+</section>
+        
+      </div>
+
+    </div>
+    <!-- <nav id="mobile-nav">
+  
+    <a href="/tech-posts/" class="mobile-nav-link">Home</a>
+  
+    <a href="/tech-posts/archives" class="mobile-nav-link">Archives</a>
+  
+    <a href="/tech-posts/categories" class="mobile-nav-link">Categories</a>
+  
+</nav> -->
+    <footer id="footer" class="site-footer">
+  
+
+  <div class="clearfix container">
+      <div class="site-info">
+	      &copy; 2020-2026 技术文章 版权所有.
+        
+            <span id="busuanzi_container_site_uv">
+              访客量:<span id="busuanzi_value_site_uv"></span> 
+              访问量:<span id="busuanzi_value_site_pv"></span>
+            </span>
+          
+      </div>
+      <div class="site-credit">
+        Theme by <a href="https://github.com/iTimeTraveler/hexo-theme-hipaper" target="_blank">hipaper</a>
+      </div>
+  </div>
+</footer>
+
+
+<!-- min height -->
+
+<script>
+    var wrapdiv = document.getElementById("wrap");
+    var contentdiv = document.getElementById("content");
+
+    wrapdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+    contentdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+
+
+    <!-- headerblur min height -->
+    
+    
+</script>
+    
+<div style="display: none;">
+  <script src="https://s11.cnzz.com/z_stat.php?id=1260716016&web_id=1260716016" language="JavaScript"></script>
+</div>
+
+<!-- mathjax config similar to math.stackexchange -->
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+</script>
+
+<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  
+<link rel="stylesheet" href="/tech-posts/fancybox/jquery.fancybox.css">
+
+  
+<script src="/tech-posts/fancybox/jquery.fancybox.pack.js"></script>
+
+
+
+
+<script src="/tech-posts/js/script.js"></script>
+
+
+<script src="/tech-posts/js/bootstrap.js"></script>
+
+
+<script src="/tech-posts/js/main.js"></script>
+
+
+
+
+
+
+
+
+
+	<!-- <script async src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.mini.js"></script>-->
+	<script defer src="https://cn.vercount.one/js"></script>
+	</script>
+
+
+
+
+
+
+  </div>
+
+  <a id="rocket" href="#top" class=""></a>
+  <script type="text/javascript" src="/js/totop.js" async=""></script>
+</body>
+</html>

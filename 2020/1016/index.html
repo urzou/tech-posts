@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  <title>Java注解篇 | 技术文章</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  
+  <meta name="keywords" content="java注解" />
+  
+  
+  
+  
+  <meta name="description" content="Java注解从Java5开始，Java增加对元数据的支持，也就是Annotation，不是一般的注释。这些标记在编译、类加载、运行时被读取，并执行相应处理。通过使用注解，开发人员在源文件中嵌入一些补充信息，进而代码分析和部署工具可以通过这些补充信息进行部署">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Java注解篇">
+<meta property="og:url" content="https://urzou.github.io/tech-posts/2020/1016/index.html">
+<meta property="og:site_name" content="技术文章">
+<meta property="og:description" content="Java注解从Java5开始，Java增加对元数据的支持，也就是Annotation，不是一般的注释。这些标记在编译、类加载、运行时被读取，并执行相应处理。通过使用注解，开发人员在源文件中嵌入一些补充信息，进而代码分析和部署工具可以通过这些补充信息进行部署">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2020-10-16T09:19:31.000Z">
+<meta property="article:modified_time" content="2026-10-03T02:33:53.470Z">
+<meta property="article:tag" content="java">
+<meta property="article:tag" content="注解">
+<meta name="twitter:card" content="summary">
+  
+  <link rel="icon" href="/tech-posts/images/logo_sail.png">
+  
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans|Montserrat:700" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic" rel="stylesheet" type="text/css">
+  <link href="//cdn.bootcss.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+  <style type="text/css">
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/9749f0/00000000000000000001008f/27/l?subset_id=2&fvd=n5) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/90cf9f/000000000000000000010091/27/l?subset_id=2&fvd=n7) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/8a5494/000000000000000000013365/27/l?subset_id=2&fvd=n4) format("woff2");font-weight:lighter;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/d337d8/000000000000000000010095/27/l?subset_id=2&fvd=i4) format("woff2");font-weight:400;font-style:italic;}</style>
+    
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Yanone+Kaffeesatz%3A200%2C300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Oswald%3A300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+  
+<link rel="stylesheet" href="/tech-posts/css/style.css">
+
+
+  
+<script src="/tech-posts/js/jquery-3.1.1.min.js"></script>
+
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="/tech-posts/css/bootstrap.css" >
+  <link rel="stylesheet" href="/tech-posts/css/fashion.css" >
+  <link rel="stylesheet" href="/tech-posts/css/glyphs.css" >
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/tech-posts/atom.xml" title="技术文章" type="application/atom+xml">
+</head>
+
+
+
+  <body data-spy="scroll" data-target="#toc" data-offset="50">
+
+
+  
+
+<script>
+	//-------------------------------------------------------------------------------------
+	function switchLang(){
+	  const path = window.location.pathname;
+	  if ( path.startsWith('/zh-CN/') || path === '/zh-CN' ){
+	    //switch zh-CN to EN
+	    const newPath = path.replace(/^\/zh-CN/, ' ') || '/';
+	    window.location.href = newPath;
+	  }else{
+	    //switch EN to zh-CN
+	    window.location.href = '/zh-CN' + (path === '/' ? '/' : path);
+	  }
+	}
+	//---------------------------------------------------------------------------------------
+</script>
+
+<header id="allheader" class="site-header" role="banner" 
+   >
+  <div class="clearfix container">
+      <div class="site-branding">
+
+          <h1 class="site-title">
+            
+              <a href="/tech-posts/" title="技术文章" rel="home"> 技术文章 </a>
+            
+          </h1>
+          
+          
+            
+          <nav id="main-navigation" class="main-navigation" role="navigation">
+            <a class="nav-open">Menu</a>
+            <a class="nav-close">Close</a>
+
+            <div class="clearfix sf-menu">
+              <ul id="main-nav" class="menu sf-js-enabled sf-arrows"  style="touch-action: pan-y;">
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/"> <a class="" href="/tech-posts/">首页</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="archives"> <a class="" href="/tech-posts/archives">归档</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="categories"> <a class="" href="/tech-posts/categories">分类</a> </li>
+                    
+              </ul>
+            </div>
+          </nav>
+
+      </div>
+  </div>
+</header>
+
+
+  <div id="container">
+    <div id="wrap">
+            
+      <div id="content" class="outer">
+        
+          <section id="main" style="float:none;"><article id="post-Java注解篇" style="width: 66%; float:left;" class="article article-type-post" itemscope itemprop="blogPost" >
+  <div id="articleInner" class="clearfix post-1016 post type-post status-publish format-standard has-post-thumbnail hentry category-template-2 category-uncategorized tag-codex tag-edge-case tag-featured-image tag-image tag-template">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="thumb" class="article-title" itemprop="name">
+      Java注解篇
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-meta">
+      
+	<a href="/tech-posts/2020/1016/" class="article-date">
+	  <time datetime="2020-10-16T09:19:31.000Z" itemprop="datePublished">十月 16, 2020</time>
+	</a>
+
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/tech-posts/categories/java/">java</a>
+ 
+      
+	<span id="busuanzi_container_page_pv">
+	  本文访问量: <i id="busuanzi_value_page_pv"></i>
+	</span>
+
+    </div>
+    <div class="article-entry" itemprop="articleBody">
+      
+        <h4 id="Java注解"><a href="#Java注解" class="headerlink" title="Java注解"></a>Java注解</h4><p>从<code>Java5</code>开始，Java增加对元数据的支持，也就是<code>Annotation</code>，不是一般的注释。这些标记在编译、类加载、运行时被读取，并执行相应处理。通过使用注解，开发人员在源文件中嵌入一些补充信息，进而代码分析和部署工具可以通过这些补充信息进行部署<span id="more"></span>。某方面看，<code>Annotation</code>就像修饰符一样，可用于修饰包、方法和构造器、变量等，这些信息被储存在<code>Annotation</code>的”name&#x3D;value”对中。</p>
+<p><code>Annotation</code>是一个接口，程序可以通反射来获取指定程序元素的<code>Annotation</code>对象，然后通过注解对象来取得里面的元数据。</p>
+<h4 id="基本注解"><a href="#基本注解" class="headerlink" title="基本注解"></a>基本注解</h4><p>注解必须使用工具提取元数据，工具还会根据元数据增加额外的功能，这种处理访问注解的工具统称<code>APT</code>。5个注解都在<code>Java.lang</code>包下，5个基本注解如下：</p>
+<ul>
+<li>@Override</li>
+<li>@Deprecated</li>
+<li>@SuppressWarnings</li>
+<li>@SafeVarargs(Java7新增)</li>
+<li>@FunctionalInterface(Java8新增)</li>
+</ul>
+<h5 id="限定重写父类：-Override"><a href="#限定重写父类：-Override" class="headerlink" title="限定重写父类：@Override"></a>限定重写父类：@Override</h5><p><code>@Override</code>就是用来指定方法覆盖的，它强制一个子类必须重写父类方法，告诉编译器检查这个方法，避免低级错误。注意的是：<code>@Override</code>只能修饰<code>方法</code>，不能修饰其他程序元素！</p>
+<h5 id="标识已过时：-Deprecated"><a href="#标识已过时：-Deprecated" class="headerlink" title="标识已过时：@Deprecated"></a>标识已过时：@Deprecated</h5><p>该注解表示<code>类、方法、接口</code>已过时，当其他程序使用已过时的类、方法时，编译器将警告。</p>
+<h5 id="抑制编译器警告：-SuppressWarnings"><a href="#抑制编译器警告：-SuppressWarnings" class="headerlink" title="抑制编译器警告：@SuppressWarnings"></a>抑制编译器警告：@SuppressWarnings</h5><p>顾名思义，注解让编译器不会发出警告，如果修饰在类上，则该类不会有任何警告出现，如果修饰方法，则该方法不会有任何警告出现。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@SuppressWarnings(value=&quot;unchecked&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">SuppressTest</span>&#123;</span><br><span class="line">	<span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span>&#123;</span><br><span class="line">		List&lt;String&gt; myList = <span class="keyword">new</span> <span class="title class_">ArrayList</span>();</span><br><span class="line">	&#125;<span class="comment">//此处泛型语法警告将被抑制</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h5 id="Java7堆污染警告和-SafeVarargs"><a href="#Java7堆污染警告和-SafeVarargs" class="headerlink" title="Java7堆污染警告和@SafeVarargs"></a>Java7堆污染警告和@SafeVarargs</h5><p>上次讲泛型的时候，把一个不带泛型的对象赋给一个带泛型的变量时，将有可能引起转换异常，这种错误的原因可以称为<code>堆污染</code>。有些时候，开发者不希望看到该警告，可以用以下三种方法抑制警告：</p>
+<ul>
+<li>@SafeVarargs修饰该方法或构造器</li>
+<li>@SuppressWarnings(“unchecked”)</li>
+<li>编译使用<code>-Xlint:varargs</code></li>
+</ul>
+<h5 id="Java8的函数式接口与-FunctonalInterface"><a href="#Java8的函数式接口与-FunctonalInterface" class="headerlink" title="Java8的函数式接口与@FunctonalInterface"></a>Java8的函数式接口与@FunctonalInterface</h5><p>Java8规定：如果接口中只有一个<code>抽象方法</code>，该接口就是<code>函数式接口</code>。而该注解就是用来指定某个<code>接口</code>必须为函数式接口的，只能含有一个<code>抽象方法</code>。注意：该注解只能修饰接口！</p>
+<h4 id="元注解"><a href="#元注解" class="headerlink" title="元注解"></a>元注解</h4><p>JDK除了5个基本注解外，还提供了6个元注解，其中5个都用于修饰其他注解定义，其中的<code>@Repeatable</code>专门用于定义<code>Java8</code>新增的重复注解。</p>
+<h5 id="Retention"><a href="#Retention" class="headerlink" title="@Retention"></a>@Retention</h5><p>只能用于修饰注解定义，用于指定注解可以保留多长时间。<code>@Retention</code>包含一个<code>RetentionPolicy</code>类型的<code>Value</code>成员变量，使用时指定值。<code>value</code>成员变量的值只能是如下三个：</p>
+<ul>
+<li>RetentionPolicy.CLASS：编译器把注解记录在<code>class</code>文件中，当运行程序时，JVM不可获取注解信息。默认值！</li>
+<li>RetentionPolicy.RUNTIME：编译器把注解记录在<code>class</code>文件中，当运行程序时，JVM可以获取注解信息，程序可以通过反射获取注解信息。</li>
+<li>RetentionPolicy.SOURCE：注解只保留在源代码中，编译器之间丢弃。</li>
+</ul>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Retention(value=RetentionPolicy.RUNTIME)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Test</span>&#123;...&#125;</span><br><span class="line"><span class="comment">//@Retention(RetentionPolicy.RUNTIME) 也可以,当成员变量为value时，可直接填入值</span></span><br></pre></td></tr></table></figure>
+
+<h5 id="Target"><a href="#Target" class="headerlink" title="@Target"></a>@Target</h5><p>只能修饰一个注解定义，用于指定被修饰的注解能用于修饰哪些程序单元。。同样它也包含一个名为<code>value</code>的成员变量，其值有：</p>
+<ul>
+<li>ElementType.ANNOTATION_TYPE：指定注解只能修饰注解</li>
+<li>ElementType.CONSTRUCTOR：指定该注解只能修饰构造器</li>
+<li>ElementType.FIELD：只能修饰成员变量</li>
+<li>ElementType.LOCAL_VARIABLE：只能修饰局部变量</li>
+<li>ElementType.METHOD：只能修饰方法</li>
+<li>ElementType.PACKAGE：只能修饰包</li>
+<li>ElementType.PARAMETER：修饰参数</li>
+<li>ElementType.TYPE：可以修饰类、接口、注解或枚举定义</li>
+</ul>
+<p>同样的操作，在括号内指定<code>value</code>值，可以省去<code>name=value</code>形式，直接填入值。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Target(ElementType.FIELD)</span><span class="comment">//只能修饰成员变量</span></span><br></pre></td></tr></table></figure>
+
+<h5 id="Documented"><a href="#Documented" class="headerlink" title="@Documented"></a>@Documented</h5><p>指定修饰的<code>Annotation类</code>将被<code>javadoc</code>工具提取成文档，如果定义<code>Annotation类</code>使用了该注解，则所有使用该<code>Annotation</code>修饰的程序元素的API文档中将包含该<code>Annotation</code>说明。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Retention(RetentionPolicy.RUNTIME)</span></span><br><span class="line"><span class="meta">@Target(ElementType.METHOD)</span></span><br><span class="line"><span class="meta">@Documented</span></span><br><span class="line"><span class="keyword">public</span> <span class="meta">@interface</span> Test&#123;...&#125;</span><br><span class="line"><span class="comment">//自定义一个注解，该注解信息将被提取进入API文档</span></span><br></pre></td></tr></table></figure>
+
+<h5 id="Inherited"><a href="#Inherited" class="headerlink" title="@Inherited"></a>@Inherited</h5><p>指定被它修饰的<code>Annotation</code>具有继承性，即某个类使用了该<code>Annotation</code>，则其子类将自动被该<code>Annotation</code>修饰。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Target(ElementType.TYPE)</span></span><br><span class="line"><span class="meta">@Retention(RetentionPolicy.RUNTIME)</span></span><br><span class="line"><span class="meta">@Inherited</span></span><br><span class="line"><span class="keyword">public</span> <span class="meta">@interface</span> i&#123;...&#125;</span><br><span class="line"><span class="comment">//使用i注解的类，其子类自动含有该注解</span></span><br></pre></td></tr></table></figure>
+
+<h4 id="自定义注解"><a href="#自定义注解" class="headerlink" title="自定义注解"></a>自定义注解</h4><p>上面已经提到了自定义注解，跟定义接口差不多，只不过在<code>interface</code>前添加@符号。通常自定义注解可以修饰任何程序元素，比如类、接口、方法等。然而我们可以根据<code>Annotation</code>是否包含成员变量，可以分为两类：</p>
+<ul>
+<li>标记注解：没有成员变量，仅提供标记信息。</li>
+<li>元数据注解：包含成员变量的<code>Annotation</code>，它们可以接收更多的元数据。</li>
+</ul>
+<p>一旦在注解内定义成员变量后，使用时就应该指定成员变量的值，或者直接在注解内指定默认值，可使用<code>default</code>关键字。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="meta">@interface</span> MyTag&#123;</span><br><span class="line">	String <span class="title function_">name</span><span class="params">()</span> <span class="keyword">default</span> <span class="string">&quot;James&quot;</span>;</span><br><span class="line">	<span class="type">int</span> <span class="title function_">age</span><span class="params">()</span> <span class="keyword">default</span> <span class="number">32</span>;</span><br><span class="line">    <span class="comment">//int[] ages();</span></span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Test</span>&#123;</span><br><span class="line">	<span class="meta">@MyTag</span></span><br><span class="line">	<span class="keyword">public</span> <span class="keyword">void</span> test&#123;</span><br><span class="line">		...</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h4 id="提取注解信息"><a href="#提取注解信息" class="headerlink" title="提取注解信息"></a>提取注解信息</h4><p>Java使用<code>Annotation</code>接口来代表程序元素前的注解，该接口是所有注解的的父接口，同时在<code>java.lang.reflect</code>包下新增<code>AnnotatedElement</code>接口，该接口表示可以接收注解的程序元素。该接口的实现类主要有：</p>
+<ul>
+<li>Class：类定义</li>
+<li>Constructor：构造器定义</li>
+<li>Field：类的成员变量</li>
+<li>Method：类的方法</li>
+<li>Package：类的包</li>
+</ul>
+<p>包同时还包含一些反射功能的工具类，<code>AnnotatedElement</code>接口是所有程序元素的父接口，所以程序通过反射获取某个类的<code>AnnotatedElement</code>对象之后，就可以调用对象的几个方法来访问<code>Anntation</code>信息。</p>
+<ul>
+<li><A extends Anntation> A getAnnotation(Class<A> annotationClass)：返回指定类型的注解，不存在返回<code>null</code></li>
+<li><A extends Anntation> A getDeclaredAnnotations(Class<A> annotationClass)：获取直接修饰该程序元素、指定类型的<code>Annotation</code>，不存在返回<code>null</code>。</li>
+<li>Annotation[ ] getAnnotation()：返回该程序元素上存在的所有注解</li>
+<li>Annotation[ ] getDeclaredAnnotations()：返回直接修饰该程序元素的指定<code>Annotation</code>。</li>
+<li>boolean isAnnotationPresent(Class&lt;? extends Annotation&gt; annotationClass)：判断该程序元素上是否有指定类型的注解。</li>
+</ul>
+<p>使用第一种的自定义注解，即没有成员变量的注解，它的作用是标记。如下：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Retention(RetentionPolicy.RUNTIME)</span></span><br><span class="line"><span class="meta">@Target(ElementType.METHOD)</span></span><br><span class="line"><span class="keyword">public</span> <span class="meta">@interface</span> Testable&#123;&#125;</span><br></pre></td></tr></table></figure>
+
+<p>上面的<code>@Testable</code>注解用于标记哪些方法是可以测试的，该注解可以作为<code>JUnit</code>测试的补充。</p>
+<h4 id="Java8新增注解"><a href="#Java8新增注解" class="headerlink" title="Java8新增注解"></a>Java8新增注解</h4><h5 id="重复注解"><a href="#重复注解" class="headerlink" title="重复注解"></a>重复注解</h5><p>在Java8以前，同一程序元素前最多只能使用一个类型的<code>Annotation</code>，如果需要使用多个相同类型的注解，则必须使用<code>Annotation</code>容器。Java8以前为如下形式：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Results(&#123;@Result(name=&quot;James&quot;,location=&quot;james.jsp&quot;),@Result(name=&quot;Kameron&quot;,location=&quot;kameron.jsp&quot;)&#125;)</span></span><br></pre></td></tr></table></figure>
+
+<p><code>@Results</code>注解只包含一个名为<code>value</code>、类型为<code>Result[]</code>的成员变量，指定多个<code>@Result</code>作为<code>value</code>的属性的数组元素。改进后为：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Result(name=&quot;James&quot;,location=&quot;james.jsp&quot;)</span></span><br><span class="line"><span class="meta">@Result(name=&quot;Kameron&quot;,location=&quot;kameron.jsp&quot;)</span></span><br></pre></td></tr></table></figure>
+
+<p>上述即为重复注解，可以被多次使用修饰某一程序元素。开发此类重复注解需要使用<code>@Repeatable</code>修饰。</p>
+<h5 id="新增TypeAnnotation注解"><a href="#新增TypeAnnotation注解" class="headerlink" title="新增TypeAnnotation注解"></a>新增<code>TypeAnnotation</code>注解</h5><p>Java8为<code>ElementType</code>枚举增加了<code>TYPE_PARAMETER</code>、<code>TYPE_USE</code>两个枚举值，这样允许定义枚举时使用<code>@Target(ElementType.TYPE_USE)</code>修饰，这种注解被称为<code>TypeAnnotation 类型注解</code>，<code>TypeAnnotation</code>可用在任何用到类型的地方。比如：</p>
+<ul>
+<li>创建对象时(new)</li>
+<li>类型转换时</li>
+<li>实现接口时</li>
+<li><code>throws</code>声明抛出异常时</li>
+</ul>
+<p>以上情况都会用到类型，因此可以使用注解来修饰。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Target(ElementType.TYPE_USE)</span></span><br><span class="line"><span class="meta">@NotNull</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">TypeTest</span>&#123;</span><br><span class="line">	<span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(<span class="meta">@NotNull</span> String[] args)</span> <span class="keyword">throws</span> <span class="meta">@NotNull</span> FileNotFoundException&#123;</span><br><span class="line">		<span class="type">Object</span> <span class="variable">a</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="meta">@NotNull</span> String(<span class="string">&quot;菜鸡一号&quot;</span>);</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">foo</span><span class="params">(List&lt;<span class="meta">@NotNull</span> String)</span> info)&#123;...&#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>要想让这些<code>TypeAnnotation</code>起作用，开发者需要自己实现<code>Type Annotation</code>检查框架或者使用第三方框架。</p>
+<h4 id="编译时处理注解"><a href="#编译时处理注解" class="headerlink" title="编译时处理注解"></a>编译时处理注解</h4><p><code>APT(Annotation Processing Tool)</code>是一种注解处理工具，它对源代码进行检查，并找出源文件所包含的<code>Annotation</code>信息，做额外处理。使用<code>APT</code>的目的是简化开发者的工作量，因为APT可以在编译程序源代码的同时生成一些附属文件，比如源文件、类文件、XML文件等，内容与源代码文件相关。简而言之，APT可以替代对代码信息和附属文件的维护工作。</p>
+<p><code>Java.exe</code>工具有一个<code>-processor</code>选项，可指定一个<code>Annotation</code>处理器，如果指定了这个处理器，那么这个处理器会在编译时提取并处理源文件中的注解。每个注解处理器都需要实现<code>javax.anntation.processing</code>包下的<code>Processor</code>接口。不过实现该接口必须实现所有方法，因此会采用继承<code>AbstractProcessor</code>方式来实现注解处理器。一个处理器可以处理一种或多种<code>Annotation</code>类型！</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">javac -processor HibernateAnnotationProcessor Person.java</span><br><span class="line"><span class="comment">//路径下生成一个Person.hbm.xml文件</span></span><br></pre></td></tr></table></figure>
+
+<p><code>XML</code>文件根据源代码文件中的<code>Annotation</code>生成，这是使用APT的结果！</p>
+
+      
+    </div>
+    <footer class="entry-meta entry-footer">
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/tech-posts/categories/java/">java</a>
+
+      
+  <span class="ico-tags"></span>
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tech-posts/tags/java/" rel="tag">java</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tech-posts/tags/%E6%B3%A8%E8%A7%A3/" rel="tag">注解</a></li></ul>
+
+      
+    </footer>
+    <hr class="entry-footer-hr">
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/tech-posts/2021/0916/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">上一篇</strong>
+      <div class="article-nav-title">
+        
+          CC知识共享许可协议简介
+        
+      </div>
+    </a>
+  
+  
+    <a href="/tech-posts/2020/1013/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">下一篇</strong>
+      <div class="article-nav-title">Java泛型篇</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+<!-- Table of Contents -->
+
+  <aside id="sidebar">
+    <div id="toc" class="toc-article">
+    <strong class="toc-title">文章目录</strong>
+    
+      <ol class="nav"><li class="nav-item nav-level-4"><a class="nav-link" href="#Java%E6%B3%A8%E8%A7%A3"><span class="nav-number">1.</span> <span class="nav-text">Java注解</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%9F%BA%E6%9C%AC%E6%B3%A8%E8%A7%A3"><span class="nav-number">2.</span> <span class="nav-text">基本注解</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E9%99%90%E5%AE%9A%E9%87%8D%E5%86%99%E7%88%B6%E7%B1%BB%EF%BC%9A-Override"><span class="nav-number">2.1.</span> <span class="nav-text">限定重写父类：@Override</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%A0%87%E8%AF%86%E5%B7%B2%E8%BF%87%E6%97%B6%EF%BC%9A-Deprecated"><span class="nav-number">2.2.</span> <span class="nav-text">标识已过时：@Deprecated</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%8A%91%E5%88%B6%E7%BC%96%E8%AF%91%E5%99%A8%E8%AD%A6%E5%91%8A%EF%BC%9A-SuppressWarnings"><span class="nav-number">2.3.</span> <span class="nav-text">抑制编译器警告：@SuppressWarnings</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#Java7%E5%A0%86%E6%B1%A1%E6%9F%93%E8%AD%A6%E5%91%8A%E5%92%8C-SafeVarargs"><span class="nav-number">2.4.</span> <span class="nav-text">Java7堆污染警告和@SafeVarargs</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#Java8%E7%9A%84%E5%87%BD%E6%95%B0%E5%BC%8F%E6%8E%A5%E5%8F%A3%E4%B8%8E-FunctonalInterface"><span class="nav-number">2.5.</span> <span class="nav-text">Java8的函数式接口与@FunctonalInterface</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%85%83%E6%B3%A8%E8%A7%A3"><span class="nav-number">3.</span> <span class="nav-text">元注解</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#Retention"><span class="nav-number">3.1.</span> <span class="nav-text">@Retention</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#Target"><span class="nav-number">3.2.</span> <span class="nav-text">@Target</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#Documented"><span class="nav-number">3.3.</span> <span class="nav-text">@Documented</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#Inherited"><span class="nav-number">3.4.</span> <span class="nav-text">@Inherited</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%87%AA%E5%AE%9A%E4%B9%89%E6%B3%A8%E8%A7%A3"><span class="nav-number">4.</span> <span class="nav-text">自定义注解</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%8F%90%E5%8F%96%E6%B3%A8%E8%A7%A3%E4%BF%A1%E6%81%AF"><span class="nav-number">5.</span> <span class="nav-text">提取注解信息</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Java8%E6%96%B0%E5%A2%9E%E6%B3%A8%E8%A7%A3"><span class="nav-number">6.</span> <span class="nav-text">Java8新增注解</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E9%87%8D%E5%A4%8D%E6%B3%A8%E8%A7%A3"><span class="nav-number">6.1.</span> <span class="nav-text">重复注解</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%96%B0%E5%A2%9ETypeAnnotation%E6%B3%A8%E8%A7%A3"><span class="nav-number">6.2.</span> <span class="nav-text">新增TypeAnnotation注解</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%BC%96%E8%AF%91%E6%97%B6%E5%A4%84%E7%90%86%E6%B3%A8%E8%A7%A3"><span class="nav-number">7.</span> <span class="nav-text">编译时处理注解</span></a></li></ol>
+    
+    </div>
+  </aside>
+</section>
+        
+      </div>
+
+    </div>
+    <!-- <nav id="mobile-nav">
+  
+    <a href="/tech-posts/" class="mobile-nav-link">Home</a>
+  
+    <a href="/tech-posts/archives" class="mobile-nav-link">Archives</a>
+  
+    <a href="/tech-posts/categories" class="mobile-nav-link">Categories</a>
+  
+</nav> -->
+    <footer id="footer" class="site-footer">
+  
+
+  <div class="clearfix container">
+      <div class="site-info">
+	      &copy; 2020-2026 技术文章 版权所有.
+        
+            <span id="busuanzi_container_site_uv">
+              访客量:<span id="busuanzi_value_site_uv"></span> 
+              访问量:<span id="busuanzi_value_site_pv"></span>
+            </span>
+          
+      </div>
+      <div class="site-credit">
+        Theme by <a href="https://github.com/iTimeTraveler/hexo-theme-hipaper" target="_blank">hipaper</a>
+      </div>
+  </div>
+</footer>
+
+
+<!-- min height -->
+
+<script>
+    var wrapdiv = document.getElementById("wrap");
+    var contentdiv = document.getElementById("content");
+
+    wrapdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+    contentdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+
+
+    <!-- headerblur min height -->
+    
+    
+</script>
+    
+<div style="display: none;">
+  <script src="https://s11.cnzz.com/z_stat.php?id=1260716016&web_id=1260716016" language="JavaScript"></script>
+</div>
+
+<!-- mathjax config similar to math.stackexchange -->
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+</script>
+
+<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  
+<link rel="stylesheet" href="/tech-posts/fancybox/jquery.fancybox.css">
+
+  
+<script src="/tech-posts/fancybox/jquery.fancybox.pack.js"></script>
+
+
+
+
+<script src="/tech-posts/js/script.js"></script>
+
+
+<script src="/tech-posts/js/bootstrap.js"></script>
+
+
+<script src="/tech-posts/js/main.js"></script>
+
+
+
+
+
+
+
+
+
+	<!-- <script async src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.mini.js"></script>-->
+	<script defer src="https://cn.vercount.one/js"></script>
+	</script>
+
+
+
+
+
+
+  </div>
+
+  <a id="rocket" href="#top" class=""></a>
+  <script type="text/javascript" src="/js/totop.js" async=""></script>
+</body>
+</html>
