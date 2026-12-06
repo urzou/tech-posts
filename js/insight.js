@@ -1,6 +1,6 @@
 /**
  * Insight search plugin
- * @author PPOffice { @link https://github.com/ppoffice }
+ * @author PPOffice
  */
 (function ($, CONFIG) {
     var $main = $('.ins-search');
@@ -32,7 +32,6 @@
             case 'POSTS':
             case 'PAGES':
                 $searchItems = array.map(function (item) {
-                    // Use config.root instead of permalink to fix url issue
                     return searchItem('file', item.title, null, item.text.slice(0, 150), CONFIG.ROOT_URL + item.path);
                 });
                 break;
@@ -73,55 +72,31 @@
         });
     }
 
-    /**
-     * Judge if a given post/page/category/tag contains all of the keywords.
-     * @param Object            obj     Object to be weighted
-     * @param Array<String>     fields  Object's fields to find matches
-     */
     function filter (keywords, obj, fields) {
-        var result = false;
         var keywordArray = parseKeywords(keywords);
         var containKeywords = keywordArray.filter(function (keyword) {
             var containFields = fields.filter(function (field) {
-                if (!obj.hasOwnProperty(field))
-                    return false;
-                if (obj[field].toUpperCase().indexOf(keyword) > -1)
-                    return true;
+                if (!obj.hasOwnProperty(field)) return false;
+                if (obj[field].toUpperCase().indexOf(keyword) > -1) return true;
             });
-            if (containFields.length > 0)
-                return true;
-            return false;
+            return containFields.length > 0;
         });
         return containKeywords.length === keywordArray.length;
     }
 
     function filterFactory (keywords) {
         return {
-            POST: function (obj) {
-                return filter(keywords, obj, ['title', 'text']);
-            },
-            PAGE: function (obj) {
-                return filter(keywords, obj, ['title', 'text']);
-            },
-            CATEGORY: function (obj) {
-                return filter(keywords, obj, ['name', 'slug']);
-            },
-            TAG: function (obj) {
-                return filter(keywords, obj, ['name', 'slug']);
-            }
+            POST: function (obj) { return filter(keywords, obj, ['title', 'text']); },
+            PAGE: function (obj) { return filter(keywords, obj, ['title', 'text']); },
+            CATEGORY: function (obj) { return filter(keywords, obj, ['name', 'slug']); },
+            TAG: function (obj) { return filter(keywords, obj, ['name', 'slug']); }
         };
     }
 
-    /**
-     * Calculate the weight of a matched post/page/category/tag.
-     * @param Object            obj     Object to be weighted
-     * @param Array<String>     fields  Object's fields to find matches
-     * @param Array<Integer>    weights Weight of every field
-     */
     function weight (keywords, obj, fields, weights) {
         var value = 0;
         parseKeywords(keywords).forEach(function (keyword) {
-            var pattern = new RegExp(keyword, 'img'); // Global, Multi-line, Case-insensitive
+            var pattern = new RegExp(keyword, 'img');
             fields.forEach(function (field, index) {
                 if (obj.hasOwnProperty(field)) {
                     var matches = obj[field].match(pattern);
@@ -134,18 +109,10 @@
 
     function weightFactory (keywords) {
         return {
-            POST: function (obj) {
-                return weight(keywords, obj, ['title', 'text'], [3, 1]);
-            },
-            PAGE: function (obj) {
-                return weight(keywords, obj, ['title', 'text'], [3, 1]);
-            },
-            CATEGORY: function (obj) {
-                return weight(keywords, obj, ['name', 'slug'], [1, 1]);
-            },
-            TAG: function (obj) {
-                return weight(keywords, obj, ['name', 'slug'], [1, 1]);
-            }
+            POST: function (obj) { return weight(keywords, obj, ['title', 'text'], [3, 1]); },
+            PAGE: function (obj) { return weight(keywords, obj, ['title', 'text'], [3, 1]); },
+            CATEGORY: function (obj) { return weight(keywords, obj, ['name', 'slug'], [1, 1]); },
+            TAG: function (obj) { return weight(keywords, obj, ['name', 'slug'], [1, 1]); }
         };
     }
 
@@ -216,28 +183,29 @@
         $input.trigger('input');
     });
 
-
-    $(document).on('click focus', '.search-field', function () {
-        $main.addClass('show');
-        $main.find('.ins-search-input').focus();
-    }).on('click focus', '.search-form-submit', function () {
+    // 事件绑定（支持关闭按钮 + 点击遮罩层关闭）
+    $(document).on('click focus', '.search-field, .search-form-submit', function () {
         $main.addClass('show');
         $main.find('.ins-search-input').focus();
     }).on('click', '.ins-search-item', function () {
         gotoLink($(this));
-    }).on('click', '.ins-close', function () {
+    }).on('click', '.ins-close, .ins-search-mask', function () {
         $main.removeClass('show');
     }).on('keydown', function (e) {
         if (!$main.hasClass('show')) return;
         switch (e.keyCode) {
             case 27: // ESC
-                $main.removeClass('show'); break;
+                $main.removeClass('show');
+                break;
             case 38: // UP
-                selectItemByDiff(-1); break;
+                selectItemByDiff(-1);
+                break;
             case 40: // DOWN
-                selectItemByDiff(1); break;
-            case 13: //ENTER
-                gotoLink($container.find('.ins-selectable.active').eq(0)); break;
+                selectItemByDiff(1);
+                break;
+            case 13: // ENTER
+                gotoLink($container.find('.ins-selectable.active').eq(0));
+                break;
         }
     });
 })(jQuery, window.INSIGHT_CONFIG);
