@@ -2,33 +2,26 @@
 <script>
   (function() {
     function initThemeToggle() {
-      // 防止重复创建
       if (document.getElementById('theme-toggle-btn')) return;
 
       const btn = document.createElement('button');
       btn.id = 'theme-toggle-btn';
-      btn.innerHTML = '🌓';
       btn.title = '切换昼夜模式';
+
+      const isInitiallyDark = document.documentElement.classList.contains('dark-mode');
+      btn.innerHTML = isInitiallyDark ? '☀️' : '🌓';
+
       document.body.appendChild(btn);
 
-      // 读取保存的主题
-      const savedTheme = localStorage.getItem('theme') || 
-                        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      
-      if (savedTheme === 'dark') {
-        document.documentElement.classList.add('dark-mode');
-        btn.innerHTML = '☀️';
-      }
-
       btn.addEventListener('click', function() {
-        document.documentElement.classList.toggle('dark-mode');
-        const isDark = document.documentElement.classList.contains('dark-mode');
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        const isDark = document.documentElement.classList.toggle('dark-mode');
+        try {
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
         btn.innerHTML = isDark ? '☀️' : '🌓';
       });
     }
 
-    // 确保 body 已经存在再执行
     if (document.body) {
       initThemeToggle();
     } else {
@@ -222,7 +215,20 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="utf-8">
+<meta charset="utf-8">
+<!--darkmode脚本-->
+<script>
+  (function() {
+    try {
+      var savedTheme = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark-mode');
+      }
+    } catch (e) {}
+  })();
+</script>
+<!--darkmode脚本-->
   
   <title>linux正则表达式与三剑客 | 技术文章</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -438,7 +444,7 @@
 <p>a{2} 表示花括号前面的a连续出现两次。</p>
 <p>abc{2}表示abc中的c出现2次。</p>
 <p><strong>案例：从文本里面过滤出所有邮箱地址</strong></p>
-<p>root@localhost lianxi]# cat mail.txt<br>a  <a href="mailto:&#x61;&#49;&#64;&#113;&#113;&#x2e;&#99;&#x6f;&#x6d;">a1@qq.com</a>  aa<br>b <a href="mailto:&#50;&#98;&#64;&#x73;&#x69;&#110;&#x61;&#x2e;&#x63;&#111;&#x6d;">2b@sina.com</a> bb<br>c  <a href="mailto:&#x63;&#51;&#64;&#49;&#54;&#x33;&#x2e;&#99;&#x6f;&#109;">c3@163.com</a> cc<br>d <a href="mailto:&#x34;&#100;&#x40;&#49;&#x36;&#51;&#x2e;&#99;&#x6f;&#109;">4d@163.com</a> dd</p>
+<p>root@localhost lianxi]# cat mail.txt<br>a  <a href="mailto:&#97;&#49;&#x40;&#x71;&#113;&#x2e;&#99;&#x6f;&#109;">a1@qq.com</a>  aa<br>b <a href="mailto:&#50;&#x62;&#64;&#x73;&#105;&#x6e;&#97;&#46;&#x63;&#x6f;&#109;">2b@sina.com</a> bb<br>c  <a href="mailto:&#99;&#51;&#x40;&#49;&#54;&#x33;&#46;&#x63;&#111;&#109;">c3@163.com</a> cc<br>d <a href="mailto:&#x34;&#100;&#x40;&#x31;&#x36;&#51;&#x2e;&#99;&#111;&#x6d;">4d@163.com</a> dd</p>
 <p>写一个表示邮箱的正则，过滤邮箱。邮箱地址：字符串1@字符串2.字符串3</p>
 <p>字符串1：a-Z_0-9</p>
 <p>字符串2：0-Z</p>
@@ -696,7 +702,7 @@
     });
 </script>
 
-<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </script>
 
 

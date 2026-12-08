@@ -1,0 +1,808 @@
+<!-- 昼夜模式切换 -->
+<script>
+  (function() {
+    function initThemeToggle() {
+      if (document.getElementById('theme-toggle-btn')) return;
+
+      const btn = document.createElement('button');
+      btn.id = 'theme-toggle-btn';
+      btn.title = '切换昼夜模式';
+
+      const isInitiallyDark = document.documentElement.classList.contains('dark-mode');
+      btn.innerHTML = isInitiallyDark ? '☀️' : '🌓';
+
+      document.body.appendChild(btn);
+
+      btn.addEventListener('click', function() {
+        const isDark = document.documentElement.classList.toggle('dark-mode');
+        try {
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+        btn.innerHTML = isDark ? '☀️' : '🌓';
+      });
+    }
+
+    if (document.body) {
+      initThemeToggle();
+    } else {
+      document.addEventListener('DOMContentLoaded', initThemeToggle);
+    }
+  })();
+</script>
+
+<style>
+  #theme-toggle-btn {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    z-index: 99999 !important;
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 50% !important;
+    border: none !important;
+    background: #1a1a1a !important;
+    color: #fff !important;
+    font-size: 18px !important;
+    cursor: pointer !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.25s ease !important;
+  }
+
+  #theme-toggle-btn:hover {
+    transform: scale(1.1) !important;
+  }
+
+  /* ==================== 暗色模式（黑白高对比） ==================== */
+  .dark-mode {
+    background-color: #111 !important;
+    color: #e8e8e8 !important;
+  }
+
+  .dark-mode body,
+  .dark-mode #container,
+  .dark-mode #wrap,
+  .dark-mode #content,
+  .dark-mode #main,
+  .dark-mode .outer {
+    background-color: #111 !important;
+    color: #e8e8e8 !important;
+  }
+
+  /* 标题 */
+  .dark-mode h1,
+  .dark-mode h2,
+  .dark-mode h3,
+  .dark-mode h4,
+  .dark-mode h5,
+  .dark-mode h6 {
+    color: #ffffff !important;
+  }
+
+  /* 链接改成浅灰白，去掉青色 */
+  .dark-mode a {
+    color: #cccccc !important;
+  }
+  .dark-mode a:hover {
+    color: #ffffff !important;
+  }
+
+  /* 正文 */
+  .dark-mode .article-entry,
+  .dark-mode .article-entry p,
+  .dark-mode .post-content,
+  .dark-mode .post-body,
+  .dark-mode .post-meta {
+    color: #d0d0d0 !important;
+  }
+
+  /* 侧边栏 */
+  .dark-mode .sidebar,
+  .dark-mode .widget,
+  .dark-mode .widget-title {
+    background-color: #1a1a1a !important;
+    color: #e0e0e0 !important;
+    border-color: #333 !important;
+  }
+
+  .dark-mode .widget a {
+    color: #cccccc !important;
+  }
+  .dark-mode .widget a:hover {
+    color: #ffffff !important;
+  }
+
+  /* 搜索框 */
+  .dark-mode input,
+  .dark-mode .search-field,
+  .dark-mode .ins-search-input {
+    background-color: #222 !important;
+    color: #eee !important;
+    border-color: #444 !important;
+  }
+
+  .dark-mode .ins-search-container,
+  .dark-mode .ins-section-container {
+    background-color: #1a1a1a !important;
+    color: #e0e0e0 !important;
+  }
+
+  /* 代码块 */
+  .dark-mode pre,
+  .dark-mode code,
+  .dark-mode .highlight {
+    background-color: #1c1c1c !important;
+    color: #e0e0e0 !important;
+  }
+
+  /* 引用 */
+  .dark-mode blockquote {
+    background-color: #1a1a1a !important;
+    border-left-color: #666 !important;
+    color: #ccc !important;
+  }
+
+  /* 页脚、分页、标签等 */
+  .dark-mode #footer,
+  .dark-mode .footer,
+  .dark-mode .pagination,
+  .dark-mode .page-number,
+  .dark-mode .category,
+  .dark-mode .tag,
+  .dark-mode .archive-list {
+    background-color: transparent !important;
+    color: #aaa !important;
+    border-color: #333 !important;
+  }
+
+  .dark-mode .pagination a,
+  .dark-mode .page-number {
+    color: #ccc !important;
+  }
+
+  .dark-mode .pagination a:hover,
+  .dark-mode .page-number.current {
+    color: #fff !important;
+    background-color: #333 !important;
+  }
+
+  /* 表格 */
+  .dark-mode table,
+  .dark-mode th,
+  .dark-mode td {
+    border-color: #333 !important;
+    color: #e0e0e0 !important;
+  }
+  .dark-mode th {
+    background-color: #222 !important;
+  }
+  /* 分页导航 #page-nav */
+  .dark-mode #page-nav {
+    background-color: #1a1a1a !important;
+    border-color: #333 !important;
+    color: #ccc !important;
+  }
+
+  .dark-mode #page-nav a {
+    color: #ccc !important;
+  }
+
+  .dark-mode #page-nav a:hover {
+    background-color: #333 !important;
+    color: #fff !important;
+  }
+
+  .dark-mode #page-nav .prev,
+  .dark-mode #page-nav .next {
+    background-color: #2a2a2a !important;
+    color: #eee !important;
+  }
+
+  .dark-mode #page-nav .current {
+    background-color: #333 !important;
+    color: #fff !important;
+    font-weight: bold;
+  }
+
+  .dark-mode #page-nav .page-number {
+    color: #ccc !important;
+  }
+</style>
+<!-- 昼夜模式切换 -->
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!--darkmode脚本-->
+<script>
+  (function() {
+    try {
+      var savedTheme = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark-mode');
+      }
+    } catch (e) {}
+  })();
+</script>
+<!--darkmode脚本-->
+  
+  <title>Docker Compose实战 | 技术文章</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  
+  
+  
+  
+  <meta name="description" content="本文主要介绍如何使用Docker Compose容器编排工具在linux虚拟机上部署一个前后端分离web项目，实现通过本地物理机浏览器访问虚拟机IP，进而访问整个web项目">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Docker Compose实战">
+<meta property="og:url" content="https://urzou.github.io/tech-posts/2026/1208/index.html">
+<meta property="og:site_name" content="技术文章">
+<meta property="og:description" content="本文主要介绍如何使用Docker Compose容器编排工具在linux虚拟机上部署一个前后端分离web项目，实现通过本地物理机浏览器访问虚拟机IP，进而访问整个web项目">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-08T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-08T15:06:35.605Z">
+<meta name="twitter:card" content="summary">
+  
+  <link rel="icon" href="/tech-posts/images/logo_sail.png">
+  
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans|Montserrat:700" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic" rel="stylesheet" type="text/css">
+  <!-- link href="//cdn.bootcss.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet" -->
+  <style type="text/css">
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/9749f0/00000000000000000001008f/27/l?subset_id=2&fvd=n5) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/90cf9f/000000000000000000010091/27/l?subset_id=2&fvd=n7) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/8a5494/000000000000000000013365/27/l?subset_id=2&fvd=n4) format("woff2");font-weight:lighter;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/d337d8/000000000000000000010095/27/l?subset_id=2&fvd=i4) format("woff2");font-weight:400;font-style:italic;}</style>
+    
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Yanone+Kaffeesatz%3A200%2C300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Oswald%3A300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+  
+<link rel="stylesheet" href="/tech-posts/css/style.css">
+
+
+  
+<script src="/tech-posts/js/jquery-3.1.1.min.js"></script>
+
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="/tech-posts/css/bootstrap.css" >
+  <link rel="stylesheet" href="/tech-posts/css/fashion.css" >
+  <link rel="stylesheet" href="/tech-posts/css/glyphs.css" >
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/tech-posts/atom.xml" title="技术文章" type="application/atom+xml">
+</head>
+
+
+
+  <body data-spy="scroll" data-target="#toc" data-offset="50">
+
+
+  
+
+<script>
+	//-------------------------------------------------------------------------------------
+	function switchLang(){
+	  const path = window.location.pathname;
+	  if ( path.startsWith('/zh-CN/') || path === '/zh-CN' ){
+	    //switch zh-CN to EN
+	    const newPath = path.replace(/^\/zh-CN/, ' ') || '/';
+	    window.location.href = newPath;
+	  }else{
+	    //switch EN to zh-CN
+	    window.location.href = '/zh-CN' + (path === '/' ? '/' : path);
+	  }
+	}
+	//---------------------------------------------------------------------------------------
+</script>
+
+<header id="allheader" class="site-header" role="banner" 
+   >
+  <div class="clearfix container">
+      <div class="site-branding">
+
+          <h1 class="site-title">
+            
+              <a href="/tech-posts/" title="技术文章" rel="home"> 技术文章 </a>
+            
+          </h1>
+          
+          
+            
+          <nav id="main-navigation" class="main-navigation" role="navigation">
+            <a class="nav-open">Menu</a>
+            <a class="nav-close">Close</a>
+
+            <div class="clearfix sf-menu">
+              <ul id="main-nav" class="menu sf-js-enabled sf-arrows"  style="touch-action: pan-y;">
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/"> <a class="" href="/tech-posts/">首页</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="archives"> <a class="" href="/tech-posts/archives">归档</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="categories"> <a class="" href="/tech-posts/categories">分类</a> </li>
+                    
+              </ul>
+            </div>
+          </nav>
+
+      </div>
+  </div>
+</header>
+
+
+  <div id="container">
+    <div id="wrap">
+            
+      <div id="content" class="outer">
+        
+          <section id="main" style="float:none;"><article id="post-Docker Compose实战" style="width: 66%; float:left;" class="article article-type-post" itemscope itemprop="blogPost" >
+  <div id="articleInner" class="clearfix post-1016 post type-post status-publish format-standard has-post-thumbnail hentry category-template-2 category-uncategorized tag-codex tag-edge-case tag-featured-image tag-image tag-template">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="thumb" class="article-title" itemprop="name">
+      Docker Compose实战
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-meta">
+      
+	<a href="/tech-posts/2026/1208/" class="article-date">
+	  <time datetime="2026-12-08T02:00:00.000Z" itemprop="datePublished">十二月 8, 2026</time>
+	</a>
+
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/tech-posts/categories/docker/">docker</a>
+ 
+      
+	<span id="busuanzi_container_page_pv">
+	  本文访问量: <i id="busuanzi_value_page_pv"></i>
+	</span>
+
+    </div>
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>本文主要介绍如何使用Docker Compose容器编排工具在linux虚拟机上部署一个前后端分离web项目，实现通过本地物理机浏览器访问虚拟机IP，进而访问整个web项目<span id="more"></span>。前端采用 Vue 3 编写，Axios请求使用相对路径（如&#x2F;api），通过Vite构建生成前端资源dist，再通过Nginx代理到后端服务容器。后端采用SpringBoot开发，生成对应部署Jar包用于构建后端镜像及容器服务，连接数据库容器至docker网络，最终通过Docker Compose构建前后端容器服务。</p>
+<h3 id="介绍"><a href="#介绍" class="headerlink" title="介绍"></a>介绍</h3><p>Docker Compose是一个用于定义和运行多容器的工具。它通过一个 YAML 配置文件（通常是 compose.yaml 或 docker-compose.yml）把多个容器、网络、存储卷和启动参数写在一起，再用一条命令就能统一创建和启动整个应用。</p>
+<h4 id="Docker-Compose作用"><a href="#Docker-Compose作用" class="headerlink" title="Docker Compose作用"></a>Docker Compose作用</h4><ul>
+<li><strong>省去重复敲命令</strong>：不用每次手动写一堆 docker run参数去挨个拉起容器。</li>
+<li><strong>统一管理依赖与网络</strong>：比如一个 Web 应用加上数据库、缓存，Compose 会自动帮你把它们连进同一个网络并处理启动顺序。</li>
+<li><strong>配置可复用、易分享</strong>：配置文件可以直接放进代码仓库，别人拿到后一键就能拉起相同的本地环境。</li>
+<li><strong>适合单机编排</strong>：主要面向单台机器上的开发、测试和轻量部署；如果是跨多台机器的大规模集群调度，通常会用 Kubernetes 这类工具。</li>
+</ul>
+<h4 id="对比K8S"><a href="#对比K8S" class="headerlink" title="对比K8S"></a>对比K8S</h4><p>Docker Compose 适合在单台服务器上快速编排和运行多个容器，而 Kubernetes（K8s）则是用于跨多台服务器管理和调度大规模容器集群的平台**。** 两者并非替代关系，而是分别对应了开发测试与大规模生产环境的不同需求。</p>
+<p><strong>核心维度对比：</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Docker Compose</th>
+<th>Kubernetes (K8s)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>管理范围</strong></td>
+<td>仅限于<strong>单台主机</strong>（宿主机）</td>
+<td>跨<strong>多台主机</strong>组成的服务器集群</td>
+</tr>
+<tr>
+<td><strong>核心定位</strong></td>
+<td>单机多容器的启动与编排脚本</td>
+<td><strong>分布式容器集群</strong>的“操作系统”</td>
+</tr>
+<tr>
+<td><strong>配置文件</strong></td>
+<td>通常只需一个 docker-compose.yml文件</td>
+<td>需要多个声明式 YAML 文件（定义 Pod、Service、Deployment 等）</td>
+</tr>
+<tr>
+<td><strong>高可用与自愈</strong></td>
+<td>较弱（仅支持简单的容器崩溃重启，无法应对整机宕机）</td>
+<td>极强（支持节点故障转移、自动重启异常容器、健康检查）</td>
+</tr>
+<tr>
+<td><strong>扩缩容能力</strong></td>
+<td>需手动执行命令调整容器数量，且受限于单机硬件</td>
+<td>支持基于 CPU&#x2F;内存或自定义指标的<strong>自动水平扩缩容</strong>（HPA）</td>
+</tr>
+<tr>
+<td><strong>升级与发布</strong></td>
+<td>更新时通常会有短暂的服务中断</td>
+<td>原生支持<strong>滚动更新</strong>（零停机部署）、蓝绿发布和一键回滚</td>
+</tr>
+<tr>
+<td><strong>学习与运维成本</strong></td>
+<td>极低，熟悉 Docker 命令即可快速上手</td>
+<td>较高，概念繁多，搭建和维护集群需要专业运维能力</td>
+</tr>
+</tbody></table>
+<h3 id="项目目录"><a href="#项目目录" class="headerlink" title="项目目录"></a>项目目录</h3><p>项目主要通过Dockerfile和docker-compose.yml配置文件构建，前端需要额外配置nginx代理，最终整个项目文件夹在启动前放入虚拟机中的&#x2F;opt目录下（需要root权限操作）。</p>
+<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">XXX-deploy/</span><br><span class="line">├── backend #后端</span><br><span class="line">│   ├── target #JAR包存放目录</span><br><span class="line">│   ├── .dockerignore #构建镜像时的忽略规则文件</span><br><span class="line">│   └── Dockerfile #镜像构建文件</span><br><span class="line">├── backup </span><br><span class="line">│   ├── backup.sh #数据库备份脚本</span><br><span class="line">│   └── <span class="built_in">restore</span>.sh #数据库恢复脚本</span><br><span class="line">├── backups #数据库备份文件</span><br><span class="line">├── frontend #前端</span><br><span class="line">│   ├── Dockerfile</span><br><span class="line">│   ├── .dockerignore</span><br><span class="line">│   ├── nginx.conf #nginx代理配置文件</span><br><span class="line">│   └── dist #构建完成的Vue项目</span><br><span class="line">├── .env  #环境变量配置文件</span><br><span class="line">├── .gitignore #源代码忽略规则文件</span><br><span class="line">├── docker-compose.yml #docker镜像、容器构建与编排配置文件  </span><br><span class="line">└── LICENSE #许可证</span><br></pre></td></tr></table></figure>
+
+<h4 id="后端"><a href="#后端" class="headerlink" title="后端"></a>后端</h4><p>后端部署需要准备打包好的jar包、Dockerfile和.dockerignore文件。</p>
+<p><strong>JAR包</strong></p>
+<p>其中后端打包时注意与数据库和服务端口相关的配置，在端口或相关配置发生更改时，为了避免重新编译打包后端项目，需要将相关配置解耦，使开发与部署相分离，提高项目的灵活性，如修改资源根目录application.yml的以下配置：</p>
+<figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">server:</span></span><br><span class="line">  <span class="attr">port:</span> <span class="string">$&#123;SERVER_PORT:8081&#125;</span></span><br><span class="line"></span><br><span class="line"><span class="attr">spring:</span></span><br><span class="line">  <span class="attr">datasource:</span></span><br><span class="line">    <span class="attr">druid:</span></span><br><span class="line">      <span class="attr">url:</span> <span class="string">$&#123;DB_URL:jdbc:mysql://虚拟机ip:3307/数据库名?useSSL=false&amp;characterEncoding=utf-8&amp;serverTimezone=Asia/Shanghai&amp;allowPublicKeyRetrieval=true&#125;</span></span><br><span class="line">      <span class="attr">username:</span> <span class="string">$&#123;DB_USERNAME:root&#125;</span></span><br><span class="line">      <span class="attr">password:</span> <span class="string">$&#123;DB_PASSWORD:123456&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>其中，<code>port: $&#123;SERVER_PORT:8081&#125;</code>中的<code>$&#123;&#125;</code>表示环境变量占位，SERVER_PORT为docker-compose.yml配置的后端服务的环境变量，8081则为默认值，生产环境不宜明文展示或提交到公开仓库，尤其是密码、凭据等。</p>
+<p>后端项目编译测试通过后，使用Maven插件进行打包，相关命令为：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mvn clean package # mvn为maven命令</span><br></pre></td></tr></table></figure>
+
+<p>或者点击插件-&gt;生命周期-&gt;clean-&gt;package，等待build success完成，在项目的target目录下查看jar包，将jar包放入本项目的<code>backend/target</code>文件夹下。</p>
+<p><strong>Dockerfile文件</strong></p>
+<p>后端镜像构建文件编写如下：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">FROM eclipse-temurin:21-jre    #JDK21开发环境</span><br><span class="line">WORKDIR /app</span><br><span class="line">COPY target/*.jar /app/app.jar #复制jar包到/app中并重命名</span><br><span class="line">EXPOSE 8081</span><br><span class="line">ENTRYPOINT [&quot;java&quot;, &quot;-jar&quot;, &quot;/app/app.jar&quot;] #运行/app/app.jar</span><br></pre></td></tr></table></figure>
+
+<p>其中，FROM表示拉取指定镜像，首先从本地拉取，如果没有则在远程镜像仓库中寻找。WORKDIR表示在当前文件夹下创建&#x2F;app目录，EXPOSE表示暴露容器端口8081，ENTRYPOINT为容器运行时的命令，注意文件路径不要带空格。</p>
+<p><strong>.dockerignore文件</strong></p>
+<p>该文件表示构建镜像时需要忽略哪些文件，如日志文件等，在backend下需要忽略下列文件：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">.git/</span><br><span class="line">.idea/</span><br><span class="line">*.iml</span><br><span class="line">logs/</span><br><span class="line">*.log</span><br><span class="line">HELP.md</span><br></pre></td></tr></table></figure>
+
+<p>注意不要填入target文件夹，否则无法完成镜像构建。</p>
+<h4 id="前端"><a href="#前端" class="headerlink" title="前端"></a>前端</h4><p>前端部署主要准备打包好的dist资源（文件夹）、nginx.conf、Dockerfile和.dockerignore文件。</p>
+<p><strong>dist&#x2F;</strong></p>
+<p>前端使用Axios编写request请求代码时，注意不要固定请求地址，baseUrl地址使用相对路径，如<code>/api</code>，请求会通过代理服务器处理并转发至后端。Vue前端项目通过<code>Vite build</code>或<code>npm run build</code>构建，最后输出到dist文件夹，将该文件夹复制到本项目的frontend目录中。</p>
+<p><strong>Dockerfile</strong></p>
+<p>前端项目需要nginx服务器代理转发，所以需要拉取nginx镜像</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"># 指定基础镜像</span><br><span class="line">FROM nginx:alpine</span><br><span class="line"># 复制前端构建产物至服务器</span><br><span class="line">COPY dist/ /usr/share/nginx/html/</span><br><span class="line"># 复制自定义 Nginx 配置模板并重命名（支持动态环境变量，更灵活）。</span><br><span class="line">COPY nginx.conf /etc/nginx/templates/default.conf.template</span><br><span class="line"># 注释，不覆盖默认配置</span><br><span class="line">#COPY nginx.conf /etc/nginx/conf.d/default.conf</span><br><span class="line"># 暴露容器80端口</span><br><span class="line">EXPOSE 80</span><br></pre></td></tr></table></figure>
+
+<p>其中，<code>nginx:alpine</code>基于官方的 nginx 镜像构建，且选择了 alpine（超轻量级 Linux 发行版）标签。相比默认的 Debian 版本，基于 Alpine 的镜像体积非常小（通常只有几十 MB），下载和启动速度更快，安全性也更高。</p>
+<p>将当前构建的 <code>dist/</code> 文件夹里的所有内容（如 index.html、js等静态资源），复制到容器内 Nginx 默认的网页根目录 <code>/usr/share/nginx/html/</code> 中。</p>
+<p><strong>.dockerignore</strong></p>
+<p>在本文中，开发和部署在不同的环境中，因此构建前端镜像忽略了开发环境需要的依赖包、日志文件、开发环境变量文件等，保留了构建后的dist文件夹。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">node_modules/</span><br><span class="line">#dist/</span><br><span class="line">.git/</span><br><span class="line">.idea/</span><br><span class="line">.vscode/</span><br><span class="line">*.log</span><br><span class="line">.env.local</span><br><span class="line">.env.development</span><br></pre></td></tr></table></figure>
+
+<p><strong>nginx.conf</strong></p>
+<p>前端nginx配置文件如下：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br></pre></td><td class="code"><pre><span class="line"># 定义一个虚拟主机（Server）配置块，用于处理进入的 HTTP 请求</span><br><span class="line">server <span class="punctuation">&#123;</span></span><br><span class="line">    # 监听容器内部的 <span class="number">80</span> 端口（接收来自宿主机或外部转发进来的 HTTP 流量）</span><br><span class="line">    listen <span class="number">80</span>;</span><br><span class="line">    </span><br><span class="line">    # 设置域名，下划线 <span class="string">&quot;_&quot;</span> 是通配符，表示匹配任意域名或直接通过 IP 访问</span><br><span class="line">    server_name _;</span><br><span class="line"></span><br><span class="line">    # 指定网站静态文件的根目录（对应 Dockerfile 中 COPY dist/ 的目标路径）</span><br><span class="line">    root /usr/share/nginx/html;</span><br><span class="line">    </span><br><span class="line">    # 设置默认访问的首页文件名</span><br><span class="line">    index index.html;</span><br><span class="line"></span><br><span class="line">    # ================= 前端路由配置 =================</span><br><span class="line">    # 匹配所有普通页面请求（Vue 等单页应用 SPA 的核心配置）</span><br><span class="line">    location / <span class="punctuation">&#123;</span></span><br><span class="line">        # 按顺序查找文件：先找对应的真实文件($uri)，再找同名文件夹($uri/)；</span><br><span class="line">        # 如果都找不到，则统一返回 /index.html 交给前端路由接管，避免刷新报 <span class="number">404</span></span><br><span class="line">        try_files $uri $uri/ /index.html;</span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line"></span><br><span class="line">    # ================= 后端接口反向代理配置 =================</span><br><span class="line">    # 匹配所有以 /api/ 开头的接口请求（例如 /api/login）</span><br><span class="line">    location /api/ <span class="punctuation">&#123;</span></span><br><span class="line">        # 使用正则重写 URL：将请求路径开头的 /api/ 去掉，只保留后面的部分（如 /api/login 变成 /login）</span><br><span class="line">        # break 表示重写后立即停止当前 location 的其他 rewrite 规则，直接执行后续的代理转发</span><br><span class="line">        rewrite ^/api/(.*)$ /$<span class="number">1</span> break;</span><br><span class="line">        </span><br><span class="line">        # 将处理后的请求转发给后端 SpringBoot 容器</span><br><span class="line">        # backend 是 docker-compose 中定义的后端容器或服务名（服务名最佳）</span><br><span class="line">	    # Docker内部DNS会自动解析为该容器的局域网IP</span><br><span class="line">        # $<span class="punctuation">&#123;</span>SERVER_PORT<span class="punctuation">&#125;</span> 是环境变量占位符，容器启动时会由default.conf.template自动替换成实际的后端端口号</span><br><span class="line">        proxy_pass http<span class="punctuation">:</span><span class="comment">//backend:$&#123;SERVER_PORT&#125;;</span></span><br><span class="line">        </span><br><span class="line">        # 将客户端原始请求的 Host（域名/IP和端口）传递给后端，避免后端获取到的 Host 变成 xxx-backend</span><br><span class="line">        proxy_set_header Host $host;</span><br><span class="line">        </span><br><span class="line">        # 将客户端的真实 IP 地址传递给后端（否则后端日志里看到的访问 IP 全是 Nginx 容器的内部 IP）</span><br><span class="line">        proxy_set_header X-Real-IP $remote_addr;</span><br><span class="line">        </span><br><span class="line">        # 记录完整的代理转发链路 IP（如果经过多层代理，会把每一层的 IP 追加在后面，供后端溯源）</span><br><span class="line">        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;</span><br><span class="line">        </span><br><span class="line">        # 将客户端原始请求使用的协议（http 或 https）传递给后端，方便后端正确生成回调地址或判断安全连接</span><br><span class="line">        proxy_set_header X-Forwarded-Proto $scheme;</span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>如果部署后请求 <code>/api/</code> 报 <code>502 Bad Gateway</code>，通常是因为 xxx-backend<code>容器还未完全启动，或者</code>docker-compose.yml<code> 中未设置 SERVER_PORT</code>环境变量（导致替换成了空字符串，变成了 <code>http://xxx-backend:;</code> 从而报错）。</p>
+<p><strong>注意</strong>：使用模板机制时，<code>nginx.conf</code> 文件中环境变量不要和 Nginx 的原生内置变量（例如 <code>$host</code>、<code>$remote_addr</code>、<code>$uri</code>）混淆。默认情况下，Nginx 官方脚本只会替换在环境中明确定义了的变量，但为了安全，通常建议在 <code>docker-compose.yml</code> 中通过 <code>NGINX_ENVSUBST_FILTER</code> 限制只替换特定前缀的变量，避免误伤 Nginx 原生变量导致启动报错。</p>
+<h4 id="核心配置"><a href="#核心配置" class="headerlink" title="核心配置"></a>核心配置</h4><p>项目的核心配置文件为docker-compose.yml，主要描述如何构建前后端服务的镜像、容器、端口转发、运行管理机制、环境变量、卷挂载、容器网络等。</p>
+<p><strong>docker-compose.yml</strong>：</p>
+<figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># docker compose项目名，若没用指定name，则默认为当前文件夹名</span></span><br><span class="line"><span class="attr">name:</span> <span class="string">project-name</span></span><br><span class="line"><span class="comment"># 定义当前项目需要编排运行的所有容器服务</span></span><br><span class="line"><span class="attr">services:</span></span><br><span class="line">  <span class="comment"># ================== 前端服务frontend（Vue + Nginx） ==================</span></span><br><span class="line">  <span class="attr">frontend:</span></span><br><span class="line">    <span class="comment"># 指定构建镜像的上下文目录，Docker 会去 ./frontend 目录下寻找 Dockerfile 进行打包</span></span><br><span class="line">    <span class="attr">build:</span> <span class="string">./frontend</span></span><br><span class="line">    <span class="comment"># 指定构建出的镜像名称及标签（如果不加 build，则会直接从仓库拉取该镜像）</span></span><br><span class="line">    <span class="attr">image:</span> <span class="string">project-name-frontend:latest</span></span><br><span class="line">    <span class="comment"># 为生成的容器指定一个固定的自定义名称，方便用 docker logs project-name-frontend 等命令管理</span></span><br><span class="line">    <span class="attr">container_name:</span> <span class="string">project-name-frontend</span></span><br><span class="line">    <span class="comment"># 容器自重启策略：除非手动docker stop，否则无论因何原因退出（如报错崩溃、虚拟机重启）都会自动重启</span></span><br><span class="line">    <span class="attr">restart:</span> <span class="string">unless-stopped</span></span><br><span class="line">    <span class="comment"># 端口映射：将虚拟机的80端口映射到容器内的80端口</span></span><br><span class="line">    <span class="comment"># 注：不写 127.0.0.1 默认绑定 0.0.0.0，会绕过防火墙对外开放</span></span><br><span class="line">    <span class="attr">ports:</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">&quot;80:80&quot;</span></span><br><span class="line">    <span class="comment"># 向前端容器内部注入环境变量</span></span><br><span class="line">    <span class="attr">environment:</span></span><br><span class="line">      <span class="comment"># 读取虚拟机中同级 .env 文件中的 SERVER_PORT 变量，传给容器内的 Nginx 模板进行端口替换</span></span><br><span class="line">      <span class="attr">SERVER_PORT:</span> <span class="string">$&#123;SERVER_PORT&#125;</span></span><br><span class="line">      <span class="comment"># 精确过滤开关：告诉Nginx在替换模板时，只替换名称匹配SERVER_PORT的变量，防止误换 $uri 等内置变量</span></span><br><span class="line">      <span class="attr">NGINX_ENVSUBST_FILTER:</span> <span class="string">SERVER_PORT</span></span><br><span class="line">    <span class="comment"># 数据卷挂载：将本地的 nginx.conf 直接覆盖挂载到容器内的模板路径</span></span><br><span class="line">    <span class="comment"># 好处：修改 Nginx 路由或代理配置后，无需重新执行 docker compose build，直接重启该容器即可生效</span></span><br><span class="line">    <span class="attr">volumes:</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">./frontend/nginx.conf:/etc/nginx/templates/default.conf.template</span></span><br><span class="line">    <span class="comment"># 启动顺序依赖：确保 backend 后端容器先启动后，再启动 frontend 前端容器</span></span><br><span class="line">    <span class="attr">depends_on:</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">backend</span></span><br><span class="line">    <span class="comment"># 指定该容器加入的网络名称，只有在同一网络下的容器才能通过服务名互相通信</span></span><br><span class="line">    <span class="attr">networks:</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">XXX-network</span></span><br><span class="line"></span><br><span class="line">  <span class="comment"># ================== 后端服务 backend（Spring Boot） ==================</span></span><br><span class="line">  <span class="attr">backend:</span></span><br><span class="line">    <span class="comment"># 详细构建配置（与前端的简写 build: ./frontend 作用相同，这里拆开写了上下文和文件名）</span></span><br><span class="line">    <span class="attr">build:</span></span><br><span class="line">      <span class="comment"># 构建上下文路径为 ./backend 目录</span></span><br><span class="line">      <span class="attr">context:</span> <span class="string">./backend</span></span><br><span class="line">      <span class="comment"># 指定使用的 Dockerfile 文件名</span></span><br><span class="line">      <span class="attr">dockerfile:</span> <span class="string">Dockerfile</span></span><br><span class="line">    <span class="comment"># 指定构建生成的后端镜像名称和标签</span></span><br><span class="line">    <span class="attr">image:</span> <span class="string">project-name-backend:latest</span></span><br><span class="line">    <span class="comment"># 指定后端容器的固定名称</span></span><br><span class="line">    <span class="attr">container_name:</span> <span class="string">project-name-backend</span></span><br><span class="line">    <span class="comment"># 重启策略：非手动停止则始终自动重启</span></span><br><span class="line">    <span class="attr">restart:</span> <span class="string">unless-stopped</span></span><br><span class="line">    <span class="comment"># 向容器注入环境变量，通常读取自同级目录下的 .env 文件，覆盖application.yml中的配置</span></span><br><span class="line">    <span class="comment"># 左（容器的环境变量）：右（.env中的环境变量值）</span></span><br><span class="line">    <span class="attr">environment:</span></span><br><span class="line">      <span class="comment"># 数据库连接地址（例如 jdbc:mysql://mysql容器名:3306/库名）</span></span><br><span class="line">      <span class="attr">DB_URL:</span> <span class="string">$&#123;DB_URL&#125;</span></span><br><span class="line">      <span class="comment"># 数据库登录用户名</span></span><br><span class="line">      <span class="attr">DB_USERNAME:</span> <span class="string">$&#123;DB_USERNAME&#125;</span></span><br><span class="line">      <span class="comment"># 数据库登录密码</span></span><br><span class="line">      <span class="attr">DB_PASSWORD:</span> <span class="string">$&#123;DB_PASSWORD&#125;</span></span><br><span class="line">      <span class="comment"># SpringBoot 服务内部监听的端口号</span></span><br><span class="line">      <span class="attr">SERVER_PORT:</span> <span class="string">$&#123;SERVER_PORT&#125;</span></span><br><span class="line">      <span class="comment"># 设置容器内部时区为上海时间（东八区），防止后端日志时间或数据库写入时间相差 8 小时</span></span><br><span class="line">      <span class="attr">TZ:</span> <span class="string">Asia/Shanghai</span></span><br><span class="line">    <span class="comment"># 端口映射（已注释）：因为前端 Nginx 已经通过 Docker 内部网络直接访问 backend:$&#123;SERVER_PORT&#125;，</span></span><br><span class="line">    <span class="comment"># 后端端口不需要暴露给外部访问，这样更安全，也能避免端口冲突</span></span><br><span class="line">    <span class="comment"># ports:</span></span><br><span class="line">    <span class="comment">#   - &quot;$&#123;SERVER_PORT&#125;:$&#123;SERVER_PORT&#125;&quot;</span></span><br><span class="line">    <span class="comment"># 将后端容器也加入项目容器网络，使前端能通过服务名或容器名找到它</span></span><br><span class="line">    <span class="attr">networks:</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">XXX-network</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ==========================</span></span><br><span class="line"><span class="comment"># 内部网络声明</span></span><br><span class="line"><span class="comment"># ==========================</span></span><br><span class="line"><span class="attr">networks:</span></span><br><span class="line">  <span class="comment"># 定义在当前 Compose 文件中引用的网络逻辑名称</span></span><br><span class="line">  <span class="attr">XXX-network:</span></span><br><span class="line">    <span class="comment"># 声明这是一个“外部网络”：表示该网络不是由当前 docker-compose 自动创建的，而是提前</span></span><br><span class="line">    <span class="comment"># 通过 docker network create XXX-network 手动创建好（通常用于连接独立部署的MySQL容器）</span></span><br><span class="line">    <span class="attr">external:</span> <span class="literal">true</span></span><br><span class="line">    <span class="comment"># 指定 Docker 引擎中实际存在的物理网络名称</span></span><br><span class="line">    <span class="attr">name:</span> <span class="string">XXX-network</span></span><br></pre></td></tr></table></figure>
+
+<p>其中，<code>name: project-name</code>固定资源前缀，Docker Compose自动创建的网络、数据卷（Volume）以及未手动指定名称的容器，都会统一加上  project-name 前缀。</p>
+<p><strong>.env</strong></p>
+<p> <code>.env</code> 里存放了数据库明文密码，建议在虚拟机终端修改权限，限制只有文件所有者（root）能读写它，文件向docker-compose.yml文件注入的环境变量：</p>
+<figure class="highlight properties"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">SERVER_PORT</span>=<span class="string">8081</span></span><br><span class="line"></span><br><span class="line"><span class="attr">DB_URL</span>=<span class="string">jdbc:mysql://mysql0:3306/库名?useSSL=false&amp;characterEncoding=utf-8&amp;serverTimezone=Asia/Shanghai&amp;allowPublicKeyRetrieval=true</span></span><br><span class="line"></span><br><span class="line"><span class="attr">DB_USERNAME</span>=<span class="string">root</span></span><br><span class="line"></span><br><span class="line"><span class="attr">DB_PASSWORD</span>=<span class="string">123456</span></span><br></pre></td></tr></table></figure>
+
+<p>其中，mysql0为已经创建好的mysql容器名，3306为容器端口。</p>
+<p><strong>.gitignore</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"># 环境变量配置</span><br><span class="line">.env</span><br><span class="line">.env.example</span><br><span class="line"></span><br><span class="line">backups/</span><br><span class="line">*.sql</span><br><span class="line">*.sql.gz</span><br><span class="line"></span><br><span class="line">frontend/node_modules/</span><br><span class="line">#frontend/dist/</span><br><span class="line"></span><br><span class="line"># JAR包</span><br><span class="line">#backend/target/</span><br><span class="line"></span><br><span class="line">*.log</span><br><span class="line">.idea/</span><br><span class="line">.vscode/</span><br></pre></td></tr></table></figure>
+
+
+
+<h4 id="数据库备份"><a href="#数据库备份" class="headerlink" title="数据库备份"></a>数据库备份</h4><p><strong>备份</strong></p>
+<p>方式一：手动备份，使用以下命令以交互式方式执行。</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">read -rsp &quot;MySQL root password: &quot; MYSQL_PWD; echo; docker exec -e MYSQL_PWD=&quot;$MYSQL_PWD&quot; mysql容器名 mysqldump -uroot --single-transaction --routines --triggers --events --hex-blob --databases 库名 &gt; /opt/XXX/backups/XXX.sql.gz; unset MYSQL_PWD; ls -lh /opt/XXX/backups/XXX.sql.gz</span><br></pre></td></tr></table></figure>
+
+<p>备份数据会存入&#x2F;opt&#x2F;XXX&#x2F;backups&#x2F;XXX.sql中。</p>
+<p>方式二：使用backup中的备份脚本backup.sh备份数据库。</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_"># </span><span class="language-bash">指定使用 Bash 解释器执行脚本</span></span><br><span class="line"><span class="meta prompt_">#</span><span class="language-bash">!/bin/bash</span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">开启严格模式：任何命令报错(-e)、使用未定义变量(-u)、管道命令失败(-o pipefail)都会立即终止脚本</span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">并保留错误捕获(-E)</span></span><br><span class="line">set -Eeuo pipefail</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">自动获取脚本所在目录的上一级目录（即项目根目录）的绝对路径</span></span><br><span class="line">PROJECT_DIR=&quot;$(cd &quot;$(dirname &quot;$0&quot;)/..&quot; &amp;&amp; pwd)&quot;</span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">切换到项目根目录，确保后续所有相对路径（如 .<span class="built_in">env</span> 和 backups）都准确无误</span></span><br><span class="line">cd &quot;$PROJECT_DIR&quot;</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">定义备份存放目录、MySQL容器名称、要备份的数据库名称</span></span><br><span class="line">BACKUPS_DIR=&quot;$PROJECT_DIR/backups&quot;</span><br><span class="line">CONTAINER=&quot;mysql0&quot;</span><br><span class="line">DATABASE=&quot;库名&quot;</span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">指定环境变量文件路径（默认位于项目根目录下的 .<span class="built_in">env</span>）</span></span><br><span class="line">ENV_FILE=&quot;$PROJECT_DIR/.env&quot;</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">创建备份目录（如果已存在则不会报错）</span></span><br><span class="line">mkdir -p &quot;$BACKUPS_DIR&quot;</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">获取当前系统时间戳，格式如：20261208_200000</span></span><br><span class="line">DATE=$(date +%Y%m%d_%H%M%S)</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">定义导出过程中的临时文件路径和最终的压缩包文件路径</span></span><br><span class="line">TEMP_FILE=&quot;$BACKUPS_DIR/$&#123;DATABASE&#125;_$&#123;DATE&#125;.sql.tmp&quot;</span><br><span class="line">FINAL_FILE=&quot;$BACKUPS_DIR/$&#123;DATABASE&#125;_$&#123;DATE&#125;.sql.gz&quot;</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">================= 从 .<span class="built_in">env</span> 文件自动读取密码 =================</span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">检查 .<span class="built_in">env</span> 文件是否存在，不存在则报错并退出</span></span><br><span class="line">if [ ! -f &quot;$ENV_FILE&quot; ]; then</span><br><span class="line">  echo &quot;Error: .env file not found at $ENV_FILE&quot; &gt;&amp;2</span><br><span class="line">  exit 1</span><br><span class="line">fi</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">从 .<span class="built_in">env</span> 文件中精确提取密码 DB_PASSWORD 的值（支持带单双引号或不带引号的写法，自动过滤掉末尾回车符）</span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">注意：如果 .<span class="built_in">env</span> 里root的密码变量名不是DB_PASSWORD（例如是MYSQL_ROOT_PASSWORD），请修改变量名</span></span><br><span class="line">MYSQL_PWD=$(grep -E &#x27;^DB_PASSWORD=&#x27; &quot;$ENV_FILE&quot; | head -n 1 | cut -d &#x27;=&#x27; -f2- | tr -d &#x27;\r&#x27; | sed -e &#x27;s/^[&quot;&#x27;\&#x27;&#x27;]//&#x27; -e &#x27;s/[&quot;&#x27;\&#x27;&#x27;]$//&#x27;)</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">检查提取到的密码是否为空，防止因密码未配置导致导出失败</span></span><br><span class="line">if [ -z &quot;$MYSQL_PWD&quot; ]; then</span><br><span class="line">  echo &quot;Error: DB_PASSWORD is empty or not set in $ENV_FILE&quot; &gt;&amp;2</span><br><span class="line">  exit 1</span><br><span class="line">fi</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">设置异常退出兜底清理钩子：无论脚本正常结束还是中途报错，都自动销毁内存中的密码变量并清理残留的临时文件</span></span><br><span class="line">trap &#x27;unset MYSQL_PWD; rm -f &quot;$TEMP_FILE&quot;&#x27; EXIT</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">================= 执行数据库无锁热备份 =================</span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">通过 -e 将密码作为环境变量传入容器（避免密码明文出现在宿主机进程列表中）</span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">--single-transaction：利用事务快照实现热备份，导出期间不锁表，不影响线上业务读写</span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">--routines --triggers --events：完整导出存储过程、触发器和定时事件</span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">--hex-blob --default-character-set=utf8mb4：防止二进制数据和 Emoji/生僻字乱码</span></span><br><span class="line">docker exec -e MYSQL_PWD=&quot;$MYSQL_PWD&quot; &quot;$CONTAINER&quot; \</span><br><span class="line">  mysqldump \</span><br><span class="line">  -uroot \</span><br><span class="line">  --single-transaction \</span><br><span class="line">  --routines \</span><br><span class="line">  --triggers \</span><br><span class="line">  --events \</span><br><span class="line">  --hex-blob \</span><br><span class="line">  --default-character-set=utf8mb4 \</span><br><span class="line">  --databases &quot;$DATABASE&quot; \</span><br><span class="line"><span class="meta prompt_">  &gt; </span><span class="language-bash"><span class="string">&quot;<span class="variable">$TEMP_FILE</span>&quot;</span></span></span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">校验导出的临时SQL文件是否存在且文件大小大于 0（若为空文件则直接中断脚本）</span></span><br><span class="line">test -s &quot;$TEMP_FILE&quot;</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">使用 gzip 将SQL文件压缩为 .gz 格式（通常可节省 80% 以上磁盘空间）</span></span><br><span class="line">gzip -c &quot;$TEMP_FILE&quot; &gt; &quot;$FINAL_FILE&quot;</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">校验生成的 .gz 压缩包是否完整无损坏</span></span><br><span class="line">gzip -t &quot;$FINAL_FILE&quot;</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">确认压缩包无误后，删除体积较大的原始临时 SQL 文件</span></span><br><span class="line">rm -f &quot;$TEMP_FILE&quot;</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">输出备份完成提示及最终文件路径（方便定时任务记录日志）</span></span><br><span class="line">echo &quot;[$(date &#x27;+%Y-%m-%d %H:%M:%S&#x27;)] Backup completed: $FINAL_FILE&quot;</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">================= 自动清理过期备份 =================</span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">查找 backups 目录下修改时间超过 30 天的当前数据库压缩备份并自动删除，防止占满磁盘</span></span><br><span class="line">find &quot;$BACKUPS_DIR&quot; \</span><br><span class="line">  -type f \</span><br><span class="line">  -name &quot;$&#123;DATABASE&#125;_*.sql.gz&quot; \</span><br><span class="line">  -mtime +30 \</span><br><span class="line">  -delete</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">清除退出清理钩子并手动销毁密码变量</span></span><br><span class="line">trap - EXIT</span><br><span class="line">unset MYSQL_PWD</span><br></pre></td></tr></table></figure>
+
+
+
+<p><strong>定时任务（Crontab）</strong>：<br>在终端执行 <code>crontab -e</code>，添加下面这行即可实现每天凌晨 3:00 自动备份，并将执行日志输出到backup.log方便排查：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">0 3 * * * /bin/bash backup.sh &gt;&gt; ../backups/backup.log 2&gt;&amp;1</span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">2&gt;&amp;1 的意思是：把“标准错误输出（2）”合并重定向到“标准输出（1）”中，</span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">也就是把报错信息和正常日志一起写入同一个日志文件里，如果不加2&gt;&amp;1，只会记录备份成功的日志</span></span><br></pre></td></tr></table></figure>
+
+
+
+<p><strong>恢复</strong></p>
+<p>使用backup中的restore.sh恢复脚本：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">#</span><span class="language-bash">!/bin/bash</span></span><br><span class="line">set -Eeuo pipefail</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">1. 位置参数校验（必须在 <span class="built_in">cd</span> 切换目录前处理路径）</span></span><br><span class="line">if [ $# -ne 1 ]; then</span><br><span class="line">    echo &quot;Usage: $0 backups/xxx.sql.gz&quot;</span><br><span class="line">    exit 1</span><br><span class="line">fi</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">将传入的备份文件路径转换为绝对路径（进入备份文件所在目录打印路径并拼接备份文件名）</span></span><br><span class="line">BACKUP_FILE=&quot;$(cd &quot;$(dirname &quot;$1&quot;)&quot; &amp;&amp; pwd)/$(basename &quot;$1&quot;)&quot;</span><br><span class="line"></span><br><span class="line">if [ ! -f &quot;$BACKUP_FILE&quot; ]; then</span><br><span class="line">    echo &quot;Error: Backup file not found at $BACKUP_FILE&quot; &gt;&amp;2</span><br><span class="line">    exit 1</span><br><span class="line">fi</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">切换到项目根目录（从当前脚本的目录返回上一级并打印当前根目录）</span></span><br><span class="line">PROJECT_DIR=&quot;$(cd &quot;$(dirname &quot;$0&quot;)/..&quot; &amp;&amp; pwd)&quot;</span><br><span class="line">cd &quot;$PROJECT_DIR&quot;</span><br><span class="line"></span><br><span class="line">DB_CONTAINER=&quot;数据库容器名&quot;</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">2. 校验压缩包完整性</span></span><br><span class="line">echo &quot;Checking backup file integrity...&quot;</span><br><span class="line">gzip -t &quot;$BACKUP_FILE&quot;</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">3. 高危操作二次确认</span></span><br><span class="line">echo &quot;==========================================================&quot;</span><br><span class="line">echo &quot;WARNING: This operation will overwrite database !&quot;</span><br><span class="line">echo &quot;Target file: $BACKUP_FILE&quot;</span><br><span class="line">echo &quot;==========================================================&quot;</span><br><span class="line">read -r -p &quot;Type &#x27;yes&#x27; to continue: &quot; CONFIRM</span><br><span class="line"></span><br><span class="line">if [ &quot;$CONFIRM&quot; != &quot;yes&quot; ]; then</span><br><span class="line">    echo &quot;Cancelled.&quot;</span><br><span class="line">    exit 0</span><br><span class="line">fi</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">4. 暂停后端应用，防止恢复期间发生数据读写冲突或锁表</span></span><br><span class="line">if docker ps --format &#x27;&#123;&#123;.Names&#125;&#125;&#x27; | grep -q &#x27;^XXX-backend$&#x27;; then</span><br><span class="line">    echo &quot;Stopping XXX-backend to prevent write conflicts...&quot;</span><br><span class="line">    docker stop XXX-backend</span><br><span class="line">fi</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">5. 确保独立运行的 MySQL 容器处于启动状态（替代原有的 docker compose up -d db）</span></span><br><span class="line">if ! docker ps -a --format &#x27;&#123;&#123;.Names&#125;&#125;&#x27; | grep -q &quot;^$&#123;DB_CONTAINER&#125;$&quot;; then</span><br><span class="line">    echo &quot;Error: Container &#x27;$DB_CONTAINER&#x27; does not exist. Please create it first.&quot; &gt;&amp;2</span><br><span class="line">    exit 1</span><br><span class="line">fi</span><br><span class="line"></span><br><span class="line">echo &quot;Ensuring $DB_CONTAINER is running...&quot;</span><br><span class="line">docker start &quot;$DB_CONTAINER&quot; &gt;/dev/null</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">6. 等待数据库就绪（兼容有/无 HEALTHCHECK 的容器）</span></span><br><span class="line">echo &quot;Waiting for database to be ready...&quot;</span><br><span class="line">READY=false</span><br><span class="line">for i in $(seq 1 60); do</span><br><span class="line">    HEALTH=$(docker inspect --format &#x27;&#123;&#123;if .State.Health&#125;&#125;&#123;&#123;.State.Health.Status&#125;&#125;&#123;&#123;else&#125;&#125;none&#123;&#123;end&#125;&#125;&#x27; &quot;$DB_CONTAINER&quot; 2&gt;/dev/null || true)</span><br><span class="line">    RUNNING=$(docker inspect --format &#x27;&#123;&#123;.State.Running&#125;&#125;&#x27; &quot;$DB_CONTAINER&quot; 2&gt;/dev/null || true)</span><br><span class="line"></span><br><span class="line">    if [ &quot;$HEALTH&quot; = &quot;healthy&quot; ]; then</span><br><span class="line">        READY=true</span><br><span class="line">        break</span><br><span class="line">    elif [ &quot;$HEALTH&quot; = &quot;none&quot; ] &amp;&amp; [ &quot;$RUNNING&quot; = &quot;true&quot; ]; then</span><br><span class="line">        # 若容器未配置健康检查，则直接用 mysqladmin ping 探测内部端口是否就绪</span><br><span class="line">        if docker exec &quot;$DB_CONTAINER&quot; mysqladmin ping -h 127.0.0.1 --silent &gt;/dev/null 2&gt;&amp;1; then</span><br><span class="line">            READY=true</span><br><span class="line">            break</span><br><span class="line">        fi</span><br><span class="line">    fi</span><br><span class="line"></span><br><span class="line">    sleep 2</span><br><span class="line">done</span><br><span class="line"></span><br><span class="line">if [ &quot;$READY&quot; != &quot;true&quot; ]; then</span><br><span class="line">    echo &quot;Error: Database did not become ready within 120 seconds.&quot; &gt;&amp;2</span><br><span class="line">    exit 1</span><br><span class="line">fi</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">7. 安全输入密码并执行恢复（恢复操作保留手动输入密码，防止误执行）</span></span><br><span class="line">read -rsp &quot;MySQL root password: &quot; MYSQL_PWD</span><br><span class="line">echo</span><br><span class="line"></span><br><span class="line">trap &#x27;unset MYSQL_PWD&#x27; EXIT</span><br><span class="line"></span><br><span class="line">echo &quot;Restoring database from $BACKUP_FILE...&quot;</span><br><span class="line">gzip -dc &quot;$BACKUP_FILE&quot; | \</span><br><span class="line">  docker exec -e MYSQL_PWD=&quot;$MYSQL_PWD&quot; -i &quot;$DB_CONTAINER&quot; \</span><br><span class="line">  mysql -uroot</span><br><span class="line"></span><br><span class="line">echo &quot;==========================================================&quot;</span><br><span class="line">echo &quot;Restore completed successfully!&quot;</span><br><span class="line">echo &quot;Next step: Verify the data, then run &#x27;docker start XXX-backend&#x27; to resume service.&quot;</span><br><span class="line">echo &quot;==========================================================&quot;</span><br><span class="line"></span><br><span class="line">unset MYSQL_PWD</span><br><span class="line">trap - EXIT</span><br></pre></td></tr></table></figure>
+
+<p>在 Shell 脚本（Bash）中，以 <code>$</code> 加上特殊符号或数字开头的变量被称为位置参数，它们专门用来接收在运行脚本时跟在后面的命令行参数。假设你在终端里这样运行脚本：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">./restore.sh ../backups/xxx_20261208.sql.gz</span><br></pre></td></tr></table></figure>
+
+<p><code>$#</code>：传入参数的总个数（上述为0）， <code>$0</code>：脚本本身的名字（.&#x2F;restore.sh）， <code>$1</code>：跟在脚本后面的第 1 个参数，即<code>../backups/xxx_20261208.sql.gz</code>。</p>
+<h3 id="项目实施"><a href="#项目实施" class="headerlink" title="项目实施"></a>项目实施</h3><h4 id="网络连接"><a href="#网络连接" class="headerlink" title="网络连接"></a>网络连接</h4><p>由于mysql容器不在docker compose中，需要把现有 mysql 容器接入这个xxx-network容器网络。</p>
+<p><strong>第一步：创建 Docker 网络</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker network create XXX-network</span><br></pre></td></tr></table></figure>
+
+<p>如果提示网络已经存在，就不用重复创建。</p>
+<p><strong>第二步：把现有 MySQL 容器接入网络</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker network connect XXX-network mysql容器名</span><br></pre></td></tr></table></figure>
+
+<p><strong>第三步：启动前后端</strong></p>
+<p>在 <code>docker-compose.yml</code> 所在目录执行：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker compose up -d --build</span><br></pre></td></tr></table></figure>
+
+<p><strong>最终数据库连接地址</strong></p>
+<p>后端容器内部使用：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">jdbc<span class="punctuation">:</span>mysql<span class="punctuation">:</span><span class="comment">//mysql容器名:3306/库名</span></span><br></pre></td></tr></table></figure>
+
+<p>而不是：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">jdbc<span class="punctuation">:</span>mysql<span class="punctuation">:</span><span class="comment">//192.168.65.128:3306/库名</span></span><br></pre></td></tr></table></figure>
+
+<h4 id="启动命令"><a href="#启动命令" class="headerlink" title="启动命令"></a>启动命令</h4><p><code>docker compose up -d --build</code> 的意思是根据最新代码和配置重新打包构建镜像，并在后台启动（或重建更新）容器。</p>
+<p>命令拆解：</p>
+<ul>
+<li><strong><code>docker compose</code></strong>：调用 Docker Compose 编排工具，自动读取当前目录下的 <code>docker-compose.yml</code> 和 <code>.env</code> 文件。</li>
+<li><strong><code>up</code></strong>：创建并启动配置文件中定义的所有服务（包括网络、数据卷和容器）。如果服务已经在运行，但配置或镜像有变化，它会自动销毁旧容器并用新配置重建。</li>
+<li><strong><code>-d</code></strong>（<code>--detached</code> 后台运行）：让容器在后台静默运行，启动完成后立刻把终端控制权交还（如果不加 <code>-d</code>，容器日志会一直霸占屏幕，一旦按 <code>Ctrl+C</code> 或关闭 Xshell 窗口，容器就会跟着停止）。</li>
+<li><strong><code>--build</code></strong>：<strong>强制重新执行 <code>Dockerfile</code> 构建镜像</strong>。如果修改了前端 <code>dist</code>、后端 Jar 包、<code>nginx.conf</code> 或 <code>Dockerfile</code>，<strong>必须加这个参数</strong>；如果不加，Docker 会直接复用缓存里的旧镜像，导致代码改动不会生效。</li>
+</ul>
+<h4 id="实用小技巧"><a href="#实用小技巧" class="headerlink" title="实用小技巧"></a>实用小技巧</h4><ul>
+<li><p>只更新某一个服务：如果只改了前端，不想重新构建后端，可以在最后加上服务名：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker compose up -d --build frontend</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>排查报错时不加 <code>-d</code>：如果容器启动后秒退，可以去掉 <code>-d</code> 直接运行 <code>docker compose up</code>，把启动日志打印在屏幕上查看具体报错原因。</p>
+</li>
+</ul>
+<h4 id="日志排查"><a href="#日志排查" class="headerlink" title="日志排查"></a>日志排查</h4><p>查看 Docker 容器服务日志，最常用的是 <code>docker logs</code>（针对单个容器）和 <code>docker compose logs</code>（针对整个编排项目）这两组命令。结合当前的容器命名（frontend、backend），直接使用以下命令：</p>
+<ol>
+<li>查看单个容器日志（最常用）</li>
+</ol>
+<ul>
+<li><p><strong>实时滚动查看日志（类似 <code>tail -f</code>，按 <code>Ctrl+C</code> 退出）</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker logs -f backend</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><strong>只看最后 100 行并实时滚动（防止历史日志太多刷屏）</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker logs -f --<span class="built_in">tail</span> 100 backend</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><strong>查看最近 10 分钟的日志并显示时间戳</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker logs -t --since 10m backend</span><br></pre></td></tr></table></figure></li>
+</ul>
+<ol start="2">
+<li>使用 Docker Compose 统一查看（需先进入 <code>docker-compose.yml</code> 所在目录）</li>
+</ol>
+<ul>
+<li><p><strong>同时实时查看前端和后端的所有日志</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker compose logs -f</span><br></pre></td></tr></table></figure>
+
+
+</li>
+<li><p><strong>只查看指定服务（用服务名 backend或frontend）的最后 100 行日志</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker compose logs -f --<span class="built_in">tail</span> 100 backend</span><br></pre></td></tr></table></figure></li>
+</ul>
+<ol start="3">
+<li>实用排查技巧（过滤报错信息）</li>
+</ol>
+<p>如果日志刷屏太快，想直接定位 <code>ERROR</code> 或异常堆栈，可以配合 grep 过滤（注意 <code>docker logs</code> 的部分错误输出在标准错误流 <code>stderr</code> 上，需加上 <code>2&gt;&amp;1</code>）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker logs backend 2&gt;&amp;1 | grep -i <span class="string">&quot;error&quot;</span></span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="实施问题"><a href="#实施问题" class="headerlink" title="实施问题"></a>实施问题</h3><p>在启动命令执行期间会遇到诸多问题，常见的有命令脚本编写bug、基础镜像未找到、下载镜像出现网络连接失败等。</p>
+<p><code>connect: connection refused</code></p>
+<p>若遇见镜像下载网络问题，通过给 Docker 配置可用镜像加速源即可解决。在&#x2F;etc&#x2F;docker&#x2F;daemon.json文件中，写入可用的镜像加速地址并重启 Docker：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">  &quot;registry-mirrors&quot;: [</span><br><span class="line">    &quot;https://1ms.run&quot;,</span><br><span class="line">    &quot;https://xuanyuan.me&quot;,</span><br><span class="line">    &quot;https://daocloud.io&quot;</span><br><span class="line">  ]</span><br><span class="line">&#125;</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">控制台，刷新重启</span></span><br><span class="line">systemctl daemon-reload</span><br><span class="line">systemctl restart docker</span><br></pre></td></tr></table></figure>
+
+<p>若仍无法拉取镜像，可采用以下几种方法。</p>
+<p><strong>方式一：直接从国内云厂商公开仓库拉取（绕开 Docker Hub）</strong></p>
+<p>很多国内大厂在自己的域名下同步了常用基础镜像，可以直接 <code>docker pull</code>并打上原标签（<code>docker tag</code>），这样 <code>Dockerfile</code> 一行都不用改。依次尝试运行以下拉取与重命名命令：</p>
+<ol>
+<li>解决前端的 nginx:alpine</li>
+</ol>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_"># </span><span class="language-bash">从 DaoCloud 独立前缀或网易源拉取（任选其一成功的即可）</span></span><br><span class="line">docker pull m.daocloud.io/docker.io/library/nginx:alpine</span><br><span class="line">docker tag m.daocloud.io/docker.io/library/nginx:alpine nginx:alpine</span><br></pre></td></tr></table></figure>
+
+<p>如果上面这行不通，改试：<code>docker pull https://myhuaweicloud.com</code> 并 <code>docker tag</code> 为 <code>nginx:alpine</code></p>
+<ol start="2">
+<li>解决后端的 <code>eclipse-temurin:21-jre</code></li>
+</ol>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_"># </span><span class="language-bash">尝试 DaoCloud 独立源</span></span><br><span class="line">docker pull m.daocloud.io/docker.io/library/eclipse-temurin:21-jre</span><br><span class="line">docker tag m.daocloud.io/docker.io/library/eclipse-temurin:21-jre eclipse-temurin:21-jre</span><br><span class="line"></span><br><span class="line">docker pull https://myhuaweicloud.com</span><br><span class="line">docker tag https://myhuaweicloud.com eclipse-temurin:21-jre</span><br></pre></td></tr></table></figure>
+
+<ol start="3">
+<li>验证并启动</li>
+</ol>
+<p>运行 <code>docker images</code>，只要看到列表里已有 <code>nginx:alpine</code> 和 <code>eclipse-temurin:21-jre</code>，直接回到项目目录运行启动命令（此时 Docker 会直接使用本地已有镜像，不再联网拉取）：</p>
+<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> /opt/XXX-deploy</span><br><span class="line">docker compose up -d --build</span><br></pre></td></tr></table></figure>
+
+
+
+<p><strong>方式二：如果本地电脑有代理，让虚拟机走电脑代理拉取</strong></p>
+<p>如果电脑上开着代理软件（默认端口通常为 <code>7890</code> 或 <code>10809</code>），开启代理软件的允许局域网连接（Allow LAN） 后，在虚拟机里给 Docker 配置 HTTP 代理即可秒拉所有官方镜像：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">mkdir -p /etc/systemd/system/docker.service.d</span><br><span class="line">cat &lt;&lt; &#x27;EOF&#x27; &gt; /etc/systemd/system/docker.service.d/http-proxy.conf</span><br><span class="line">[Service]</span><br><span class="line">Environment=&quot;HTTP_PROXY=http://你的Windows电脑局域网IP:7890&quot;</span><br><span class="line">Environment=&quot;HTTPS_PROXY=http://你的Windows电脑局域网IP:7890&quot;</span><br><span class="line">Environment=&quot;NO_PROXY=localhost,127.0.0.1&quot;</span><br><span class="line">EOF</span><br><span class="line"></span><br><span class="line">systemctl daemon-reload</span><br><span class="line">systemctl restart docker</span><br></pre></td></tr></table></figure>
+
+
+
+<p><strong>方式三：离线导入镜像包（兜底）</strong></p>
+<p>如果虚拟机完全处于断网环境：</p>
+<ol>
+<li><p>在有网且装了 Docker 的电脑上拉取镜像并打包成文件：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">docker pull nginx:alpine</span><br><span class="line">docker pull eclipse-temurin:21-jre</span><br><span class="line">docker save -o xxx-images.tar nginx:alpine eclipse-temurin:21-jre</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>用 Xftp 把 xxx-images.tar 传到虚拟机，执行导入：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker load -i xxx-images.tar</span><br></pre></td></tr></table></figure></li>
+</ol>
+<p>在 Linux 虚拟机：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">cd /opt/xxx-deploy</span><br><span class="line">docker compose up -d --build</span><br></pre></td></tr></table></figure>
+
+<p>查看运行状态：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker compose ps</span><br></pre></td></tr></table></figure>
+
+<p>查看后端日志：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker logs -f backend</span><br></pre></td></tr></table></figure>
+
+<p>查看前端日志：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker logs -f frontend</span><br></pre></td></tr></table></figure>
+
+<p>然后 Windows 浏览器访问：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://虚拟机IP</span><br></pre></td></tr></table></figure>
+
+<p>后端也可以单独测试：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://虚拟机IP:8081</span><br></pre></td></tr></table></figure>
+
+<p>注意：后端如果没有根路径接口，访问 8081 返回 404 也不代表服务没有启动，应该看日志和实际业务接口。</p>
+<h3 id="访问响应流程"><a href="#访问响应流程" class="headerlink" title="访问响应流程"></a>访问响应流程</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">[用户浏览器]</span><br><span class="line">     │  1. 访问 http://服务器IP (默认 80 端口)</span><br><span class="line">     ▼</span><br><span class="line">[CentOS 宿主机: 80 端口]  &lt;── 唯一对外暴露的端口 (ports: &quot;80:80&quot;)</span><br><span class="line">     │  2. Docker 端口映射转发</span><br><span class="line">     ▼</span><br><span class="line">[frontend 容器 (Nginx): 80 端口]</span><br><span class="line">     ├──▶ 情况 A：请求页面 (如 / 或 /login) ──▶ 直接返回静态 HTML/JS 文件</span><br><span class="line">     │</span><br><span class="line">     └──▶ 情况 B：请求接口 (如 /api/user)</span><br><span class="line">               │  3. Nginx 去掉 /api 前缀，变成 /user</span><br><span class="line">               │  4. 走 Docker 内部网络 (xxx-network)，不经过宿主机外网端口</span><br><span class="line">               ▼</span><br><span class="line">[backend 容器 (Spring Boot): $&#123;SERVER_PORT&#125; 端口 (如 8081)]</span><br><span class="line">     │  5. 走 Docker 内部网络 (xxx-network) 查询数据</span><br><span class="line">     ▼</span><br><span class="line">[mysql 容器 (MySQL): 3306 端口]</span><br></pre></td></tr></table></figure>
+
+
+
+
+
+      
+    </div>
+    <footer class="entry-meta entry-footer">
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/tech-posts/categories/docker/">docker</a>
+
+      
+      
+    </footer>
+    <hr class="entry-footer-hr">
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="/tech-posts/2026/1125/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">下一篇</strong>
+      <div class="article-nav-title">Kali部署DVWA靶场</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+<!-- Table of Contents -->
+
+  <aside id="sidebar">
+    <div id="toc" class="toc-article">
+    <strong class="toc-title">文章目录</strong>
+    
+      <ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%8B%E7%BB%8D"><span class="nav-number">1.</span> <span class="nav-text">介绍</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Docker-Compose%E4%BD%9C%E7%94%A8"><span class="nav-number">1.1.</span> <span class="nav-text">Docker Compose作用</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%AF%B9%E6%AF%94K8S"><span class="nav-number">1.2.</span> <span class="nav-text">对比K8S</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A1%B9%E7%9B%AE%E7%9B%AE%E5%BD%95"><span class="nav-number">2.</span> <span class="nav-text">项目目录</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%90%8E%E7%AB%AF"><span class="nav-number">2.1.</span> <span class="nav-text">后端</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%89%8D%E7%AB%AF"><span class="nav-number">2.2.</span> <span class="nav-text">前端</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%A0%B8%E5%BF%83%E9%85%8D%E7%BD%AE"><span class="nav-number">2.3.</span> <span class="nav-text">核心配置</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%87%E4%BB%BD"><span class="nav-number">2.4.</span> <span class="nav-text">数据库备份</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%96%BD"><span class="nav-number">3.</span> <span class="nav-text">项目实施</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%BD%91%E7%BB%9C%E8%BF%9E%E6%8E%A5"><span class="nav-number">3.1.</span> <span class="nav-text">网络连接</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%90%AF%E5%8A%A8%E5%91%BD%E4%BB%A4"><span class="nav-number">3.2.</span> <span class="nav-text">启动命令</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%AE%9E%E7%94%A8%E5%B0%8F%E6%8A%80%E5%B7%A7"><span class="nav-number">3.3.</span> <span class="nav-text">实用小技巧</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%97%A5%E5%BF%97%E6%8E%92%E6%9F%A5"><span class="nav-number">3.4.</span> <span class="nav-text">日志排查</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E6%96%BD%E9%97%AE%E9%A2%98"><span class="nav-number">4.</span> <span class="nav-text">实施问题</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%BF%E9%97%AE%E5%93%8D%E5%BA%94%E6%B5%81%E7%A8%8B"><span class="nav-number">5.</span> <span class="nav-text">访问响应流程</span></a></li></ol>
+    
+    </div>
+  </aside>
+</section>
+        
+      </div>
+
+    </div>
+    <!-- <nav id="mobile-nav">
+  
+    <a href="/tech-posts/" class="mobile-nav-link">Home</a>
+  
+    <a href="/tech-posts/archives" class="mobile-nav-link">Archives</a>
+  
+    <a href="/tech-posts/categories" class="mobile-nav-link">Categories</a>
+  
+</nav> -->
+    <footer id="footer" class="site-footer">
+  
+
+  <div class="clearfix container">
+      <div class="site-info">
+	      &copy; 2020-2026 技术文章 版权所有.
+        
+            <span id="busuanzi_container_site_uv">
+              访客量:<span id="busuanzi_value_site_uv"></span> 
+              访问量:<span id="busuanzi_value_site_pv"></span>
+            </span>
+          
+      </div>
+      <div class="site-credit">
+        Theme by <a href="https://github.com/iTimeTraveler/hexo-theme-hipaper" target="_blank">hipaper</a>
+      </div>
+  </div>
+</footer>
+
+
+<!-- min height -->
+
+<script>
+    var wrapdiv = document.getElementById("wrap");
+    var contentdiv = document.getElementById("content");
+
+    wrapdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+    contentdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+
+
+    <!-- headerblur min height -->
+    
+    
+</script>
+    
+<div style="display: none;">
+  <script src="https://s11.cnzz.com/z_stat.php?id=1260716016&web_id=1260716016" language="JavaScript"></script>
+</div>
+
+<!-- mathjax config similar to math.stackexchange -->
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</script>
+
+
+  
+<link rel="stylesheet" href="/tech-posts/fancybox/jquery.fancybox.css">
+
+  
+<script src="/tech-posts/fancybox/jquery.fancybox.pack.js"></script>
+
+
+
+
+<script src="/tech-posts/js/script.js"></script>
+
+
+<script src="/tech-posts/js/bootstrap.js"></script>
+
+
+<script src="/tech-posts/js/main.js"></script>
+
+
+
+
+
+
+
+
+
+	<!-- <script async src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.mini.js"></script>-->
+	<script defer src="https://cn.vercount.one/js"></script>
+	</script>
+
+
+
+
+
+
+  </div>
+
+  <a id="rocket" href="#top" class=""></a>
+  
+<script src="/tech-posts/js/totop.js"></script>
+
+</body>
+</html>
