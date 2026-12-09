@@ -1942,7 +1942,8 @@ if (typeof jQuery === 'undefined') {
       .find(this.selector)
       .map(function () {
         var $el   = $(this)
-        var href  = $el.data('target') || $el.attr('href')
+        //var href  = $el.data('target') || $el.attr('href')
+	var href = decodeURIComponent($el.data('target') || $el.attr('href'))
         var $href = /^#./.test(href) && $(href)
 
         return ($href
