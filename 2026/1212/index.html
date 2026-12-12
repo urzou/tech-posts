@@ -1,0 +1,758 @@
+<!-- 昼夜模式切换 -->
+<script>
+  (function() {
+    function initThemeToggle() {
+      if (document.getElementById('theme-toggle-btn')) return;
+
+      const btn = document.createElement('button');
+      btn.id = 'theme-toggle-btn';
+      btn.title = '切换昼夜模式';
+
+      const isInitiallyDark = document.documentElement.classList.contains('dark-mode');
+      btn.innerHTML = isInitiallyDark ? '☀️' : '🌓';
+
+      document.body.appendChild(btn);
+
+      btn.addEventListener('click', function() {
+        const isDark = document.documentElement.classList.toggle('dark-mode');
+        try {
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+        btn.innerHTML = isDark ? '☀️' : '🌓';
+      });
+    }
+
+    if (document.body) {
+      initThemeToggle();
+    } else {
+      document.addEventListener('DOMContentLoaded', initThemeToggle);
+    }
+  })();
+</script>
+
+
+<!-- 昼夜模式切换 -->
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+
+<!--darkmode脚本-->
+<script>
+  (function() {
+    try {
+      var savedTheme = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark-mode');
+      }
+    } catch (e) {}
+  })();
+</script>
+<!--darkmode脚本-->
+
+  
+  <title>Ubuntu系统安装与使用 | 技术文章</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  
+  
+  
+  
+  <meta name="description" content="本文主要介绍如何下载安装当前流行的云服务linux系统Ubuntu， 通过虚拟机VMware安装Ubuntu系统，了解其特点及相关命令的使用方法">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ubuntu系统安装与使用">
+<meta property="og:url" content="https://urzou.github.io/tech-posts/2026/1212/index.html">
+<meta property="og:site_name" content="技术文章">
+<meta property="og:description" content="本文主要介绍如何下载安装当前流行的云服务linux系统Ubuntu， 通过虚拟机VMware安装Ubuntu系统，了解其特点及相关命令的使用方法">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-12T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-12T13:04:27.803Z">
+<meta name="twitter:card" content="summary">
+  
+  <link rel="icon" href="/tech-posts/images/logo_sail.png">
+  
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans|Montserrat:700" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic" rel="stylesheet" type="text/css">
+  <!-- link href="//cdn.bootcss.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet" -->
+  <style type="text/css">
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/9749f0/00000000000000000001008f/27/l?subset_id=2&fvd=n5) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/90cf9f/000000000000000000010091/27/l?subset_id=2&fvd=n7) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/8a5494/000000000000000000013365/27/l?subset_id=2&fvd=n4) format("woff2");font-weight:lighter;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/d337d8/000000000000000000010095/27/l?subset_id=2&fvd=i4) format("woff2");font-weight:400;font-style:italic;}</style>
+    
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Yanone+Kaffeesatz%3A200%2C300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Oswald%3A300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+  
+<link rel="stylesheet" href="/tech-posts/css/style.css">
+
+
+  
+<script src="/tech-posts/js/jquery-3.1.1.min.js"></script>
+
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="/tech-posts/css/bootstrap.css" >
+  <link rel="stylesheet" href="/tech-posts/css/fashion.css" >
+  <link rel="stylesheet" href="/tech-posts/css/glyphs.css" >
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/tech-posts/atom.xml" title="技术文章" type="application/atom+xml">
+</head>
+
+
+<style>
+  #theme-toggle-btn {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    z-index: 99999 !important;
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 50% !important;
+    border: none !important;
+    background: #1a1a1a !important;
+    color: #fff !important;
+    font-size: 18px !important;
+    cursor: pointer !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.25s ease !important;
+  }
+
+  #theme-toggle-btn:hover {
+    transform: scale(1.1) !important;
+  }
+
+  /* ==================== 暗色模式（黑白高对比） ==================== */
+  .dark-mode {
+    background-color: #111 !important;
+    color: #e8e8e8 !important;
+  }
+
+  .dark-mode body,
+  .dark-mode #container,
+  .dark-mode #wrap,
+  .dark-mode #content,
+  .dark-mode #main,
+  .dark-mode .outer {
+    background-color: #111 !important;
+    color: #e8e8e8 !important;
+  }
+
+  /* 标题 */
+  .dark-mode h1,
+  .dark-mode h2,
+  .dark-mode h3,
+  .dark-mode h4,
+  .dark-mode h5,
+  .dark-mode h6 {
+    color: #ffffff !important;
+  }
+
+  /* 链接改成浅灰白，去掉青色 */
+  .dark-mode a {
+    color: #cccccc !important;
+  }
+  .dark-mode a:hover {
+    color: #ffffff !important;
+  }
+
+  /* 正文 */
+  .dark-mode .article-entry,
+  .dark-mode .article-entry p,
+  .dark-mode .post-content,
+  .dark-mode .post-body,
+  .dark-mode .post-meta {
+    color: #d0d0d0 !important;
+  }
+
+  /* 侧边栏 */
+  .dark-mode .sidebar,
+  .dark-mode .widget,
+  .dark-mode .widget-title {
+    background-color: #1a1a1a !important;
+    color: #e0e0e0 !important;
+    border-color: #333 !important;
+  }
+
+  .dark-mode .widget a {
+    color: #cccccc !important;
+  }
+  .dark-mode .widget a:hover {
+    color: #ffffff !important;
+  }
+
+  /* 搜索框 */
+  .dark-mode input,
+  .dark-mode .search-field,
+  .dark-mode .ins-search-input {
+    background-color: #222 !important;
+    color: #eee !important;
+    border-color: #444 !important;
+  }
+
+  .dark-mode .ins-search-container,
+  .dark-mode .ins-section-container {
+    background-color: #1a1a1a !important;
+    color: #e0e0e0 !important;
+  }
+
+  /* 代码块 */
+  .dark-mode pre,
+  .dark-mode code,
+  .dark-mode .highlight {
+    background-color: #1c1c1c !important;
+    color: #e0e0e0;
+  }
+
+  span.attr {
+    color: orange;
+  }
+
+  .dark-mode span.attr {
+    color: orange;
+  }
+
+  .dark-mode span.name {
+    color: blue;
+  }
+  
+  /* 代码块滚动条 */
+  figure.highlight::-webkit-scrollbar-thumb{
+    background-color: rgba(150,150,150,0.7);
+  }
+
+   /* 暗夜模式代码块边框颜色 */
+  .dark-mode .article-entry pre, 
+  .dark-mode .article-entry .highlight{
+    border-color: black;
+  }
+
+  /* 引用 */
+  .dark-mode blockquote {
+    background-color: #1a1a1a !important;
+    border-left-color: #666 !important;
+    color: #ccc !important;
+  }
+
+  /* 页脚、分页、标签等 */
+  .dark-mode #footer,
+  .dark-mode .footer,
+  .dark-mode .pagination,
+  .dark-mode .page-number,
+  .dark-mode .category,
+  .dark-mode .tag,
+  .dark-mode .archive-list {
+    background-color: transparent !important;
+    color: #aaa !important;
+    border-color: #333 !important;
+  }
+
+  .dark-mode .pagination a,
+  .dark-mode .page-number {
+    color: #ccc !important;
+  }
+
+  .dark-mode .pagination a:hover,
+  .dark-mode .page-number.current {
+    color: #fff !important;
+    background-color: #333 !important;
+  }
+
+  /* 表格 */
+  .dark-mode table,
+  .dark-mode th,
+  .dark-mode td {
+    border-color: #333 !important;
+    color: #e0e0e0 !important;
+  }
+  .dark-mode th {
+    background-color: #222 !important;
+  }
+
+   /* 文章导航 article-nav */
+  .dark-mode .article-nav-caption{
+    color: #CCCCCC;
+  }
+
+  /* 分页导航 #page-nav */
+  .dark-mode #page-nav {
+    background-color: #1a1a1a !important;
+    border-color: #333 !important;
+    color: #ccc !important;
+  }
+
+  .dark-mode #page-nav a {
+    color: #ccc !important;
+  }
+
+  .dark-mode #page-nav a:hover {
+    background-color: #333 !important;
+    color: #fff !important;
+  }
+
+  .dark-mode #page-nav .prev,
+  .dark-mode #page-nav .next {
+    background-color: #2a2a2a !important;
+    color: #eee !important;
+  }
+
+  .dark-mode #page-nav .current {
+    background-color: #333 !important;
+    color: #fff !important;
+    font-weight: bold;
+  }
+
+  .dark-mode #page-nav .page-number {
+    color: #ccc !important;
+  }
+</style>
+
+
+  <body data-spy="scroll" data-target="#toc" data-offset="50">
+
+
+  
+
+<script>
+	//-------------------------------------------------------------------------------------
+	function switchLang(){
+	  const path = window.location.pathname;
+	  if ( path.startsWith('/zh-CN/') || path === '/zh-CN' ){
+	    //switch zh-CN to EN
+	    const newPath = path.replace(/^\/zh-CN/, ' ') || '/';
+	    window.location.href = newPath;
+	  }else{
+	    //switch EN to zh-CN
+	    window.location.href = '/zh-CN' + (path === '/' ? '/' : path);
+	  }
+	}
+	//---------------------------------------------------------------------------------------
+</script>
+
+<header id="allheader" class="site-header" role="banner" 
+   >
+  <div class="clearfix container">
+      <div class="site-branding">
+
+          <h1 class="site-title">
+            
+              <a href="/tech-posts/" title="技术文章" rel="home"> 技术文章 </a>
+            
+          </h1>
+          
+          
+            
+          <nav id="main-navigation" class="main-navigation" role="navigation">
+            <a class="nav-open">Menu</a>
+            <a class="nav-close">Close</a>
+
+            <div class="clearfix sf-menu">
+              <ul id="main-nav" class="menu sf-js-enabled sf-arrows"  style="touch-action: pan-y;">
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/"> <a class="" href="/tech-posts/">首页</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="archives"> <a class="" href="/tech-posts/archives">归档</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="categories"> <a class="" href="/tech-posts/categories">分类</a> </li>
+                    
+              </ul>
+            </div>
+          </nav>
+
+      </div>
+  </div>
+</header>
+
+
+  <div id="container">
+    <div id="wrap">
+            
+      <div id="content" class="outer">
+        
+          <section id="main" style="float:none;"><article id="post-在国内快速下载 Ubuntu" style="width: 66%; float:left;" class="article article-type-post" itemscope itemprop="blogPost" >
+  <div id="articleInner" class="clearfix post-1016 post type-post status-publish format-standard has-post-thumbnail hentry category-template-2 category-uncategorized tag-codex tag-edge-case tag-featured-image tag-image tag-template">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="thumb" class="article-title" itemprop="name">
+      Ubuntu系统安装与使用
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-meta">
+      
+	<a href="/tech-posts/2026/1212/" class="article-date">
+	  <time datetime="2026-12-12T02:00:00.000Z" itemprop="datePublished">十二月 12, 2026</time>
+	</a>
+
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/tech-posts/categories/linux/">linux</a>
+ 
+      
+	<span id="busuanzi_container_page_pv">
+	  本文访问量: <i id="busuanzi_value_page_pv"></i>
+	</span>
+
+    </div>
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>本文主要介绍如何下载安装当前流行的云服务linux系统Ubuntu， 通过虚拟机VMware安装Ubuntu系统，了解其特点及相关命令的使用方法 <span id="more"></span>。</p>
+<h3 id="Ubuntu简介"><a href="#Ubuntu简介" class="headerlink" title="Ubuntu简介"></a>Ubuntu简介</h3><p>Ubuntu 是全球最流行、最易上手的开源免费桌面及服务器操作系统之一，基于著名的 Debian Linux 构建，由英国 Canonical 公司主导开发与维护。它的名字源自非洲祖鲁语，意为“人性”或“我的存在是因为大家的存在”，体现了其开放共享的社区精神。</p>
+<p><strong>一、 核心特点与优势</strong></p>
+<ul>
+<li><strong>完全免费且开源：</strong> 个人、企业或教育机构均可免费下载、安装和使用，没有任何授权费用，也没有弹窗广告或捆绑软件。</li>
+<li><strong>开箱即用，上手门槛低：</strong> 在众多 Linux 发行版中，Ubuntu 对新手最为友好。桌面版内置了完整的图形化界面（默认采用 GNOME 桌面）、浏览器（Firefox）、办公套件（LibreOffice）以及应用商店，硬件驱动兼容性极佳。</li>
+<li><strong>强大的软件生态（APT 与 Snap）：</strong> 拥有庞大的官方软件仓库，通过终端命令 <code>sudo apt install</code> 或图形化应用中心即可一键安装海量开发工具与日常软件，无需像 Windows 那样到处找安装包。</li>
+<li><strong>安全性与稳定性高：</strong> Linux 系统的权限管理严格，极少受到传统计算机病毒的侵扰，且系统后台干净，长时间运行不卡顿、不自动强制重启。</li>
+</ul>
+<p><strong>二、 版本发布规律</strong></p>
+<p>Ubuntu 的版本号严格按照发布年份和月份命名（格式为 <code>YY.MM</code>），每年固定发布两次（4 月和 10 月）：</p>
+<table>
+<thead>
+<tr>
+<th align="center">版本类型</th>
+<th align="center">发布周期</th>
+<th align="center">支持周期</th>
+<th align="center">适用人群</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">LTS（长期支持版）</td>
+<td align="center">每 2 年（偶数年 4 月，如 24.04、26.04）</td>
+<td align="center">5 年免费安全更新（开启 Ubuntu Pro 可延至 10 年以上）</td>
+<td align="center">绝大多数普通用户、开发者及企业服务器，追求极致稳定</td>
+</tr>
+</tbody></table>
+<h3 id="下载Ubuntu"><a href="#下载Ubuntu" class="headerlink" title="下载Ubuntu"></a>下载Ubuntu</h3><p>一般下载的Ubuntu系统主要分为桌面版Desktop和服务器版live-server，本文选择简单纯粹的服务器版进行下载安装，选择ISO镜像文件类型进行下载。由于<a target="_blank" rel="noopener" href="http://ubuntu.com/">Ubuntu官网</a>下载速度慢，下载通常使用镜像加速下载，有以下几种方法，其他可参考<a target="_blank" rel="noopener" href="https://ubuntu.net.cn/download">下载地址</a>。</p>
+<p><strong>一、 国内高速镜像站</strong></p>
+<p>推荐直接访问以下国内镜像站的 <code>ubuntu-releases</code> 目录，选择https:&#x2F;&#x2F;合适版本（如最新的 26.04 LTS 或 24.04 LTS），下载 <code>.iso</code> 文件。</p>
+<table>
+<thead>
+<tr>
+<th align="center">镜像站</th>
+<th align="center">地址</th>
+<th align="center">网络特点与建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">清华大学</td>
+<td align="center"><a target="_blank" rel="noopener" href="https://mirrors.tuna.tsinghua.edu.cn/ubuntu-releases/">mirrors.tuna.tsinghua.edu.cn&#x2F;ubuntu-releases&#x2F;</a></td>
+<td align="center">教育网及三大运营商速度极快，同步最及时，首选推荐</td>
+</tr>
+<tr>
+<td align="center">阿里云镜像站</td>
+<td align="center"><a target="_blank" rel="noopener" href="https://mirrors.aliyun.com/ubuntu-releases/">aliyun.com</a></td>
+<td align="center">全国多地 CDN 节点，商业宽带和云服务器下载极稳</td>
+</tr>
+<tr>
+<td align="center">中国科学技术大学</td>
+<td align="center"><a target="_blank" rel="noopener" href="https://mirrors.ustc.edu.cn/ubuntu-releases/">mirrors.ustc.edu.cn&#x2F;ubuntu-releases&#x2F;</a></td>
+<td align="center">老牌镜像站，电信&#x2F;联通&#x2F;教育网三线接入，稳定性极高</td>
+</tr>
+<tr>
+<td align="center">华为云</td>
+<td align="center"><a target="_blank" rel="noopener" href="https://mirrors.huaweicloud.com/ubuntu-releases/">huaweicloud.com</a></td>
+<td align="center">带宽充足，适合企业内网与南方地区用户</td>
+</tr>
+<tr>
+<td align="center">腾讯云</td>
+<td align="center"><a target="_blank" rel="noopener" href="https://mirrors.cloud.tencent.com/ubuntu-releases/">tencent.com</a></td>
+<td align="center">适合腾讯云服务器及华南地区（含粤港澳大湾区）用户</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>下载选型提示</strong>：</p>
+<ul>
+<li>桌面版（带图形界面）：下载文件名包含 <code>desktop-amd64.iso</code> 的镜像（约 5GB ~ 6GB）。</li>
+<li>服务器版（纯命令行）：下载文件名包含 <code>live-server-amd64.iso</code> 的镜像（约 2.5GB ~ 3GB）。</li>
+<li>校验完整性：下载完成后，建议核对同目录下的 <code>SHA256SUMS</code> 文件，防止网络波动导致镜像损坏。</li>
+</ul>
+</blockquote>
+<p><strong>二、 BT &#x2F; 磁力链下载（适合大文件）</strong></p>
+<p>如果在下载桌面版时遇到单个 HTTP 连接限速，可以使用 qBittorrent 或 Motrix 等下载器，直接在上述镜像站的版本目录里下载对应的 <code>.torrent</code> 种子文件。由于国内高校和云厂商均有做种，P2P 并发下载通常能轻松跑满千兆宽带。</p>
+<h3 id="安装Ubuntu"><a href="#安装Ubuntu" class="headerlink" title="安装Ubuntu"></a>安装Ubuntu</h3><p>打开VMware虚拟机，点击创建虚拟机，默认Typical经典安装，系统选择Ubuntu，CD&#x2F;DVD镜像选择下载下载好的ISO文件内存、硬盘大小、CPU核心数默认即可，也可根据自身条件调整。创建好虚拟机后，启动虚拟机开始正式安装系统，时间可能较长，安装期间需耐心等待。</p>
+<p>虚拟机开机安装前可能会遇到以下弹窗提示：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">The guest operating system has locked the CD-ROM door and is probably using the CD-ROM, Which...</span><br></pre></td></tr></table></figure>
+
+<p>上述提示系统已经锁定虚拟光驱CD-ROM的门，并可能正在使用这个光驱，需要断开连接前从虚拟机内部弹出光驱，问是否直接断开并覆盖锁，为了正确安全识别ISO文件点击NO。</p>
+<p>安装界面较小，需仔细选择安装选项，通过上下左右方向键可移动光标。</p>
+<ol>
+<li>首先，安装语言language无中文选项则选择英文English</li>
+<li>网络配置network configuration时，若正常显示DHCPV4的IP地址说明已经网络正常，直接Done到下一步。</li>
+<li>在配置archive mirror address镜像源时，测试地址是否连接通过，若显示“does not seem to work”说明镜像地址需要更换，建议填写下载时的国内镜像源，<code>try again now</code>回车，若显示“passed test”则直接进行下一步。</li>
+<li>存储布局配置，默认为选择使用整块磁盘，也可自定义分配存储空间。在选择默认选项后，虚拟机空间可能还有剩余磁盘空间，可将未分配空间free space分配给USED DEVICES的文件系统（挂载到根目录&#x2F;），选择ubuntu-lv回车即可修改分配空间大小至最大空间，这样可省去日后扩容时挂载磁盘步骤。</li>
+<li>选择Snap沙盒容器时，可选择需要的snap如Openssh Server，也可跳过，在完成后手动安装ssh服务。</li>
+</ol>
+<p>完成系统安装配置后，确认回车开始安装，等待过程较长，取决于镜像网络速度、虚假机配置等。完成安装时，会提示 “install complete”，选择reboot重启就安装成功了。开启界面为纯黑命令框，系统会提示输入安装时配置的用户名和密码，输入即可登录系统。执行需root权限的命令时，需要在前面添加sudo然后输入用户密码才能执行。</p>
+<h3 id="对比RHEL系统"><a href="#对比RHEL系统" class="headerlink" title="对比RHEL系统"></a>对比RHEL系统</h3><p>红帽系（RHEL &#x2F; CentOS &#x2F; Rocky Linux &#x2F; AlmaLinux）与 Ubuntu（Debian 系）的底层 Linux 通用命令（如 <code>ls</code>、<code>cd</code>、<code>grep</code>、<code>awk</code>、<code>systemctl</code>、<code>ip</code>）完全一致，核心差异集中在软件包管理、防火墙、网络配置、系统安全机制及部分服务命名上。</p>
+<p><strong>一、 核心命令与工具差异速查表</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th align="left">红帽系 (RHEL &#x2F; Rocky &#x2F; AlmaLinux)</th>
+<th>Ubuntu (Debian 系)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>软件包格式</strong></td>
+<td align="left"><code>.rpm</code></td>
+<td><code>.deb</code></td>
+</tr>
+<tr>
+<td><strong>底层包管理</strong></td>
+<td align="left"><code>rpm -ivh</code> (安装) &#x2F; <code>rpm -qa</code> (查询)</td>
+<td><code>dpkg -i</code> (安装) &#x2F; <code>dpkg -l</code> (查询)</td>
+</tr>
+<tr>
+<td><strong>高级包管理</strong></td>
+<td align="left"><code>dnf</code>（RHEL 8+ 主力，兼容 <code>yum</code>）</td>
+<td><code>apt</code>（主流，兼容 <code>apt-get</code>）</td>
+</tr>
+<tr>
+<td><strong>更新软件列表</strong></td>
+<td align="left"><code>dnf check-update</code>（通常直接自动刷新）</td>
+<td><code>apt update</code>（必须先手动刷新索引）</td>
+</tr>
+<tr>
+<td><strong>安装 &#x2F; 卸载软件</strong></td>
+<td align="left"><code>dnf install &lt;包名&gt;</code> &#x2F; <code>dnf remove &lt;包名&gt;</code></td>
+<td><code>apt install &lt;包名&gt;</code> &#x2F; <code>apt remove &lt;包名&gt;</code></td>
+</tr>
+<tr>
+<td><strong>升级所有软件</strong></td>
+<td align="left"><code>dnf upgrade</code></td>
+<td><code>apt upgrade</code></td>
+</tr>
+<tr>
+<td><strong>默认防火墙工具</strong></td>
+<td align="left"><code>firewalld</code>（命令：<code>firewall-cmd</code>）</td>
+<td><code>ufw</code>（命令：<code>ufw</code>，底层均调用 nftables）</td>
+</tr>
+<tr>
+<td><strong>强制访问控制</strong></td>
+<td align="left">SELinux（命令：<code>getenforce</code>、<code>setenforce</code>、<code>semanage</code>）</td>
+<td>AppArmor（命令：<code>aa-status</code>、<code>aa-enforce</code>）</td>
+</tr>
+<tr>
+<td><strong>网络配置工具</strong></td>
+<td align="left">NetworkManager（命令：<code>nmcli</code>、<code>nmtui</code>）</td>
+<td>Netplan（编辑 <code>/etc/netplan/*.yaml</code> + <code>netplan apply</code>）</td>
+</tr>
+<tr>
+<td><strong>默认超级用户</strong></td>
+<td align="left">习惯直接开启 <code>root</code> 账号并允许登录</td>
+<td>默认禁用 <code>root</code> 密码，强制普通用户 + <code>sudo</code></td>
+</tr>
+<tr>
+<td><strong>定时任务&#x2F;日志</strong></td>
+<td align="left"><code>/var/log/messages</code>、<code>/var/log/secure</code></td>
+<td><code>/var/log/syslog</code>、<code>/var/log/auth.log</code></td>
+</tr>
+</tbody></table>
+<p><strong>二、 常见服务与目录结构差异</strong></p>
+<p>在日常运维中，很多常用软件在两个系统中的服务名（systemd unit）和配置文件路径不同，这是切换系统时最容易踩坑的地方：</p>
+<ol>
+<li>Web 服务器 (Apache)<ul>
+<li>红帽系：服务名为 <code>httpd</code>，配置路径在 <code>/etc/httpd/</code>。</li>
+<li>Ubuntu：服务名为 <code>apache2</code>，配置路径在 <code>/etc/apache2/</code>（采用 <code>sites-available</code> 与 <code>sites-enabled</code> 软链接机制）。</li>
+</ul>
+</li>
+<li>SSH 服务<ul>
+<li>红帽系：服务名为 <code>sshd</code>（<code>systemctl restart sshd</code>）。</li>
+<li>Ubuntu：服务名为 <code>ssh</code>（同时兼容 <code>sshd</code>，但标准名为 <code>ssh</code>）。</li>
+</ul>
+</li>
+<li>开发依赖包命名<ul>
+<li>红帽系：通常以 <code>-devel</code> 结尾（如 <code>openssl-devel</code>、<code>python3-devel</code>）。</li>
+<li>Ubuntu：通常以 <code>-dev</code> 结尾（如 <code>libssl-dev</code>、<code>python3-dev</code>）。</li>
+</ul>
+</li>
+<li>基础编译工具集<ul>
+<li>红帽系：<code>dnf groupinstall &quot;Development Tools&quot;</code></li>
+<li>Ubuntu：<code>apt install build-essential</code></li>
+</ul>
+</li>
+</ol>
+<p><strong>三、 现代版本的趋同点</strong></p>
+<p>随着 Linux 生态标准化，两者的基础运维命令已高度统一：</p>
+<ul>
+<li>进程与服务管理：均全面使用 <code>systemd</code>（<code>systemctl start/stop/status/enable</code>、<code>journalctl -u &lt;服务名&gt;</code>）。</li>
+<li>网络排查工具：均弃用古老的 <code>ifconfig</code> 和 <code>netstat</code>，统一使用 <code>ip a</code>、<code>ip r</code> 和 <code>ss -tulnp</code>。</li>
+<li>容器与虚拟化：Docker、Podman、Kubernetes 的命令行操作完全一致（仅红帽系默认内置推荐 Podman 而非 Docker）。</li>
+</ul>
+
+      
+    </div>
+    <footer class="entry-meta entry-footer">
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/tech-posts/categories/linux/">linux</a>
+
+      
+      
+    </footer>
+    <hr class="entry-footer-hr">
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="/tech-posts/2026/1210/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">下一篇</strong>
+      <div class="article-nav-title">Adb shell卸载安卓手机应用</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+<!-- Table of Contents -->
+
+  <aside id="sidebar">
+    <div id="toc" class="toc-article">
+    <strong class="toc-title">文章目录</strong>
+    
+      <ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#Ubuntu%E7%AE%80%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">Ubuntu简介</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8B%E8%BD%BDUbuntu"><span class="nav-number">2.</span> <span class="nav-text">下载Ubuntu</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%85Ubuntu"><span class="nav-number">3.</span> <span class="nav-text">安装Ubuntu</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AF%B9%E6%AF%94RHEL%E7%B3%BB%E7%BB%9F"><span class="nav-number">4.</span> <span class="nav-text">对比RHEL系统</span></a></li></ol>
+    
+    </div>
+  </aside>
+</section>
+        
+      </div>
+
+    </div>
+    <!-- <nav id="mobile-nav">
+  
+    <a href="/tech-posts/" class="mobile-nav-link">Home</a>
+  
+    <a href="/tech-posts/archives" class="mobile-nav-link">Archives</a>
+  
+    <a href="/tech-posts/categories" class="mobile-nav-link">Categories</a>
+  
+</nav> -->
+    <footer id="footer" class="site-footer">
+  
+
+  <div class="clearfix container">
+      <div class="site-info">
+	      &copy; 2020-2026 技术文章 版权所有.
+        
+            <span id="busuanzi_container_site_uv">
+              访客量:<span id="busuanzi_value_site_uv"></span> 
+              访问量:<span id="busuanzi_value_site_pv"></span>
+            </span>
+          
+      </div>
+      <div class="site-credit">
+        Theme by <a href="https://github.com/iTimeTraveler/hexo-theme-hipaper" target="_blank">hipaper</a>
+      </div>
+  </div>
+</footer>
+
+
+<!-- min height -->
+
+<script>
+    var wrapdiv = document.getElementById("wrap");
+    var contentdiv = document.getElementById("content");
+
+    wrapdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+    contentdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+
+
+    <!-- headerblur min height -->
+    
+    
+</script>
+    
+<div style="display: none;">
+  <script src="https://s11.cnzz.com/z_stat.php?id=1260716016&web_id=1260716016" language="JavaScript"></script>
+</div>
+
+<!-- mathjax config similar to math.stackexchange -->
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</script>
+
+
+  
+<link rel="stylesheet" href="/tech-posts/fancybox/jquery.fancybox.css">
+
+  
+<script src="/tech-posts/fancybox/jquery.fancybox.pack.js"></script>
+
+
+
+
+<script src="/tech-posts/js/script.js"></script>
+
+
+<script src="/tech-posts/js/bootstrap.js"></script>
+
+
+<script src="/tech-posts/js/main.js"></script>
+
+
+
+
+
+
+
+
+
+	<!-- <script async src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.mini.js"></script>-->
+	<script defer src="https://cn.vercount.one/js"></script>
+	</script>
+
+
+
+
+
+
+  </div>
+
+  <a id="rocket" href="#top" class=""></a>
+  
+<script src="/tech-posts/js/totop.js"></script>
+
+</body>
+</html>

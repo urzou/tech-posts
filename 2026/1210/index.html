@@ -67,7 +67,7 @@
 <meta property="og:description" content="本文主要介绍如何使用Adb Shell命令在手机上卸载系统潜在的流氓软件">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-10T02:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-10T15:21:04.706Z">
+<meta property="article:modified_time" content="2026-12-12T10:45:15.026Z">
 <meta name="twitter:card" content="summary">
   
   <link rel="icon" href="/tech-posts/images/logo_sail.png">
@@ -407,7 +407,7 @@
     <div class="article-entry" itemprop="articleBody">
       
         <p>本文主要介绍如何使用Adb Shell命令在手机上卸载系统潜在的流氓软件<span id="more"></span>。首先需要将手机连接至电脑，使用能够传输数据的数据线，点击手机内核版本多次即可开启开发者模式，进入开发者选项打开手机的USB调试模式。输入以下命令：</p>
-<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">#查看手机设备连接情况</span><br><span class="line">adb devices </span><br><span class="line"># 查看相关安装包</span><br><span class="line">adb shell pm list packages | <span class="built_in">findstr</span> browser</span><br><span class="line">adb shell &quot;pm list packages | grep browser&quot;</span><br></pre></td></tr></table></figure>
+<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"># 查看手机设备连接情况</span><br><span class="line">adb devices </span><br><span class="line"># 查看user</span><br><span class="line">adb shell pm list users</span><br><span class="line">&gt;Users:</span><br><span class="line">&gt;   UserInfo&#123;<span class="number">0</span>:Owner:<span class="number">4</span>c13&#125; running #主空间用户ID=<span class="number">0</span></span><br><span class="line">&gt;   UserInfo&#123;<span class="number">10</span>:Work profile:<span class="number">1030</span>&#125; running #隔离环境用户ID=<span class="number">10</span></span><br><span class="line"># 查看指定安装包</span><br><span class="line">adb shell pm list packages | <span class="built_in">findstr</span> browser</span><br><span class="line">adb shell &quot;pm list packages | grep browser&quot;</span><br><span class="line"># 查看指定空间的应用</span><br><span class="line">adb shell pm list packages --user <span class="number">0</span></span><br></pre></td></tr></table></figure>
 
 <p>例如，停用oppo手机的AI Service Engine（AI 服务引擎），对应的包名通常是 com.oplus.aiunit。它是 ColorOS、OxygenOS 和 Realme UI 中所有系统级 AI 功能的底层算法框架，核心作用是相册 AI 修图、屏幕与语义识别、AI 辅助工具、插件自动更新等，可以安全停用，不会导致系统崩溃或无法开机，但会导致依赖它的所有内置 AI 功能失效。如果完全不用系统自带的 AI 修图和智能识屏功能，且希望减少后台内存占用（该组件及其算法插件通常会占用几百 MB 存储和一定的后台内存）或减少后台算法自动更新，可以直接停用。</p>
 <p>在部分版本的 ColorOS &#x2F; OxygenOS 中，直接在设置 &gt; 应用 &gt; 应用管理（开启“显示系统程序”）中找到 AI 服务引擎 (AI Service Engine) 并点击停用。如果系统界面内的“停用”按钮为灰色，可使用 ADB 命令冻结：</p>
@@ -456,10 +456,10 @@
 <h4 id="方案二：使用-ADB-强行屏蔽通知与后台唤醒"><a href="#方案二：使用-ADB-强行屏蔽通知与后台唤醒" class="headerlink" title="方案二：使用 ADB 强行屏蔽通知与后台唤醒"></a>方案二：使用 ADB 强行屏蔽通知与后台唤醒</h4><p>如果连 <code>uninstall</code> 也被系统内核锁死，可以通过 ADB 强制剥夺它们的后台运行权限和通知权限，让它们变成死进程：</p>
 <ol>
 <li><p><strong>禁止后台运行与唤醒（AppOps 限制）</strong></p>
-<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">adb shell <span class="built_in">cmd</span> appops <span class="built_in">set</span> com.oplus.ota RUN_IN_BACKGROUND ignore</span><br><span class="line">   adb shell <span class="built_in">cmd</span> appops <span class="built_in">set</span> com.oplus.ota RUN_ANY_IN_BACKGROUND ignore</span><br><span class="line">   adb shell <span class="built_in">cmd</span> appops <span class="built_in">set</span> com.oplus.sau RUN_IN_BACKGROUND ignore</span><br><span class="line">   adb shell <span class="built_in">cmd</span> appops <span class="built_in">set</span> com.oplus.sau RUN_ANY_IN_BACKGROUND ignore</span><br></pre></td></tr></table></figure>
+<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"># 禁止后台运行</span><br><span class="line">   adb shell <span class="built_in">cmd</span> appops <span class="built_in">set</span> com.oplus.ota RUN_IN_BACKGROUND ignore</span><br><span class="line">   adb shell <span class="built_in">cmd</span> appops <span class="built_in">set</span> com.oplus.ota RUN_ANY_IN_BACKGROUND ignore</span><br><span class="line">   adb shell <span class="built_in">cmd</span> appops <span class="built_in">set</span> com.oplus.sau RUN_IN_BACKGROUND ignore</span><br><span class="line">   adb shell <span class="built_in">cmd</span> appops <span class="built_in">set</span> com.oplus.sau RUN_ANY_IN_BACKGROUND ignore</span><br><span class="line">   # 加禁止唤醒锁</span><br><span class="line">   adb shell <span class="built_in">cmd</span> appops <span class="built_in">set</span> com.oplus.sau WAKE_LOCK ignore</span><br><span class="line">   # 放入受限待机桶</span><br><span class="line">   adb shell am <span class="built_in">set</span>-standby-bucket com.oplus.sau restricted</span><br><span class="line">   # 移出电池优化白名单</span><br><span class="line">   adb shell <span class="built_in">cmd</span> deviceidle whitelist com.oplus.sau</span><br></pre></td></tr></table></figure>
 </li>
 <li><p><strong>强制屏蔽所有通知渠道（绕过灰色开关）</strong></p>
-<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">adb shell <span class="built_in">cmd</span> notification set_allow_notifications com.oplus.ota <span class="number">0</span></span><br><span class="line">adb shell <span class="built_in">cmd</span> notification set_allow_notifications com.oplus.sau <span class="number">0</span></span><br><span class="line"># 或</span><br><span class="line">adb shell <span class="built_in">cmd</span> appops <span class="built_in">set</span> com.oplus.sau WAKE_LOCK ignore</span><br><span class="line">adb shell <span class="built_in">cmd</span> appops <span class="built_in">set</span> com.oplus.sau POST_NOTIFICATION ignore</span><br><span class="line">adb shell <span class="built_in">cmd</span> appops <span class="built_in">set</span> com.oplus.sau SYSTEM_ALERT_WINDOW ignore</span><br></pre></td></tr></table></figure>
+<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">adb shell <span class="built_in">cmd</span> notification set_allow_notifications com.oplus.ota <span class="number">0</span></span><br><span class="line">adb shell <span class="built_in">cmd</span> notification set_allow_notifications com.oplus.sau <span class="number">0</span></span><br><span class="line"># 或</span><br><span class="line">adb shell <span class="built_in">cmd</span> appops <span class="built_in">set</span> com.oplus.sau POST_NOTIFICATION ignore</span><br><span class="line">adb shell <span class="built_in">cmd</span> appops <span class="built_in">set</span> com.oplus.sau SYSTEM_ALERT_WINDOW ignore</span><br></pre></td></tr></table></figure>
 </li>
 <li><p><strong>立即清除已缓存的更新数据和红点</strong></p>
 <figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">adb shell pm clear com.oplus.ota</span><br><span class="line">   adb shell pm clear com.oplus.sau</span><br></pre></td></tr></table></figure></li>
@@ -530,6 +530,15 @@
   
     
 <nav id="article-nav">
+  
+    <a href="/tech-posts/2026/1212/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">上一篇</strong>
+      <div class="article-nav-title">
+        
+          Ubuntu系统安装与使用
+        
+      </div>
+    </a>
   
   
     <a href="/tech-posts/2026/1208/" id="article-nav-older" class="article-nav-link-wrap">
